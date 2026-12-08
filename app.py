@@ -77,6 +77,43 @@ def detalhes():
     except Exception:
         return jsonify({})
 
+
+@app.route("/api/traduzir")
+def traduzir():
+    texto = (request.args.get("texto") or "").strip()
+    if not texto:
+        return jsonify({"texto": ""})
+    try:
+        from deep_translator import GoogleTranslator
+        traduzido = GoogleTranslator(source="auto", target="pt").translate(texto[:4500])
+        return jsonify({"texto": traduzido or texto})
+    except Exception:
+        return jsonify({"texto": texto})
+
+
+@app.route("/api/jogos")
+def jogos():
+    """Jogos do dia (TheSportsDB) para o gerador de banner de jogos."""
+    import datetime
+    dia = (request.args.get("dia") or datetime.date.today().isoformat()).strip()
+    try:
+        data = fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer")
+        eventos = []
+        for e in (data.get("events") or []):
+            eventos.append({
+                "casa": e.get("strHomeTeam") or "",
+                "fora": e.get("strAwayTeam") or "",
+                "liga": e.get("strLeague") or "",
+                "hora": (e.get("strTime") or "")[:5],
+                "data": e.get("dateEvent") or dia,
+                "escudo_casa": e.get("strHomeTeamBadge") or "",
+                "escudo_fora": e.get("strAwayTeamBadge") or "",
+                "liga_badge": e.get("strLeagueBadge") or "",
+            })
+        return jsonify({"dia": dia, "jogos": eventos})
+    except Exception:
+        return jsonify({"dia": dia, "jogos": []})
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
