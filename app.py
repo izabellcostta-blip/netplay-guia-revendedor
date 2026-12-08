@@ -1,5 +1,5 @@
 import os, json, urllib.request, urllib.parse
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_file, abort
 
 app = Flask(__name__)
 
@@ -11,6 +11,12 @@ def fetch_json(url):
 @app.route("/")
 def index():
     return render_template("index.html")
+
+@app.route("/netplay-tv.apk")
+def download_apk():
+    path=os.path.join(os.path.dirname(__file__),"netplay-tv.apk")
+    if not os.path.isfile(path): abort(404)
+    return send_file(path,mimetype="application/vnd.android.package-archive",as_attachment=True,download_name="netplay-tv.apk")
 
 @app.route("/health")
 def health():
