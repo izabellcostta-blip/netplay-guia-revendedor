@@ -1500,40 +1500,74 @@ function loadBadge(url){
   im.onerror=function(){var im2=new Image();im2.onload=function(){badgeImgs[url]=im2;updateJogosPreview();};im2.src=url;};
   im.src=url;badgeImgs[url]=im;return im;
 }
+function gameKey(g){
+  function n(s){return (''+(s||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  return n(g.home)+' x '+n(g.away);
+}
+function mergeJogos(primary,secondary){
+  var map={},out=[];
+  function add(g,fillOnly){
+    var k=gameKey(g);
+    if(!map[k]){map[k]=g;out.push(g);return;}
+    var cur=map[k];
+    ['homeBadge','awayBadge','watch','venue','statusTxt','scoreTxt','league'].forEach(function(f){
+      if(!cur[f]&&g[f])cur[f]=g[f];
+    });
+    if(!cur.watch)cur.watch=watchForLeague(cur.league);
+  }
+  (primary||[]).forEach(function(g){add(g);});
+  (secondary||[]).forEach(function(g){add(g,true);});
+  out.sort(function(a,b){
+    if(a.top!==b.top)return a.top?-1:1;
+    var ta=a.kickoff?a.kickoff.getTime():0,tb=b.kickoff?b.kickoff.getTime():0;return ta-tb;
+  });
+  return out;
+}
 function loadJogos(){
   if(jogosLoading)return;jogosLoading=true;
   $id('jDateLabel').textContent=spDateLong();
   jStatus.textContent='Buscando os jogos de hoje…';
   jListEl.innerHTML='<p style="color:var(--muted);font-size:13.5px;margin:4px 0">Carregando os jogos de hoje…</p>';
   var d=todaySP();
-  var sources=[
-    '/api/jogos?d='+encodeURIComponent(d),
-    '/api/jogos',
-    'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d.replace(/-/g,''),
-    'https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer'
-  ];
-  var idx=0;
+  var espnUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d.replace(/-/g,'')+'&limit=1000';
+  function settle(p){return p.then(function(v){return {ok:true,v:v};}).catch(function(){return {ok:false,v:null};});}
+  /* ESPN direto SEMPRE + /api/jogos em paralelo: usa-se a lista MAIOR, mesclada sem duplicar.
+     Nunca aceitar a lista pequena do fallback se a ESPN tiver mais jogos. */
+  Promise.all([
+    settle(fetchJson(espnUrl)),
+    settle(fetchJson('/api/jogos?d='+encodeURIComponent(d))).then(function(r){
+      if(r.ok)return r;
+      return settle(fetchJson('/api/jogos'));
+    })
+  ]).then(function(res){
+    var espnGames=res[0].ok?extractGames(res[0].v):[];
+    var apiGames=res[1].ok?extractGames(res[1].v):[];
+    var merged=mergeJogos(espnGames,apiGames);
+    if(merged.length>=Math.max(espnGames.length,apiGames.length)&&merged.length){
+      finishJogos(merged);
+      return;
+    }
+    if(merged.length){finishJogos(merged);return;}
+    /* último recurso: TheSportsDB */
+    fetchJson('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer').then(function(data){
+      var fb=extractGames(data);
+      if(fb.length)finishJogos(fb);else failLoad();
+    }).catch(failLoad);
+  });
+  function finishJogos(found){
+    jogosLoading=false;jogosLoaded=true;
+    jogos=found;
+    jogos.forEach(function(g){loadBadge(g.homeBadge);loadBadge(g.awayBadge);});
+    if(!selGame||!jogos.some(function(x){return x.id===selGame.id;}))selGame=jogos[0];
+    jStatus.textContent=jogos.length+' jogo(s) hoje — toque num jogo para montar o banner dele, ou em “+ Lista” para montar o banner com vários jogos.';
+    renderJogos();updateJogosPreview();
+  }
   function failLoad(){
     jogosLoading=false;jogosLoaded=true;
     jListEl.innerHTML='';
     jStatus.textContent='Não foi possível carregar os jogos de hoje agora. Toque em “Atualizar jogos” para tentar de novo.';
     updateJogosPreview();
   }
-  function tryNext(){
-    if(idx>=sources.length){failLoad();return;}
-    var url=sources[idx++];
-    fetchJson(url).then(function(data){
-      var found=extractGames(data);
-      if(!found.length){tryNext();return;}
-      jogosLoading=false;jogosLoaded=true;
-      jogos=found;
-      jogos.forEach(function(g){loadBadge(g.homeBadge);loadBadge(g.awayBadge);});
-      if(!selGame||!jogos.some(function(x){return x.id===selGame.id;}))selGame=jogos[0];
-      jStatus.textContent=jogos.length+' jogo(s) hoje — toque num jogo para montar o banner dele, ou em “+ Lista” para montar o banner com vários jogos.';
-      renderJogos();updateJogosPreview();
-    }).catch(function(){tryNext();});
-  }
-  tryNext();
 }
 function renderJogos(){
   var q=(jFilter.value||'').trim().toLowerCase();
