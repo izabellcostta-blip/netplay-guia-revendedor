@@ -4,7 +4,7 @@ from flask import Flask, render_template, request, jsonify
 app = Flask(__name__)
 
 def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "NETPLAY-TV-Guia-Revendedor/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=12) as r:
         return json.loads(r.read().decode("utf-8", "ignore"))
 
