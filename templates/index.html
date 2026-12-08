@@ -97,7 +97,10 @@ details.lesson[open ] summary .chev{transform:rotate(180deg)}
 .drive-card .n{font-family:"Sora","Manrope",sans-serif;font-size:26px;font-weight:800;color:rgba(56,182,255,.35);line-height:1}
 .drive-card h3{color:var(--txt)}
 .drive-card:hover{border-color:var(--neon)}
-.copytext{white-space:pre-wrap;background:#060a14;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.6;color:#c9d6f2;margin:10px 0 12px;font-family:"Manrope",sans-serif}
+.copytext{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#060a14;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.6;color:#c9d6f2;margin:10px 0 12px;font-family:"Manrope",sans-serif}
+.grid>*{min-width:0}
+.card{min-width:0}
+.codebox code{overflow-wrap:anywhere}
 /* banner gen */
 .gen{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
 .field{margin-bottom:14px}
@@ -200,6 +203,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .jogo-card .jinfo{flex:1;min-width:0}
 .jogo-card .jteams{font-weight:800;font-size:14.5px;line-height:1.3}
 .jogo-card .jmeta{color:var(--muted);font-size:12.5px;margin-top:2px}
+.jogo-card .jwatch{display:block;color:#7dd3fc;font-size:12.5px;font-weight:700;margin-top:2px}
+.jogo-card .jwatch b{color:#bae6fd;font-weight:800}
 .jogo-card .jchip{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:rgba(245,197,66,.15);color:#f5c542;border:1px solid rgba(245,197,66,.4)}
 .jogo-card .jadd{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:9px;padding:8px 10px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit}
 .jogo-card .jadd.on{background:#16a34a;border-color:#16a34a;color:#fff}
@@ -222,6 +227,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .jprev-vs{font-family:"Sora",sans-serif;font-weight:800;font-size:7cqw;color:var(--acc)}
 .jprev-time{margin-top:3.2cqw;font-family:"Sora",sans-serif;font-weight:800;font-size:5.4cqw}
 .jprev-time small{display:block;font-family:"Manrope",sans-serif;font-weight:600;font-size:3.4cqw;color:#cfe3c8;margin-top:.8cqw}
+.jprev-watch{margin:2.6cqw auto 0;width:max-content;max-width:100%;background:rgba(14,116,233,.20);border:1px solid rgba(125,211,252,.55);color:#e0f2fe;font-weight:700;font-size:3.5cqw;line-height:1.3;padding:1.8cqw 3.4cqw;border-radius:999px;text-align:center}
+.jprev-watch b{color:#7dd3fc;font-weight:800}
 .jprev-list{display:flex;flex-direction:column;gap:2.2cqw;margin-top:1cqw;overflow:hidden}
 .jprev-row{display:flex;align-items:center;gap:2.6cqw;background:rgba(3,10,6,.55);border:1px solid rgba(255,255,255,.14);border-radius:2.2cqw;padding:2.4cqw 3cqw}
 .jprev-row img{width:8.5cqw;height:8.5cqw;object-fit:contain;flex:none}
@@ -233,6 +240,88 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .jprev-cta .jwatch b{color:var(--acc)}
 .jprev-cta .jcompany{font-family:"Sora",sans-serif;font-weight:800;font-size:7.6cqw;color:var(--acc);line-height:1.1;text-transform:uppercase}
 .jprev-wa{margin:1.5cqw auto 0;background:#16a34a;color:#fff;font-weight:800;font-size:4cqw;padding:2.2cqw 5cqw;border-radius:999px;font-family:"Sora",sans-serif;white-space:nowrap;width:max-content;max-width:100%}
+/* ===== compartilhar / legenda / lançamentos ===== */
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.copy-btn.big{min-height:52px;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.02em;border-radius:12px;padding:12px 10px}
+.copy-btn.big.green-b{background:#16a34a;border-color:#16a34a;color:#fff}
+.copy-btn.big.green-b:hover{background:#15803d}
+.launch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.launch-item{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:7px;cursor:pointer;color:var(--txt);font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:5px;transition:border-color .2s,transform .2s}
+.launch-item:hover{border-color:var(--neon)}
+.launch-item img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#101a30;display:block}
+.launch-item .ln{font-weight:700;font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.launch-item .lm{color:var(--muted);font-size:11.5px;font-weight:600}
+/* ===== visual moderno 2027 ===== */
+::selection{background:rgba(56,182,255,.35)}
+.topbar{background:rgba(4,7,14,.85);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card,.menu-card,details.lesson,.preview-box{background:linear-gradient(180deg,rgba(24,36,62,.66),rgba(9,14,27,.92));border:1px solid rgba(96,150,255,.20);box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.menu-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.menu-card .ic,.sec-head .ic{box-shadow:0 10px 24px rgba(47,123,255,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn{background:linear-gradient(180deg,#3f8cff,#2f7bff);box-shadow:0 12px 26px rgba(47,123,255,.30)}
+.btn.green{background:linear-gradient(180deg,#25cf62,#16a34a);box-shadow:0 12px 26px rgba(34,197,94,.26)}
+.btn.amber{background:linear-gradient(180deg,#f0a22e,#d97706);box-shadow:0 12px 26px rgba(245,166,35,.24)}
+.btn.violet{background:linear-gradient(180deg,#9d6bff,#8b5cf6);box-shadow:0 12px 26px rgba(139,92,246,.26)}
+.btn.grey{background:linear-gradient(180deg,#3d4f6d,#334155);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.btn.ghost{background:rgba(19,29,51,.75);box-shadow:none}
+.btn{transition:transform .15s ease,filter .15s ease,box-shadow .2s ease}
+.field input,.field select,.field textarea{transition:border-color .2s ease,box-shadow .2s ease}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(56,182,255,.18)}
+.jogo-card,.sr-item,.drive-card{transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.fmt-btn,.jmode-btn{transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.copy-btn{transition:border-color .2s ease,background .2s ease}
+.hero-logo-card{box-shadow:0 28px 64px rgba(0,0,0,.55),0 0 0 6px rgba(56,182,255,.06),0 14px 42px rgba(34,140,255,.25)}
+footer{border-top:1px solid rgba(96,150,255,.16)}
+#waFloat{box-shadow:0 14px 32px rgba(34,197,94,.45),0 0 0 5px rgba(34,197,94,.12)}
+@media(hover:hover){
+  .menu-card:hover{transform:translateY(-4px);border-color:rgba(56,182,255,.55);box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(56,182,255,.22)}
+  .launch-item:hover{transform:translateY(-3px)}
+  .drive-card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-card,.launch-item,.drive-card,.btn{transition:none}
+  html{scroll-behavior:auto}
+}
+/* ===== mobile 390px ===== */
+@media(max-width:760px){
+  .wrap{padding:0 14px 110px}
+  .gen{grid-template-columns:minmax(0,1fr)}
+  .gen>*{min-width:0}
+  .topbar-in{padding:9px 12px}
+  .search input{font-size:16px}
+  .hero{padding-top:22px}
+  .hero h1{font-size:27px}
+  .hero-cta .btn{width:100%;min-height:52px;font-size:15px}
+  .menu{gap:12px;margin-top:26px}
+  .menu-card{padding:22px 16px 18px;border-radius:16px}
+  .menu-card .btn{width:100%;min-height:48px}
+  .menu-card p{font-size:14px}
+  .sec-head{gap:11px}
+  .sec-head .ic{width:42px;height:42px}
+  .sec-sub{font-size:14.5px}
+  .card{padding:17px 15px}
+  .field input,.field select,.field textarea{font-size:16px;padding:13px 14px;border-radius:12px}
+  .field textarea{min-height:110px}
+  button,.copy-btn,.file-btn{min-height:48px}
+  .fmt-btn,.jmode-btn{min-height:58px;font-size:14px}
+  .share-row{grid-template-columns:1fr}
+  .copy-btn.big{min-height:54px;font-size:14.5px}
+  .jogo-card{flex-wrap:wrap;padding:14px;gap:10px}
+  .jogo-card .jinfo{flex:1 1 180px}
+  .jogo-card .jadd{width:100%;min-height:46px;font-size:13.5px}
+  .jogos-list{max-height:72vh}
+  .launch-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+  .sr-item{padding:12px}
+  .sr-item img{width:48px;height:70px}
+  .preview-box{padding:12px}
+  .codebox{flex-wrap:wrap}
+  .codebox code{font-size:14px}
+  .codebox .copy-btn{width:100%}
+  .grid.c3{grid-template-columns:1fr}
+  #toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 88px);max-width:92vw;text-align:center}
+  .bprev-wa{max-width:94%;overflow:hidden;text-overflow:ellipsis}
+  .back-bar{margin:14px 0 16px}
+  .back-bar .btn{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -292,7 +381,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
     </div>
     <div class="menu-card" data-search="jogos do dia futebol banner jogo hoje escudos partidas brasileirão ao vivo">
       <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.2 2.3-1.2 3.8h-4L8.8 9.3 12 7ZM3.4 9.5l3.8.6M20.6 9.5l-3.8.6M7 19.5l1.8-3.3M17 19.5l-1.8-3.3"/></svg></div>
-      <h3>Jogos do Dia ⚽</h3><p>Os jogos de futebol de hoje com escudos, liga e horário — banner profissional de um jogo ou da lista do dia, com sua logo.</p>
+      <h3>Jogos do Dia ⚽</h3><p>Os jogos de futebol de hoje com escudos, competição, horário e onde assistir — banner profissional de um jogo ou da lista do dia, com sua logo.</p>
       <a class="btn sm green" href="#/jogos">VER JOGOS DE HOJE</a>
     </div>
     <div class="menu-card" data-search="suporte rápido checklist canal não abre faq perguntas frequentes dúvidas ajuda">
@@ -307,6 +396,100 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
     </div>
   </nav>
   <div class="no-results" id="noResults">Nada encontrado com essa busca. Tente “painel”, “código”, “plano” ou “banner”.</div>
+
+  <!-- ATALHOS RÁPIDOS -->
+  <div class="sec-head" style="margin-top:44px"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.8"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div><h2>Atalhos rápidos da operação</h2></div>
+  <p class="sec-sub">Planos oficiais, cadastro do cliente e canais da NETPLAY — tudo a um toque.</p>
+  <div class="grid c3">
+    <div class="card plan">
+      <span class="tagchip">MAIS BARATO</span>
+      <h3>Por Ativos</h3>
+      <div class="price">R$ 25 <small>adesão única</small></div>
+      <ul>
+        <li><b style="color:#fff">500 créditos</b> no painel próprio NETPLAY TV</li>
+        <li><b style="color:#fff">R$ 5 por cliente ativo/mês</b> (mínimo de 5)</li>
+        <li>Sem mensalidade — paga só pelo que usar</li>
+      </ul>
+      <p style="margin-top:12px"><a class="btn sm" href="#/links">VER DETALHES</a></p>
+    </div>
+    <div class="card plan">
+      <h3>Mensalista Básico</h3>
+      <div class="price">R$ 100 <small>/mês · 1º mês R$ 50</small></div>
+      <ul>
+        <li><b style="color:#fff">300 créditos por mês</b></li>
+        <li>Com app com a sua logo: <b style="color:#fff">R$ 150/mês</b> (1º mês R$ 100)</li>
+        <li>Cria revendedores com os créditos do mês</li>
+      </ul>
+      <p style="margin-top:12px"><a class="btn sm" href="#/links">VER DETALHES</a></p>
+    </div>
+    <div class="card plan">
+      <span class="tagchip">ILIMITADO</span>
+      <h3>Mensalista Ultra Master</h3>
+      <div class="price">R$ 200 <small>/mês · 1º mês R$ 100</small></div>
+      <ul>
+        <li><b style="color:#fff">Créditos ilimitados</b></li>
+        <li>Com app com a sua logo: <b style="color:#fff">R$ 250/mês</b> (1º mês R$ 200)</li>
+        <li>Cria revendedores ilimitados, com créditos limitados para eles</li>
+      </ul>
+      <p style="margin-top:12px"><a class="btn sm" href="#/links">VER DETALHES</a></p>
+    </div>
+  </div>
+  <div class="grid c2" style="margin-top:14px">
+    <div class="card">
+      <h3>🔗 Cadastro único do revendedor — já com 1 crédito</h3>
+      <p>Um link só para todos os planos. O cliente se cadastra e já testa o painel com <b style="color:#fff">1 crédito</b>:</p>
+      <div class="codebox"><code>https://netplaytvbr.sigma.st/#/rs/YB1wmMYDvm/BV4D3rLaqZ</code><button class="copy-btn" data-copy="https://netplaytvbr.sigma.st/#/rs/YB1wmMYDvm/BV4D3rLaqZ">Copiar link</button></div>
+      <p style="margin-top:12px"><a class="btn sm green" href="https://netplaytvbr.sigma.st/#/rs/YB1wmMYDvm/BV4D3rLaqZ" target="_blank" rel="noopener">ABRIR CADASTRO</a></p>
+    </div>
+    <div class="card">
+      <h3>💬 Suporte e comunidade</h3>
+      <p>Atendimento oficial NETPLAY TV no WhatsApp <b style="color:#fff">(13) 98881-7584</b> — seg a sáb 08h–23h, dom até 16h. Na comunidade você recebe avisos, novidades e os planos de revenda.</p>
+      <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn sm green" href="https://wa.me/5513988817584" target="_blank" rel="noopener">SUPORTE NO WHATSAPP</a>
+        <a class="btn sm ghost" href="https://wa.me/5513988817584?text=Quero%20entrar%20na%20comunidade%20NETPLAY%20TV%20BR" target="_blank" rel="noopener">PEDIR CONVITE DA COMUNIDADE</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- TEXTOS PRONTOS -->
+  <div class="sec-head" style="margin-top:40px"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><h2>Textos prontos para vender</h2></div>
+  <p class="sec-sub">Copie, cole no WhatsApp do cliente e venda. Os textos já estão formatados (negrito do WhatsApp com um asterisco).</p>
+  <div class="grid c3">
+    <div class="card">
+      <h3>🎬 Teste grátis — cliente final</h3>
+      <div class="copytext" id="txtTesteGratis">*TESTE GRÁTIS — NETPLAY TV* 🎬
+
+Quer conhecer sem compromisso? Eu te libero um *teste grátis* para assistir à programação: canais ao vivo, filmes, séries e novelas em um app só, com qualidade HD.
+
+Me diz em qual aparelho você vai assistir (Smart TV, TV Box, celular…) que eu já te passo tudo certinho.
+
+*NETPLAY TV — Seu entretenimento, sem complicação.*</div>
+      <button class="copy-btn" data-copytext="txtTesteGratis">Copiar texto</button>
+    </div>
+    <div class="card">
+      <h3>💰 Planos — novo revendedor</h3>
+      <div class="copytext" id="txtPlanosRevenda">*SEJA REVENDEDOR NETPLAY TV* 💰
+
+Monte sua renda com o painel próprio NETPLAY TV (3 servidores):
+
+*Por Ativos* — adesão R$ 25 · 500 créditos · R$ 5/ativo/mês (mín. 5) · sem mensalidade
+*Básico* — 300 créditos/mês · R$ 100/mês (1º mês R$ 50)
+*Ultra Master* — créditos ilimitados · R$ 200/mês (1º mês R$ 100)
+
+Cadastre-se neste link e já teste o painel com *1 crédito*:
+https://netplaytvbr.sigma.st/#/rs/YB1wmMYDvm/BV4D3rLaqZ</div>
+      <button class="copy-btn" data-copytext="txtPlanosRevenda">Copiar texto</button>
+    </div>
+    <div class="card">
+      <h3>⚽ Jogos do dia</h3>
+      <div class="copytext" id="txtJogosDia">⚽ *JOGOS DO DIA — É AQUI NA NETPLAY TV*
+
+Os principais jogos de hoje *ao vivo* e em alta qualidade: Brasileirão, Libertadores, Liga dos Campeões e muito mais — sem travar e sem mensalidade de TV por assinatura.
+
+Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
+      <button class="copy-btn" data-copytext="txtJogosDia">Copiar texto</button>
+    </div>
+  </div>
   </div><!-- /pagina inicial -->
 
   <!-- 1. APPS -->
@@ -530,6 +713,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
           <div class="search-results" id="bResults" role="listbox" aria-label="Resultados da busca"></div>
           <p class="search-status" id="bStatus">Digite o nome e toque na capa do conteúdo para montar o banner.</p>
         </div>
+        <div class="field"><label>🔥 Lançamentos da semana — toque na capa para montar o banner</label>
+          <div class="launch-grid" id="launchGrid"><p class="search-status" style="margin:0">Carregando lançamentos…</p></div>
+        </div>
         <div class="field"><label for="bCompany">Nome da empresa</label><input id="bCompany" type="text" value="NETPLAY TV" maxlength="30"></div>
         <div class="field"><label for="bWhats">WhatsApp (opcional)</label><input id="bWhats" type="text" placeholder="Ex.: (13) 98881-7584" maxlength="24"></div>
         <div class="field"><label for="bAccent">Cor do destaque</label>
@@ -565,6 +751,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
         </div>
         <button class="btn" id="bDownload" type="button" style="width:100%;background:#ef2b2b;font-size:16px;padding:16px 18px">⬇ BAIXAR BANNER EM ALTA QUALIDADE</button>
         <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0;text-align:center" id="bDownloadNote">PNG em 1080 × 1920 (Story 9:16) — alta qualidade</p>
+        <div class="share-row">
+          <button type="button" class="copy-btn big" id="bCopyCaption">📋 COPIAR LEGENDA PRONTA</button>
+          <button type="button" class="copy-btn big green-b" id="bShare">📤 COMPARTILHAR NO WHATSAPP</button>
+        </div>
       </div>
       <div class="preview-box">
         <div class="bprev-wrap">
@@ -597,7 +787,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
   <section class="blk page" id="jogos" data-route="jogos" data-search="jogos do dia futebol hoje escudos partidas banner jogo brasileirão">
     <div class="back-bar"><a class="btn ghost sm" href="#/">← Voltar ao menu</a><span class="crumb">GUIA DO REVENDEDOR NETPLAY TV</span></div>
     <div class="sec-head"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l3.2 2.3-1.2 3.8h-4L8.8 9.3 12 7ZM3.4 9.5l3.8.6M20.6 9.5l-3.8.6M7 19.5l1.8-3.3M17 19.5l-1.8-3.3"/></svg></div><h2>Jogos do Dia ⚽ Banner Profissional</h2></div>
-    <p class="sec-sub">Os <b style="color:#fff">jogos de futebol de hoje</b> carregam sozinhos, com <b style="color:#fff">escudos, liga e horário de Brasília</b>. Toque num jogo para montar o banner dele — ou adicione vários à <b style="color:#fff">lista “Jogos do Dia”</b> e gere um banner com todos. Sua logo transparente entra no canto, igual ao gerador de filmes.</p>
+    <p class="sec-sub">Os <b style="color:#fff">jogos de futebol de hoje</b> carregam sozinhos, com <b style="color:#fff">escudos, competição, horário de Brasília e onde assistir</b> (os canais de cada competição no Brasil). Toque num jogo para montar o banner dele — ou adicione vários à <b style="color:#fff">lista “Jogos do Dia”</b> e gere um banner com todos. Sua logo transparente entra no canto, igual ao gerador de filmes.</p>
     <div class="gen">
       <div class="card">
         <div class="field"><label>Modo do banner</label>
@@ -625,6 +815,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
         <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px">A logo é a mesma do gerador de filmes/séries: a <b style="color:#fff">sua logo</b> enviada lá, ou a <b style="color:#fff">NETPLAY TV transparente</b> padrão.</p>
         <button class="btn green" id="jDownload" type="button" style="width:100%;font-size:16px;padding:16px 18px">⬇ BAIXAR BANNER EM ALTA QUALIDADE</button>
         <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0;text-align:center" id="jDownloadNote">PNG em 1080 × 1920 (Story 9:16) — alta qualidade</p>
+        <div class="share-row">
+          <button type="button" class="copy-btn big" id="jCopyCaption">📋 COPIAR LEGENDA PRONTA</button>
+          <button type="button" class="copy-btn big green-b" id="jShare">📤 COMPARTILHAR NO WHATSAPP</button>
+        </div>
       </div>
       <div class="preview-box">
         <div class="bprev-wrap">
@@ -644,6 +838,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
                   <div class="jprev-team"><span class="jph" id="jPhAway">⚽</span><img id="jBadgeAway" alt="Escudo do time visitante" style="display:none"><span class="jtname" id="jNameAway">Visitante</span></div>
                 </div>
                 <div class="jprev-time"><span id="jPrevTime">--:--</span><small>horário de Brasília</small></div>
+                <div class="jprev-watch" id="jPrevWatch" style="display:none"></div>
               </div>
               <div class="jprev-list" id="jPrevList" style="display:none"></div>
               <div class="jprev-cta">
@@ -787,7 +982,7 @@ function updatePreview(){
   bPrevCompany.textContent=(bCompany.value||'Sua Empresa');
   var yr=(bYear.value||'').trim();
   bPrevTitle.textContent=((bTitle.value||'Título do conteúdo').toUpperCase())+(yr?' · '+yr:'');
-  bPrevSyn.textContent=bSynopsis.value||'A sinopse do conteúdo escolhido aparece aqui. Busque pelo nome, toque na capa certa e o banner monta sozinho — ou escreva a sinopse manualmente.';
+  bPrevSyn.textContent=synTranslating?'Traduzindo sinopse…':(bSynopsis.value||'A sinopse do conteúdo escolhido aparece aqui. Busque pelo nome, toque na capa certa e o banner monta sozinho — ou escreva a sinopse manualmente.');
   if(bWhats.value.trim()){bPrevWa.style.display='';bPrevWa.textContent='WhatsApp: '+bWhats.value.trim();}
   else bPrevWa.style.display='none';
   if(coverSrc){bPrevCoverImg.src=coverSrc;bPrevCoverImg.style.display='block';bPrevCoverPh.style.display='none';}
@@ -801,7 +996,7 @@ function updatePreview(){
 }
 [bCompany,bWhats,bTitle,bYear,bSynopsis].forEach(function(el){el.addEventListener('input',updatePreview);});
 [bAccent,bBg].forEach(function(el){el.addEventListener('change',updatePreview);});
-bType.addEventListener('change',function(){bResults.classList.remove('open');bResults.innerHTML='';bStatus.textContent='Digite o nome e toque na capa do conteúdo para montar o banner.';});
+bType.addEventListener('change',function(){bResults.classList.remove('open');bResults.innerHTML='';bStatus.textContent='Digite o nome e toque na capa do conteúdo para montar o banner.';launchLoaded=false;loadLancamentos();});
 /* ----- busca de capas: 1º tenta /api/buscar do próprio site (proxy); se falhar, Cinemeta (Stremio) direto do navegador; TVMaze complementa séries. APIs públicas, sem chave. ----- */
 var searchTimer=null,searchSeq=0;
 bSearch.addEventListener('input',function(){
@@ -915,34 +1110,52 @@ function renderResults(items){
   });
   bResults.classList.add('open');
 }
-var translateSeq=0;
+var translateSeq=0,synTranslating=false;
 function translateSynopsis(text,doneLabel){
   var raw=(text||'').trim();
-  if(!raw){return;}
+  if(!raw)return;
   var seq=++translateSeq;
-  bStatus.textContent='Traduzindo a sinopse para português…';
-  fetch('/api/traduzir?texto='+encodeURIComponent(raw)).then(function(r){
-    if(!r.ok)throw new Error('http '+r.status);
-    var ct=r.headers.get('content-type')||'';
-    return ct.indexOf('json')>-1?r.json():r.text();
-  }).then(function(data){
+  synTranslating=true;
+  bSynopsis.value='';
+  bStatus.textContent='Traduzindo sinopse…';
+  updatePreview();
+  function attempt(n){
+    return fetch('/api/traduzir?texto='+encodeURIComponent(raw)).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      var ct=r.headers.get('content-type')||'';
+      return ct.indexOf('json')>-1?r.json():r.text();
+    }).then(function(data){
+      var tr='';
+      if(typeof data==='string')tr=data;
+      else if(data)tr=data.traducao||data.traduzido||data.translated||data.translation||data.texto||data.result||data.translatedText||'';
+      tr=(tr||'').trim();
+      if(!tr)throw new Error('vazio');
+      return tr;
+    }).catch(function(err){
+      if(n<1)return attempt(n+1);
+      throw err;
+    });
+  }
+  attempt(0).then(function(tr){
     if(seq!==translateSeq)return;
-    var tr='';
-    if(typeof data==='string')tr=data;
-    else if(data)tr=data.traducao||data.traduzido||data.translated||data.translation||data.texto||data.result||data.translatedText||'';
-    tr=(tr||'').trim();
-    if(tr){bSynopsis.value=tr;updatePreview();}
+    synTranslating=false;
+    bSynopsis.value=tr;
+    updatePreview();
     bStatus.textContent=doneLabel||'Sinopse em português pronta ✓ (você pode editar se quiser)';
   }).catch(function(){
     if(seq!==translateSeq)return;
-    /* tradução indisponível: mantém a sinopse original, editável */
-    bStatus.textContent=doneLabel||'Conteúdo selecionado ✓ — sinopse original mantida e editável.';
+    synTranslating=false;
+    bSynopsis.value=raw;
+    updatePreview();
+    bStatus.textContent='⚠ Não consegui traduzir a sinopse agora — ela ficou no idioma original. Edite para português ou toque no conteúdo de novo para tentar outra vez.';
   });
 }
 function selectContent(it){
+  translateSeq++;
+  synTranslating=false;
   bTitle.value=it.name;
   if(it.year)bYear.value=it.year;
-  if(it.syn)bSynopsis.value=it.syn;
+  bSynopsis.value='';
   bResults.classList.remove('open');
   if(it.img)loadCover(hiResPoster(it.img));else{coverImg=null;coverSrc='';}
   updatePreview();
@@ -956,7 +1169,6 @@ function selectContent(it){
       var my=m.releaseInfo||m.year||((m.released||'')+'').slice(0,4);
       if(my)bYear.value=my;
       var fullSyn=m.description?stripHtml(m.description):'';
-      if(fullSyn)bSynopsis.value=fullSyn;
       if(m.poster)loadCover(hiResPoster(m.poster));
       updatePreview();
       var finalSyn=fullSyn||it.syn||'';
@@ -998,12 +1210,12 @@ function wireUpload(btnId,fileId,nameId,cb){
 }
 wireUpload('bLogoBtn','bLogoFile','bLogoName',function(dataUrl){
   var im=new Image();
-  im.onload=function(){userLogoImg=im;userLogoSrc=dataUrl;$id('bLogoReset').classList.remove('hidden');updatePreview();};
+  im.onload=function(){userLogoImg=im;userLogoSrc=dataUrl;saveLogoPref(dataUrl);$id('bLogoReset').classList.remove('hidden');updatePreview();updateJogosPreview();};
   im.src=dataUrl;
 });
 $id('bLogoReset').addEventListener('click',function(){
-  userLogoImg=null;userLogoSrc='';$id('bLogoFile').value='';$id('bLogoName').textContent='Logo NETPLAY TV transparente (padrão)';
-  $id('bLogoReset').classList.add('hidden');updatePreview();
+  userLogoImg=null;userLogoSrc='';clearLogoPref();$id('bLogoFile').value='';$id('bLogoName').textContent='Logo NETPLAY TV transparente (padrão)';
+  $id('bLogoReset').classList.add('hidden');updatePreview();updateJogosPreview();
 });
 wireUpload('bCoverBtn','bCoverFile','bCoverName',function(dataUrl){
   var im=new Image();
@@ -1134,7 +1346,7 @@ var jCanvas=$id('jogosCanvas'),jCtx=jCanvas.getContext('2d');
 var jListEl=$id('jList'),jStatus=$id('jStatus'),jFilter=$id('jFilter'),jCompanyEl=$id('jCompany'),jWhatsEl=$id('jWhats');
 var jogos=[],jogosLoaded=false,jogosLoading=false,selGame=null,listGames=[],jogosMode='single',jogosFormat='story';
 var badgeImgs={};
-var TOP_LEAGUE_KEYS=['brasileir','copa do brasil','libertadores','sul-americana','sudamericana','copa libertadores','premier league','la liga','champions league','serie a','bundesliga','ligue 1','primeira liga','paulista','carioca','mineiro','gaucho','gaúcho','mls','europa league'];
+var TOP_LEAGUE_KEYS=['brasileir','copa do brasil','libertadores','sul-americana','sudamericana','copa libertadores','premier league','la liga','champions league','campeões','serie a','bundesliga','ligue 1','primeira liga','paulista','carioca','mineiro','gaucho','gaúcho','mls','europa league'];
 function todaySP(){
   try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
   catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -1170,20 +1382,90 @@ function fmtDateSP(d){
 function normGame(e){
   if(!e)return null;
   var home=e.strHomeTeam||e.homeTeam||e.home||e.casa||e.strHome||e.teamHome||'';
-  var away=e.strAwayTeam||e.awayTeam||e.away||e.visitante||e.strAway||e.teamAway||'';
+  var away=e.strAwayTeam||e.awayTeam||e.away||e.fora||e.visitante||e.strAway||e.teamAway||'';
   if(!home||!away)return null;
+  var hora=e.strTime||e.time||e.hora||'';
+  var ts=e.strTimestamp||e.timestamp||e.datetime||e.data_hora||'';
+  if(hora&&/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test((''+hora).trim())){if(!ts)ts=hora;hora='';}
+  var st=e.status||e.situacao||'';
+  if(st&&/^(pre|scheduled|agendado|not.?started|ns)$/i.test((''+st).trim()))st='';
   var g={
-    id:(e.idEvent||e.id||(home+'x'+away+(e.strTime||e.time||''))),
+    id:(e.idEvent||e.id||(home+'x'+away+(hora||ts||''))),
     home:home,away:away,
     league:e.strLeague||e.league||e.liga||e.competition||'Futebol',
     date:e.dateEvent||e.date||e.data||'',
-    time:e.strTime||e.time||e.hora||'',
-    timestamp:e.strTimestamp||e.timestamp||e.datetime||'',
-    homeBadge:e.strHomeTeamBadge||e.homeBadge||e.homeTeamBadge||e.strHomeBadge||'',
-    awayBadge:e.strAwayTeamBadge||e.awayBadge||e.awayTeamBadge||e.strAwayBadge||'',
+    time:hora,
+    timestamp:ts,
+    homeBadge:e.strHomeTeamBadge||e.homeBadge||e.homeTeamBadge||e.strHomeBadge||e.escudo_casa||e.escudoCasa||'',
+    awayBadge:e.strAwayTeamBadge||e.awayBadge||e.awayTeamBadge||e.strAwayBadge||e.escudo_fora||e.escudoFora||'',
     venue:e.strVenue||e.venue||e.estadio||'',
-    country:e.strCountry||e.country||''
+    country:e.strCountry||e.country||'',
+    watch:e.onde_assistir||e.ondeAssistir||e.watch||e.transmissao||'',
+    statusTxt:st||'',
+    scoreTxt:e.placar||e.score||''
   };
+  if(!g.watch)g.watch=watchForLeague(g.league);
+  g.kickoff=gameKickoff(g);
+  g.timeSP=fmtTimeSP(g.kickoff);
+  g.top=isTopGame(g);
+  return g;
+}
+/* ----- fonte ESPN (mesma base de resultados exibida no Google) ----- */
+var ESPN_LEAGUE_PT={'UEFA Champions League':'Liga dos Campeões','UEFA Europa League':'Liga Europa','UEFA Europa Conference League':'Conference League','English Premier League':'Premier League','Spanish LaLiga':'La Liga','Spanish Segunda División':'La Liga 2 (Espanha)','Italian Serie A':'Campeonato Italiano','Italian Serie B':'Campeonato Italiano — Série B','German Bundesliga':'Bundesliga','German 2. Bundesliga':'Bundesliga 2','French Ligue 1':'Ligue 1','Portuguese Primeira Liga':'Campeonato Português','Dutch Eredivisie':'Campeonato Holandês','Brazilian Serie A':'Brasileirão Série A','Brazilian Serie B':'Brasileirão Série B','Brazilian Copa do Brasil':'Copa do Brasil','Copa Libertadores':'Libertadores','Copa Sudamericana':'Sul-Americana','AFC Champions League Elite':'Champions da Ásia','AFC Champions League Two':'Champions da Ásia 2','EFL Championship':'Championship (Inglaterra)','EFL League One':'League One (Inglaterra)','EFL Trophy':'EFL Trophy (Inglaterra)','Scottish Premiership':'Campeonato Escocês','Turkish Super Lig':'Campeonato Turco','MLS':'MLS','Mexican Liga MX':'Campeonato Mexicano','Argentine Liga Profesional':'Campeonato Argentino','Chilean Primera División':'Campeonato Chileno','Colombian Primera A':'Campeonato Colombiano','Peruvian Primera División':'Campeonato Peruano','South African Premiership':'Campeonato Sul-Africano','Indian Super League':'Campeonato Indiano','Indian Football League':'Campeonato Indiano','Liga F':'Liga F (Espanha)','National League':'National League (Inglaterra)','Keuken Kampioen Divisie':'2ª Divisão da Holanda'};
+function espnLeagueName(comp){
+  var note=(comp&&comp.altGameNote)||'';
+  var base=note.split(',')[0].trim();
+  if(!base)return 'Futebol';
+  return ESPN_LEAGUE_PT[base]||base;
+}
+function watchForLeague(league){
+  var l=(' '+(league||'').toLowerCase()+' ');
+  if(l.indexOf('ásia')>-1||l.indexOf('asia')>-1)return 'Disney+';
+  if(l.indexOf('campeões')>-1||l.indexOf('champions league')>-1)return 'SBT, TNT e HBO Max';
+  if(l.indexOf('libertadores')>-1)return 'Globo, ESPN, Disney+ e Paramount+';
+  if(l.indexOf('sul-americana')>-1||l.indexOf('sudamericana')>-1)return 'SBT, ESPN, Disney+ e Paramount+';
+  if(l.indexOf('liga europa')>-1||l.indexOf('europa league')>-1)return 'CazéTV e Disney+';
+  if(l.indexOf('conference')>-1)return 'Disney+';
+  if(l.indexOf('copa do brasil')>-1)return 'Globo, sportv, Premiere e Prime Video';
+  if(l.indexOf('brasileirão')>-1||l.indexOf('brasileirao')>-1)return 'Globo, Premiere, sportv e Prime Video';
+  if(l.indexOf('premier league')>-1)return 'ESPN e Disney+';
+  if(l.indexOf('la liga')>-1)return 'ESPN e Disney+';
+  if(l.indexOf('italiano')>-1)return 'ESPN e Disney+';
+  if(l.indexOf('bundesliga')>-1)return 'sportv, RedeTV! e CazéTV';
+  if(l.indexOf('ligue 1')>-1)return 'CazéTV';
+  if(l.indexOf('português')>-1||l.indexOf('portugues')>-1)return 'ESPN e Disney+';
+  if(l.indexOf('championship')>-1)return 'ESPN e Disney+';
+  if(l.indexOf(' mls ')>-1)return 'Apple TV';
+  return '';
+}
+function normEspnEvent(e){
+  if(!e||!e.competitions||!e.competitions[0]||!e.competitions[0].competitors)return null;
+  var comp=e.competitions[0],hc=null,ac=null;
+  comp.competitors.forEach(function(c){if(c.homeAway==='home')hc=c;else if(c.homeAway==='away')ac=c;});
+  if(!hc||!ac||!hc.team||!ac.team)return null;
+  var league=espnLeagueName(comp);
+  var st=(comp.status&&comp.status.type)||{};
+  var statusTxt='',scoreTxt='';
+  if(st.state==='in')statusTxt='Em andamento'+(st.detail?' · '+st.detail:'');
+  else if(st.state==='post')statusTxt='Encerrado';
+  if(st.state==='in'||st.state==='post'){
+    if(hc.score!==undefined&&hc.score!==''&&ac.score!==undefined&&ac.score!=='')scoreTxt=(''+hc.score)+' × '+(''+ac.score);
+  }
+  var g={
+    id:e.id||((hc.team.displayName||'')+'x'+(ac.team.displayName||'')),
+    home:hc.team.displayName||hc.team.name||'',
+    away:ac.team.displayName||ac.team.name||'',
+    league:league,
+    date:'',time:'',timestamp:e.date||comp.startDate||'',
+    homeBadge:hc.team.logo||'',
+    awayBadge:ac.team.logo||'',
+    venue:(comp.venue&&comp.venue.fullName)||(e.venue&&e.venue.fullName)||'',
+    country:'',
+    watch:watchForLeague(league),
+    statusTxt:statusTxt,
+    scoreTxt:scoreTxt
+  };
+  if(!g.home||!g.away)return null;
   g.kickoff=gameKickoff(g);
   g.timeSP=fmtTimeSP(g.kickoff);
   g.top=isTopGame(g);
@@ -1200,7 +1482,10 @@ function extractGames(data){
   if(Array.isArray(data))arr=data;
   else if(data){arr=data.events||data.jogos||data.games||data.results||data.event||null;if(arr&&!Array.isArray(arr))arr=null;}
   var out=[];
-  (arr||[]).forEach(function(e){var g=normGame(e);if(g)out.push(g);});
+  (arr||[]).forEach(function(e){
+    var g=(e&&e.competitions&&e.competitions[0]&&e.competitions[0].competitors)?normEspnEvent(e):normGame(e);
+    if(g)out.push(g);
+  });
   out.sort(function(a,b){
     if(a.top!==b.top)return a.top?-1:1;
     var ta=a.kickoff?a.kickoff.getTime():0,tb=b.kickoff?b.kickoff.getTime():0;return ta-tb;
@@ -1221,19 +1506,34 @@ function loadJogos(){
   jStatus.textContent='Buscando os jogos de hoje…';
   jListEl.innerHTML='<p style="color:var(--muted);font-size:13.5px;margin:4px 0">Carregando os jogos de hoje…</p>';
   var d=todaySP();
-  var tsdb='https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer';
-  fetchJson('/api/jogos?d='+encodeURIComponent(d)).catch(function(){return fetchJson('/api/jogos');}).catch(function(){return fetchJson(tsdb);}).then(function(data){
+  var sources=[
+    '/api/jogos?d='+encodeURIComponent(d),
+    '/api/jogos',
+    'https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d.replace(/-/g,''),
+    'https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer'
+  ];
+  var idx=0;
+  function failLoad(){
     jogosLoading=false;jogosLoaded=true;
-    jogos=extractGames(data);
-    if(!jogos.length){jListEl.innerHTML='';jStatus.textContent='Nenhum jogo de futebol foi encontrado para hoje nas fontes consultadas. Toque em “Atualizar jogos” para tentar de novo.';updateJogosPreview();return;}
-    jogos.forEach(function(g){loadBadge(g.homeBadge);loadBadge(g.awayBadge);});
-    if(!selGame)selGame=jogos[0];
-    jStatus.textContent=jogos.length+' jogo(s) hoje — toque num jogo para montar o banner dele, ou em “+ Lista” para montar o banner com vários jogos.';
-    renderJogos();updateJogosPreview();
-  }).catch(function(){
-    jogosLoading=false;
-    jListEl.innerHTML='';jStatus.textContent='Não foi possível carregar os jogos agora (sem conexão com a fonte de jogos). Toque em “Atualizar jogos” para tentar novamente.';
-  });
+    jListEl.innerHTML='';
+    jStatus.textContent='Não foi possível carregar os jogos de hoje agora. Toque em “Atualizar jogos” para tentar de novo.';
+    updateJogosPreview();
+  }
+  function tryNext(){
+    if(idx>=sources.length){failLoad();return;}
+    var url=sources[idx++];
+    fetchJson(url).then(function(data){
+      var found=extractGames(data);
+      if(!found.length){tryNext();return;}
+      jogosLoading=false;jogosLoaded=true;
+      jogos=found;
+      jogos.forEach(function(g){loadBadge(g.homeBadge);loadBadge(g.awayBadge);});
+      if(!selGame||!jogos.some(function(x){return x.id===selGame.id;}))selGame=jogos[0];
+      jStatus.textContent=jogos.length+' jogo(s) hoje — toque num jogo para montar o banner dele, ou em “+ Lista” para montar o banner com vários jogos.';
+      renderJogos();updateJogosPreview();
+    }).catch(function(){tryNext();});
+  }
+  tryNext();
 }
 function renderJogos(){
   var q=(jFilter.value||'').trim().toLowerCase();
@@ -1245,12 +1545,14 @@ function renderJogos(){
     shown++;
     var card=document.createElement('div');card.className='jogo-card'+(g.top?' top':'')+((selGame&&selGame.id===g.id)?' sel':'');
     var inList=listGames.some(function(x){return x.id===g.id;});
-    card.innerHTML='<span class="jbadges"><img alt=""><span class="vs">✕</span><img alt=""></span><span class="jinfo"><span class="jteams"></span><span class="jmeta" style="display:block"></span></span>'+(g.top?'<span class="jchip">⭐ DESTAQUE</span>':'')+'<button type="button" class="jadd'+(inList?' on':'')+'">'+(inList?'✓ Na lista':'+ Lista')+'</button>';
+    card.innerHTML='<span class="jbadges"><img alt=""><span class="vs">✕</span><img alt=""></span><span class="jinfo"><span class="jteams"></span><span class="jmeta" style="display:block"></span><span class="jwatch" style="display:none"></span></span>'+(g.top?'<span class="jchip">⭐ DESTAQUE</span>':'')+'<button type="button" class="jadd'+(inList?' on':'')+'">'+(inList?'✓ Na lista':'+ Lista')+'</button>';
     var imgs=card.querySelectorAll('.jbadges img');
     imgs[0].src=g.homeBadge||'';imgs[0].style.visibility=g.homeBadge?'visible':'hidden';
     imgs[1].src=g.awayBadge||'';imgs[1].style.visibility=g.awayBadge?'visible':'hidden';
     card.querySelector('.jteams').textContent=g.home+' × '+g.away;
-    card.querySelector('.jmeta').textContent=g.league+' · '+g.timeSP+' (Brasília)';
+    card.querySelector('.jmeta').textContent=g.league+' · '+g.timeSP+' (Brasília)'+(g.statusTxt?' · '+g.statusTxt:'')+(g.scoreTxt?' · '+g.scoreTxt:'');
+    var jwEl=card.querySelector('.jwatch');
+    if(g.watch){jwEl.style.display='block';jwEl.innerHTML='Onde assistir: <b></b>';jwEl.querySelector('b').textContent=g.watch;}
     card.addEventListener('click',function(){selGame=g;setJogosMode('single');renderJogos();updateJogosPreview();});
     card.querySelector('.jadd').addEventListener('click',function(ev){ev.stopPropagation();toggleListGame(g);});
     jListEl.appendChild(card);
@@ -1307,6 +1609,9 @@ function updateJogosPreview(){
     $id('jNameHome').textContent=g?g.home:'Time da casa';
     $id('jNameAway').textContent=g?g.away:'Visitante';
     $id('jPrevTime').textContent=g?g.timeSP:'--:--';
+    var jwPrev=$id('jPrevWatch');
+    if(g&&g.watch){jwPrev.style.display='';jwPrev.innerHTML='Onde assistir: <b></b>';jwPrev.querySelector('b').textContent=g.watch;}
+    else jwPrev.style.display='none';
     setBadge($id('jBadgeHome'),$id('jPhHome'),g?g.homeBadge:'');
     setBadge($id('jBadgeAway'),$id('jPhAway'),g?g.awayBadge:'');
   }else{
@@ -1322,7 +1627,7 @@ function updateJogosPreview(){
       im[0].src=g.homeBadge||'';im[0].style.visibility=g.homeBadge?'visible':'hidden';
       im[1].src=g.awayBadge||'';im[1].style.visibility=g.awayBadge?'visible':'hidden';
       row.querySelector('.t').textContent=g.home+' × '+g.away;
-      row.querySelector('.l').textContent=g.league;
+      row.querySelector('.l').textContent=g.league+(g.watch?' · Onde assistir: '+g.watch:'');
       row.querySelector('.jr-time').textContent=g.timeSP;
       box.appendChild(row);
     });
@@ -1395,14 +1700,14 @@ function drawJogosCanvas(){
     var ls=jFit(lg,'700',isStory?42:34,24,900);
     jCtx.font='700 '+ls+'px "Sora",sans-serif';jCtx.fillText(lg,W/2,contentTop+(isStory?30:24));
     /* escudos */
-    var bSize=isStory?330:215,bCY=contentTop+(isStory?300:175);
+    var bSize=isStory?330:195,bCY=contentTop+(isStory?300:150);
     drawBadge(g?badgeImgs[g.homeBadge]:null,W/2-(isStory?265:225),bCY,bSize,teamInitials(g?g.home:''));
     drawBadge(g?badgeImgs[g.awayBadge]:null,W/2+(isStory?265:225),bCY,bSize,teamInitials(g?g.away:''));
     jCtx.fillStyle=acc;jCtx.font='800 '+(isStory?96:70)+'px "Sora",sans-serif';
     jCtx.fillText('✕',W/2,bCY+(isStory?34:25));
     /* nomes */
     jCtx.fillStyle='#fff';
-    var nameY=bCY+bSize/2+(isStory?86:52);
+    var nameY=bCY+bSize/2+(isStory?86:48);
     [[g?g.home:'Time da casa',W/2-(isStory?265:225)],[g?g.away:'Visitante',W/2+(isStory?265:225)]].forEach(function(pair){
       jCtx.font='800 '+(isStory?46:36)+'px "Sora",sans-serif';
       var nl=jWrap(pair[0],isStory?430:330).slice(0,2);
@@ -1413,8 +1718,24 @@ function drawJogosCanvas(){
     jCtx.fillStyle='#fff';jCtx.font='800 '+(isStory?110:80)+'px "Sora",sans-serif';
     jCtx.fillText(g?g.timeSP:'--:--',W/2,timeY);
     jCtx.fillStyle='#cfe3c8';jCtx.font='600 '+(isStory?36:28)+'px "Manrope",sans-serif';
-    var sub='horário de Brasília'+(g&&g.kickoff?' · '+fmtDateSP(g.kickoff):'')+(g&&g.venue?' · '+g.venue:'');
+    var sub='horário de Brasília'+(g&&g.kickoff?' · '+fmtDateSP(g.kickoff):'')+(g&&g.statusTxt?' · '+g.statusTxt:'')+(g&&g.venue?' · '+g.venue:'');
     jCtx.fillText(sub,W/2,timeY+(isStory?58:46));
+    /* onde assistir */
+    if(g&&g.watch){
+      if(isStory){
+        jCtx.fillStyle='#7dd3fc';jCtx.font='700 30px "Sora",sans-serif';
+        jCtx.fillText('O N D E   A S S I S T I R',W/2,timeY+128);
+        jCtx.fillStyle='#fff';
+        var wfs=jFit(g.watch,'700',42,22,940);
+        jCtx.font='700 '+wfs+'px "Sora",sans-serif';
+        jCtx.fillText(g.watch,W/2,timeY+182);
+      }else{
+        jCtx.fillStyle='#dbeafe';
+        var wfs2=jFit('Onde assistir: '+g.watch,'700',29,19,940);
+        jCtx.font='700 '+wfs2+'px "Sora",sans-serif';
+        jCtx.fillText('Onde assistir: '+g.watch,W/2,timeY+94);
+      }
+    }
   }else{
     var maxR=isStory?7:4,rowH=isStory?128:94,gap=isStory?18:12;
     var ry=contentTop;
@@ -1434,8 +1755,11 @@ function drawJogosCanvas(){
       var tfs=jFit(g.home+' × '+g.away,'700',isStory?40:32,22,984-(tx2-48)-150);
       jCtx.font='700 '+tfs+'px "Sora",sans-serif';
       jCtx.fillText(g.home+' × '+g.away,tx2,ry+rowH/2-(isStory?8:6));
-      jCtx.fillStyle='#b9cfb0';jCtx.font='600 '+(isStory?28:22)+'px "Manrope",sans-serif';
-      jCtx.fillText(g.league,tx2,ry+rowH/2+(isStory?36:28));
+      jCtx.fillStyle='#b9cfb0';
+      var lgLine=g.league+(g.watch?' · Onde assistir: '+g.watch:'');
+      var lfs=jFit(lgLine,'600',isStory?28:22,15,984-(tx2-48)-150);
+      jCtx.font='600 '+lfs+'px "Manrope",sans-serif';
+      jCtx.fillText(lgLine,tx2,ry+rowH/2+(isStory?36:28));
       jCtx.textAlign='right';jCtx.fillStyle=acc;jCtx.font='800 '+(isStory?44:34)+'px "Sora",sans-serif';
       jCtx.fillText(g.timeSP,48+984-28,ry+rowH/2+(isStory?16:12));
       jCtx.textAlign='center';
@@ -1485,6 +1809,133 @@ $id('jDownload').addEventListener('click',function(){
 });
 updateJogosPreview();
 
+/* ---------- lembrar logo, empresa e WhatsApp neste navegador ---------- */
+var LSP={
+  get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},
+  set:function(k,v){try{if(v)window.localStorage.setItem(k,v);else window.localStorage.removeItem(k);}catch(e){}},
+  del:function(k){try{window.localStorage.removeItem(k);}catch(e){}}
+};
+function saveLogoPref(dataUrl){LSP.set('netplay_logo',dataUrl||'');}
+function clearLogoPref(){LSP.del('netplay_logo');}
+function syncProfile(save){
+  var comp=bCompany.value,wa=bWhats.value;
+  if(save){LSP.set('netplay_empresa',comp.trim());LSP.set('netplay_whats',wa.trim());}
+  if(jCompanyEl&&jCompanyEl.value!==comp)jCompanyEl.value=comp;
+  if(jWhatsEl&&jWhatsEl.value!==wa)jWhatsEl.value=wa;
+}
+function syncProfileFromJogos(save){
+  var comp=jCompanyEl.value,wa=jWhatsEl.value;
+  if(save){LSP.set('netplay_empresa',comp.trim());LSP.set('netplay_whats',wa.trim());}
+  if(bCompany.value!==comp)bCompany.value=comp;
+  if(bWhats.value!==wa)bWhats.value=wa;
+}
+(function restoreProfile(){
+  var comp=LSP.get('netplay_empresa'),wa=LSP.get('netplay_whats'),logo=LSP.get('netplay_logo');
+  if(comp){bCompany.value=comp;jCompanyEl.value=comp;}
+  if(wa){bWhats.value=wa;jWhatsEl.value=wa;}
+  if(logo){
+    var im=new Image();
+    im.onload=function(){
+      userLogoImg=im;userLogoSrc=logo;
+      $id('bLogoName').textContent='Sua logo (salva neste aparelho)';
+      $id('bLogoReset').classList.remove('hidden');
+      updatePreview();updateJogosPreview();
+    };
+    im.src=logo;
+  }
+  updatePreview();updateJogosPreview();
+})();
+[bCompany,bWhats].forEach(function(el){el.addEventListener('input',function(){syncProfile(true);updateJogosPreview();});});
+[jCompanyEl,jWhatsEl].forEach(function(el){el.addEventListener('input',function(){syncProfileFromJogos(true);updatePreview();});});
+
+/* ---------- legenda pronta + compartilhar ---------- */
+function bannerCaption(){
+  var t=(bTitle.value||'').trim(),yr=(bYear.value||'').trim(),syn=(bSynopsis.value||'').trim();
+  var comp=(bCompany.value||'NETPLAY TV').trim(),wa=bWhats.value.trim();
+  var lines=['🍿 *'+(t?t.toUpperCase():'NOVIDADE')+(yr?' ('+yr+')':'')+'*'];
+  if(syn)lines.push(syn);
+  lines.push('Assista aqui na *'+comp.toUpperCase()+'*! Chama no WhatsApp'+(wa?' '+wa:'')+' e peça seu teste grátis. 📲');
+  return lines.join('\n\n');
+}
+function jogosCaption(){
+  var comp=(jCompanyEl.value||'NETPLAY TV').trim(),wa=jWhatsEl.value.trim();
+  var cap=spDateLong();cap=cap.charAt(0).toUpperCase()+cap.slice(1);
+  var lines=['⚽ *JOGOS DO DIA — '+cap+'*'];
+  if(jogosMode==='single'&&selGame){
+    var g=selGame;
+    lines.push('*'+g.home+' × '+g.away+'* — '+g.league);
+    lines.push('🕖 Hoje às '+g.timeSP+' (horário de Brasília)');
+    if(g.watch)lines.push('📺 Onde assistir: '+g.watch);
+  }else{
+    listGames.slice(0,10).forEach(function(g){
+      lines.push('• '+g.home+' × '+g.away+' — '+g.timeSP+(g.watch?' · '+g.watch:''));
+    });
+  }
+  lines.push('Assista AO VIVO aqui na *'+comp.toUpperCase()+'*!'+(wa?' WhatsApp: '+wa:''));
+  return lines.join('\n');
+}
+function shareCanvasFile(cv,filename,text){
+  function fallback(){
+    if(navigator.share){navigator.share({title:'NETPLAY TV',text:text}).catch(function(){});}
+    else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }
+  try{
+    if(navigator.canShare&&cv.toBlob){
+      cv.toBlob(function(blob){
+        if(!blob){fallback();return;}
+        var f=null;
+        try{f=new File([blob],filename,{type:'image/png'});}catch(e){}
+        if(f&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:text}).catch(function(){});
+        else fallback();
+      },'image/png');
+    }else fallback();
+  }catch(e){fallback();}
+}
+$id('bCopyCaption').addEventListener('click',function(){copyText(bannerCaption());});
+$id('jCopyCaption').addEventListener('click',function(){copyText(jogosCaption());});
+$id('bShare').addEventListener('click',function(){
+  var jobs=[];
+  if(document.fonts&&document.fonts.load){jobs=[document.fonts.load('800 100px Sora'),document.fonts.load('600 36px Manrope')];}
+  Promise.all(jobs).catch(function(){}).then(function(){
+    drawBannerCanvas();
+    shareCanvasFile(canvas,'banner-netplay.png',bannerCaption());
+  });
+});
+$id('jShare').addEventListener('click',function(){
+  if(jogosMode==='single'&&!selGame){showToast('Escolha um jogo da lista primeiro.');return;}
+  if(jogosMode==='list'&&!listGames.length){showToast('Adicione pelo menos 1 jogo à lista.');return;}
+  drawJogosCanvas();
+  shareCanvasFile(jCanvas,'banner-jogos-do-dia.png',jogosCaption());
+});
+
+/* ---------- lançamentos da semana ---------- */
+var launchLoaded=false;
+function loadLancamentos(){
+  launchLoaded=true;
+  var grid=$id('launchGrid');if(!grid)return;
+  grid.innerHTML='<p class="search-status" style="margin:0">Carregando lançamentos…</p>';
+  var kind=cinemetaKind();
+  var tipo=bType.value==='serie'?'serie':'filme';
+  fetchJson('/api/lancamentos?tipo='+tipo).catch(function(){return fetchJson('/api/lancamentos');}).catch(function(){
+    return fetchJson('https://v3-cinemeta.strem.io/catalog/'+kind+'/top.json');
+  }).then(function(data){
+    var items=extractItems(data).slice(0,12);
+    if(!items.length){grid.innerHTML='<p class="search-status" style="margin:0">Não foi possível carregar os lançamentos agora. Use a busca acima.</p>';return;}
+    grid.innerHTML='';
+    items.forEach(function(it){
+      var b=document.createElement('button');b.type='button';b.className='launch-item';
+      b.innerHTML='<img alt=""><span class="ln"></span><span class="lm"></span>';
+      var im=b.querySelector('img');im.src=it.img||'';im.alt='Capa de '+it.name;im.loading='lazy';im.style.visibility=it.img?'visible':'hidden';
+      b.querySelector('.ln').textContent=it.name;
+      b.querySelector('.lm').textContent=it.year||'';
+      b.addEventListener('click',function(){selectContent(it);$id('bPrev').scrollIntoView({behavior:'smooth',block:'center'});});
+      grid.appendChild(b);
+    });
+  }).catch(function(){
+    grid.innerHTML='<p class="search-status" style="margin:0">Não foi possível carregar os lançamentos agora. Use a busca acima.</p>';
+  });
+}
+
 /* ---------- calculadora ---------- */
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function calc(){
@@ -1521,7 +1972,7 @@ function showPage(){
   });
   document.title=PAGE_TITLES[r];
   window.scrollTo(0,0);
-  if(r==='banner'){setTimeout(updatePreview,30);}
+  if(r==='banner'){setTimeout(function(){updatePreview();if(!launchLoaded)loadLancamentos();},30);}
   if(r==='jogos'){setTimeout(function(){updateJogosPreview();if(!jogosLoaded&&!jogosLoading)loadJogos();},30);}
 }
 window.addEventListener('hashchange',showPage);
