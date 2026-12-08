@@ -83,36 +83,98 @@ def traduzir():
     texto = (request.args.get("texto") or "").strip()
     if not texto:
         return jsonify({"texto": ""})
+    # 1) Google Translate (endpoint público)
+    try:
+        url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt-BR&dt=t&q=" + urllib.parse.quote(texto[:4500])
+        data = fetch_json(url)
+        traduzido = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
+        if traduzido and traduzido.strip().lower() != texto.strip().lower():
+            return jsonify({"texto": traduzido})
+    except Exception:
+        pass
+    # 2) deep-translator
     try:
         from deep_translator import GoogleTranslator
         traduzido = GoogleTranslator(source="auto", target="pt").translate(texto[:4500])
-        return jsonify({"texto": traduzido or texto})
+        if traduzido and traduzido.strip().lower() != texto.strip().lower():
+            return jsonify({"texto": traduzido})
     except Exception:
-        return jsonify({"texto": texto})
-
+        pass
+    # 3) MyMemory
+    try:
+        url = "https://api.mymemory.translated.net/get?langpair=en|pt-BR&q=" + urllib.parse.quote(texto[:500])
+        data = fetch_json(url)
+        traduzido = ((data.get("responseData") or {}).get("translatedText") or "")
+        if traduzido and "MYMEMORY WARNING" not in traduzido:
+            return jsonify({"texto": traduzido})
+    except Exception:
+        pass
+    return jsonify({"texto": texto})
 
 @app.route("/api/jogos")
 def jogos():
-    """Jogos do dia (TheSportsDB) para o gerador de banner de jogos."""
+    """Jogos do dia (ESPN, mesma base dos resultados do Google) + onde assistir no Brasil."""
     import datetime
     dia = (request.args.get("dia") or datetime.date.today().isoformat()).strip()
+    onde_map = [
+        ("champions league", "SBT, TNT e HBO Max"),
+        ("europa league", "CazéTV e Disney+"),
+        ("conference league", "CazéTV e Disney+"),
+        ("brasileir", "Globo, sportv, Premiere e CazéTV"),
+        ("copa do brasil", "Globo, sportv, Premiere e Amazon Prime Video"),
+        ("libertadores", "Globo, ESPN e Disney+"),
+        ("sul-americana", "SBT, ESPN e Disney+"),
+        ("premier league", "ESPN e Disney+"),
+        ("la liga", "ESPN e Disney+"),
+        ("serie a", "ESPN e Disney+"),
+        ("bundesliga", "CazéTV, sportv e OneFootball"),
+        ("ligue 1", "CazéTV e Disney+"),
+        ("nba", "ESPN, Disney+ e Prime Video"),
+    ]
+    eventos = []
     try:
-        data = fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer")
-        eventos = []
+        ymd = dia.replace("-", "")
+        data = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}")
         for e in (data.get("events") or []):
+            c = (e.get("competitions") or [{}])[0]
+            comp = c.get("competitors") or []
+            casa = next((x for x in comp if x.get("homeAway") == "home"), comp[0] if comp else {})
+            fora = next((x for x in comp if x.get("homeAway") == "away"), comp[1] if len(comp) > 1 else {})
+            liga = (c.get("altGameNote") or "").split(",")[0].strip()
+            onde = next((v for k, v in onde_map if k in liga.lower()), "")
+            if not onde:
+                nomes = []
+                for b in (c.get("broadcasts") or []):
+                    nomes += b.get("names") or []
+                onde = ", ".join(nomes)
+            status = ((e.get("status") or {}).get("type") or {}).get("description") or ""
             eventos.append({
-                "casa": e.get("strHomeTeam") or "",
-                "fora": e.get("strAwayTeam") or "",
-                "liga": e.get("strLeague") or "",
-                "hora": (e.get("strTime") or "")[:5],
-                "data": e.get("dateEvent") or dia,
-                "escudo_casa": e.get("strHomeTeamBadge") or "",
-                "escudo_fora": e.get("strAwayTeamBadge") or "",
-                "liga_badge": e.get("strLeagueBadge") or "",
+                "casa": (casa.get("team") or {}).get("displayName") or "",
+                "fora": (fora.get("team") or {}).get("displayName") or "",
+                "liga": liga,
+                "hora": e.get("date") or "",
+                "data": dia,
+                "escudo_casa": (casa.get("team") or {}).get("logo") or "",
+                "escudo_fora": (fora.get("team") or {}).get("logo") or "",
+                "onde_assistir": onde,
+                "status": status,
             })
-        return jsonify({"dia": dia, "jogos": eventos})
     except Exception:
-        return jsonify({"dia": dia, "jogos": []})
+        pass
+    if not eventos:
+        try:
+            data = fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer")
+            for e in (data.get("events") or []):
+                eventos.append({
+                    "casa": e.get("strHomeTeam") or "", "fora": e.get("strAwayTeam") or "",
+                    "liga": e.get("strLeague") or "", "hora": e.get("strTimestamp") or "",
+                    "data": dia, "escudo_casa": e.get("strHomeTeamBadge") or "",
+                    "escudo_fora": e.get("strAwayTeamBadge") or "",
+                    "onde_assistir": e.get("strTVStation") or "", "status": "",
+                })
+        except Exception:
+            pass
+    return jsonify({"dia": dia, "jogos": eventos})
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
