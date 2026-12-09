@@ -281,6 +281,14 @@ def jogos():
         ("bundesliga", "CazéTV, sportv e OneFootball"),
         ("ligue 1", "CazéTV e Disney+"),
         ("nba", "ESPN, Disney+ e Prime Video"),
+        ("intercontinental", "Globo, sportv, Globoplay, ge TV e CazéTV"),
+        ("mundial de clubes", "Globo, sportv, Globoplay, ge TV e CazéTV"),
+        ("fifa club", "Globo, sportv, Globoplay, ge TV e CazéTV"),
+        ("copa do mundo", "Globo, sportv e CazéTV"),
+        ("world cup", "Globo, sportv e CazéTV"),
+        ("copa américa", "Globo, sportv e Disney+"),
+        ("recopa", "ESPN e Disney+"),
+        ("supercopa", "Globo, sportv e Prime Video"),
     ]
     eventos = []
     try:
@@ -296,7 +304,9 @@ def jogos():
             if not onde:
                 nomes = []
                 for b in (c.get("broadcasts") or []):
-                    nomes += b.get("names") or []
+                    for n in (b.get("names") or []):
+                        if any(k in n.lower() for k in ("globo","sportv","premiere","sbt","record","band","espn","tnt","cazé","disney","hbo","prime","paramount","ge tv")) and n not in nomes:
+                            nomes.append(n)
                 onde = ", ".join(nomes)
             status = ((e.get("status") or {}).get("type") or {}).get("description") or ""
             eventos.append({
