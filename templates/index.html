@@ -909,7 +909,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <p class="logo-hint">Escolher uma cor aqui <b>troca a foto de fundo por essa cor</b>, na prévia e no PNG baixado (Story e Quadrado). Para voltar à foto de fundo, troque o “Fundo do banner” acima.</p>
         </div>
         <div class="field logo-field"><label for="bLogoBtn">⭐ SUA LOGO NO BANNER</label>
-          <button type="button" class="file-btn" id="bLogoBtn">📁 Escolher arquivo da sua logo <span class="fname" id="bLogoName">Logo NETPLAY TV transparente (padrão)</span></button>
+          <button type="button" class="file-btn" id="bLogoBtn">📁 Selecionar sua logo <span class="fname" id="bLogoName">Logo NETPLAY TV transparente (padrão)</span></button>
           <input id="bLogoFile" type="file" accept="image/*" class="hidden">
           <p class="logo-hint">Toque e envie a logo da <b>sua empresa</b>: ela aparece <b>discreta, no canto que você escolher abaixo</b> da prévia e do banner em PNG que você baixar, <b>sem fundo forçado</b> — se a sua logo for transparente (PNG), ela entra transparente. Sem enviar, sai a <b>logo NETPLAY TV transparente</b>, sem quadradinho atrás.</p>
           <button type="button" class="copy-btn hidden" id="bLogoReset" style="margin-top:8px">Voltar para a logo NETPLAY TV</button>
@@ -1023,7 +1023,12 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <input type="color" class="color-input" id="jBgCustom" value="#0d2f5c">
           <p class="logo-hint">Toque na cor para abrir a paleta completa: o <b>fundo inteiro do banner muda</b>, na prévia e no PNG baixado (Story e Quadrado). Para voltar às cores prontas, é só trocar a “Cor de fundo do banner” acima.</p>
         </div>
-        <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px">A logo é a mesma do gerador de filmes/séries: a <b style="color:#fff">sua logo</b> enviada lá, ou a <b style="color:#fff">NETPLAY TV transparente</b> padrão.</p>
+        <div class="field logo-field"><label for="jLogoBtn">⭐ SUA LOGO NO BANNER</label>
+          <button type="button" class="file-btn" id="jLogoBtn">📁 Selecionar sua logo <span class="fname" id="jLogoName">Logo NETPLAY TV transparente (padrão)</span></button>
+          <input id="jLogoFile" type="file" accept="image/*" class="hidden">
+          <p class="logo-hint">Toque e selecione a logo da <b>sua empresa</b> no seu celular: ela substitui a logo NETPLAY TV de exemplo na prévia e no banner baixado, e fica salva para <b>todos os geradores</b> (filmes/séries/novelas, Jogos do Dia e Planos).</p>
+          <button type="button" class="copy-btn hidden" id="jLogoReset" style="margin-top:8px">Voltar para a logo NETPLAY TV</button>
+        </div>
         <div class="field"><label>Posição da logo no banner</label>
           <div class="logo-pos-group" role="group" aria-label="Posição da logo no banner de jogos" style="margin-top:0">
             <button type="button" class="pos-btn on" data-pos="tl">↖ Cima · Esquerda</button>
@@ -1125,7 +1130,12 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <input type="color" class="color-input" id="pBgCustom" value="#0d2f5c">
           <p class="logo-hint">Toque na cor para abrir a paleta completa: o <b>fundo inteiro do banner muda</b>, na prévia e no PNG baixado (Story e Quadrado). Para voltar às cores prontas, é só trocar a “Cor de fundo do banner” acima.</p>
         </div>
-        <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px">A logo é a mesma dos outros geradores: a <b style="color:#fff">sua logo</b> enviada no gerador de filmes/séries, ou a <b style="color:#fff">NETPLAY TV transparente</b> padrão.</p>
+        <div class="field logo-field"><label for="pLogoBtn">⭐ SUA LOGO NO BANNER</label>
+          <button type="button" class="file-btn" id="pLogoBtn">📁 Selecionar sua logo <span class="fname" id="pLogoName">Logo NETPLAY TV transparente (padrão)</span></button>
+          <input id="pLogoFile" type="file" accept="image/*" class="hidden">
+          <p class="logo-hint">Toque e selecione a logo da <b>sua empresa</b> no seu celular: ela substitui a logo NETPLAY TV de exemplo na prévia e no banner baixado, e fica salva para <b>todos os geradores</b> (filmes/séries/novelas, Jogos do Dia e Planos).</p>
+          <button type="button" class="copy-btn hidden" id="pLogoReset" style="margin-top:8px">Voltar para a logo NETPLAY TV</button>
+        </div>
         <div class="field"><label>Posição da logo no banner</label>
           <div class="logo-pos-group" role="group" aria-label="Posição da logo no banner de planos" style="margin-top:0">
             <button type="button" class="pos-btn on" data-pos="tl">↖ Cima · Esquerda</button>
@@ -1595,14 +1605,25 @@ function wireUpload(btnId,fileId,nameId,cb){
     rd.readAsDataURL(f);
   });
 }
-wireUpload('bLogoBtn','bLogoFile','bLogoName',function(dataUrl){
+function syncLogoUI(saved){
+  ['b','j','p'].forEach(function(k){
+    var n=$id(k+'LogoName'),r=$id(k+'LogoReset');
+    if(n)n.textContent=saved?'Sua logo (salva neste aparelho)':'Logo NETPLAY TV transparente (padrão)';
+    if(r)r.classList.toggle('hidden',!saved);
+  });
+}
+function applyUserLogo(dataUrl){
   var im=new Image();
-  im.onload=function(){userLogoImg=im;userLogoSrc=dataUrl;saveLogoPref(dataUrl);$id('bLogoReset').classList.remove('hidden');updatePreview();updateJogosPreview();};
+  im.onload=function(){userLogoImg=im;userLogoSrc=dataUrl;saveLogoPref(dataUrl);syncLogoUI(true);updatePreview();updateJogosPreview();updatePlanosPreview();};
   im.src=dataUrl;
-});
-$id('bLogoReset').addEventListener('click',function(){
-  userLogoImg=null;userLogoSrc='';clearLogoPref();$id('bLogoFile').value='';$id('bLogoName').textContent='Logo NETPLAY TV transparente (padrão)';
-  $id('bLogoReset').classList.add('hidden');updatePreview();updateJogosPreview();
+}
+['b','j','p'].forEach(function(k){wireUpload(k+'LogoBtn',k+'LogoFile',k+'LogoName',applyUserLogo);});
+['b','j','p'].forEach(function(k){
+  $id(k+'LogoReset').addEventListener('click',function(){
+    userLogoImg=null;userLogoSrc='';clearLogoPref();
+    ['b','j','p'].forEach(function(x){$id(x+'LogoFile').value='';});
+    syncLogoUI(false);updatePreview();updateJogosPreview();updatePlanosPreview();
+  });
 });
 wireUpload('bCoverBtn','bCoverFile','bCoverName',function(dataUrl){
   var im=new Image();
@@ -2558,8 +2579,7 @@ function syncProfileFromPlanos(save){
     var im=new Image();
     im.onload=function(){
       userLogoImg=im;userLogoSrc=logo;
-      $id('bLogoName').textContent='Sua logo (salva neste aparelho)';
-      $id('bLogoReset').classList.remove('hidden');
+      syncLogoUI(true);
       updatePreview();updateJogosPreview();updatePlanosPreview();
     };
     im.src=logo;
