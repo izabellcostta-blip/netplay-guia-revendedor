@@ -264,22 +264,105 @@ def traduzir():
 
 @app.route("/api/jogos")
 def jogos():
-    """Jogos do dia (ESPN, mesma base dos resultados do Google) + onde assistir no Brasil."""
-    import datetime
-    dia = (request.args.get("dia") or datetime.date.today().isoformat()).strip()
+    """Jogos do dia + onde assistir no Brasil.
+
+    Regra diária: a cada chamada pesquisa de novo (sem cache) a ESPN
+    (geral e região Brasil/pt) e lê broadcasts/geoBroadcasts de cada jogo
+    para puxar os canais abertos e fechados que transmitem hoje; o mapa
+    por competição completa quando a fonte não traz o canal do jogo.
+    """
+    import datetime, unicodedata
+    dia = (request.args.get("dia") or request.args.get("d")
+           or datetime.date.today().isoformat()).strip()
+
+    canais_br = [
+        (r"globoplay", "Globoplay"), (r"\bge\s*tv\b", "ge TV"),
+        (r"sportv", "sportv"), (r"premiere", "Premiere"),
+        (r"caz[eé]\s*tv", "CazéTV"), (r"tnt", "TNT"),
+        (r"hbo\s*max|\bmax\b", "HBO Max"), (r"disney", "Disney+"),
+        (r"prime\s*video|amazon", "Prime Video"), (r"paramount", "Paramount+"),
+        (r"bandsports", "BandSports"), (r"canal\s*goat|\bgoat\b", "Canal GOAT"),
+        (r"redetv", "RedeTV!"), (r"\bsbt\b", "SBT"), (r"record", "Record"),
+        (r"\bband\b", "Band"), (r"espn", "ESPN"), (r"globo", "Globo"),
+        (r"apple\s*tv", "Apple TV+"), (r"netflix", "Netflix"),
+        (r"onefootball", "OneFootball"), (r"youtube", "YouTube"),
+        (r"n\s*sports|nsports", "N Sports"), (r"xsports", "XSports"),
+        (r"tv\s*brasil", "TV Brasil"), (r"cultura", "TV Cultura"),
+        (r"dazn", "DAZN"), (r"nosso\s*futebol", "Nosso Futebol"),
+        (r"\btve\b", "TVE"), (r"fcf\s*tv", "FCF TV"),
+        (r"verdes\s*mares", "TV Verdes Mares"), (r"anhanguera", "TV Anhanguera"),
+        (r"brasil\s*central", "TV Brasil Central"), (r"nsc\s*tv", "NSC TV"),
+    ]
+    def canon(nome):
+        n = (nome or "").strip()
+        for padrao, oficial in canais_br:
+            if re.search(padrao, n, re.I):
+                return oficial
+        return ""
+    def canais_do_texto(txt):
+        out = []
+        for parte in re.split(r"[,;/]|\s+e\s+", txt or "", flags=re.I):
+            c = canon(parte)
+            if c and c not in out:
+                out.append(c)
+        return out
+    def junta_canais(*textos):
+        out = []
+        for txt in textos:
+            for c in canais_do_texto(txt):
+                if c not in out:
+                    out.append(c)
+        if len(out) > 1:
+            return ", ".join(out[:-1]) + " e " + out[-1]
+        return out[0] if out else ""
+    def canais_broadcast(comp, ev):
+        nomes = []
+        def add(n):
+            c = canon(n or "")
+            if c and c not in nomes:
+                nomes.append(c)
+        def scan(lista):
+            for b in lista or []:
+                if not isinstance(b, dict):
+                    continue
+                for n in b.get("names") or []:
+                    add(n)
+                add(b.get("name")); add(b.get("station")); add(b.get("channel"))
+                media = b.get("media") or {}
+                if isinstance(media, dict):
+                    add(media.get("shortName")); add(media.get("name")); add(media.get("slug"))
+        for fonte in (comp, ev):
+            if isinstance(fonte, dict):
+                scan(fonte.get("broadcasts")); scan(fonte.get("geoBroadcasts"))
+        return ", ".join(nomes)
+
     onde_map = [
+        ("libertadores feminina", "sportv, Globoplay e CazéTV"),
+        ("brasileirão feminino", "Globo, sportv, TV Brasil e CazéTV"),
+        ("copa do nordeste", "SBT, ESPN e Disney+"),
+        ("copa verde", "TV Brasil e Band"),
+        ("série c", "Band, DAZN e Nosso Futebol"), ("serie c", "Band, DAZN e Nosso Futebol"),
+        ("série d", "TV Brasil"), ("serie d", "TV Brasil"),
+        ("mineiro", "Globo, sportv e Premiere"), ("gaúcho", "Globo, sportv e Premiere"),
+        ("gaucho", "Globo, sportv e Premiere"), ("paulista", "Record, CazéTV e HBO Max"),
+        ("carioca", "Band, sportv e Premiere"), ("baiano", "TVE"),
+        ("pernambucano", "Globo e sportv"), ("cearense", "TV Verdes Mares, TV Ceará e FCF TV"),
+        ("goiano", "TV Brasil Central e TV Anhanguera"),
+        ("paranaense", "Record e N Sports"), ("catarinense", "NSC TV e sportv"),
         ("champions league", "SBT, TNT e HBO Max"),
-        ("europa league", "CazéTV e Disney+"),
-        ("conference league", "CazéTV e Disney+"),
+        ("europa league", "CazéTV e Disney+"), ("conference league", "CazéTV e Disney+"),
         ("brasileir", "Globo, sportv, Premiere e CazéTV"),
-        ("copa do brasil", "Globo, sportv, Premiere e Amazon Prime Video"),
-        ("libertadores", "Globo, ESPN e Disney+"),
-        ("sul-americana", "SBT, ESPN e Disney+"),
-        ("premier league", "ESPN e Disney+"),
-        ("la liga", "ESPN e Disney+"),
-        ("serie a", "ESPN e Disney+"),
+        ("copa do brasil", "Globo, sportv, Premiere e Prime Video"),
+        ("libertadores", "Globo, ESPN, Disney+ e Paramount+"),
+        ("sul-americana", "SBT, ESPN, Disney+ e Paramount+"),
+        ("sudamericana", "SBT, ESPN, Disney+ e Paramount+"),
+        ("premier league", "ESPN e Disney+"), ("la liga", "ESPN e Disney+"),
+        ("serie a", "ESPN e Disney+"), ("italiano", "ESPN e Disney+"),
         ("bundesliga", "CazéTV, sportv e OneFootball"),
-        ("ligue 1", "CazéTV e Disney+"),
+        ("ligue 1", "CazéTV e Disney+"), ("português", "ESPN e Disney+"),
+        ("holandês", "Disney+"), ("eredivisie", "Disney+"),
+        ("argentino", "ESPN e Disney+"), ("mexicano", "Disney+"),
+        ("saudi", "BandSports e Canal GOAT"), ("mls", "Apple TV+"),
         ("nba", "ESPN, Disney+ e Prime Video"),
         ("intercontinental", "Globo, sportv, Globoplay, ge TV e CazéTV"),
         ("mundial de clubes", "Globo, sportv, Globoplay, ge TV e CazéTV"),
@@ -287,55 +370,76 @@ def jogos():
         ("copa do mundo", "Globo, sportv e CazéTV"),
         ("world cup", "Globo, sportv e CazéTV"),
         ("copa américa", "Globo, sportv e Disney+"),
-        ("recopa", "ESPN e Disney+"),
-        ("supercopa", "Globo, sportv e Prime Video"),
+        ("nations league", "sportv e Disney+"), ("eurocopa", "Globo, sportv e CazéTV"),
+        ("copa ouro", "ESPN e Disney+"), ("gold cup", "ESPN e Disney+"),
+        ("copa africana", "BandSports e Canal GOAT"),
+        ("recopa", "ESPN e Disney+"), ("supercopa", "Globo, sportv e Prime Video"),
+        ("eliminatórias", "Globo e sportv"), ("seleção brasileira", "Globo e sportv"),
     ]
-    eventos = []
-    try:
-        ymd = dia.replace("-", "")
-        data = fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}")
-        for e in (data.get("events") or []):
+    def sem_acento(s):
+        return unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
+    def chave(casa, fora):
+        return sem_acento(casa) + " x " + sem_acento(fora)
+
+    eventos, indice = [], {}
+    ymd = dia.replace("-", "")
+    urls = [
+        f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000&region=br&lang=pt",
+        f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000",
+    ]
+    for url in urls:
+        try:
+            data = fetch_json(url)
+        except Exception:
+            continue
+        for e in data.get("events") or []:
             c = (e.get("competitions") or [{}])[0]
             comp = c.get("competitors") or []
             casa = next((x for x in comp if x.get("homeAway") == "home"), comp[0] if comp else {})
             fora = next((x for x in comp if x.get("homeAway") == "away"), comp[1] if len(comp) > 1 else {})
+            nome_casa = (casa.get("team") or {}).get("displayName") or ""
+            nome_fora = (fora.get("team") or {}).get("displayName") or ""
+            if not nome_casa or not nome_fora:
+                continue
             liga = (c.get("altGameNote") or "").split(",")[0].strip()
-            onde = next((v for k, v in onde_map if k in liga.lower()), "")
-            if not onde:
-                nomes = []
-                for b in (c.get("broadcasts") or []):
-                    for n in (b.get("names") or []):
-                        if any(k in n.lower() for k in ("globo","sportv","premiere","sbt","record","band","espn","tnt","cazé","disney","hbo","prime","paramount","ge tv")) and n not in nomes:
-                            nomes.append(n)
-                onde = ", ".join(nomes)
+            do_mapa = next((v for k, v in onde_map if k in liga.lower()), "")
+            onde = junta_canais(canais_broadcast(c, e), do_mapa)
+            k = chave(nome_casa, nome_fora)
+            if k in indice:  # mesma partida na outra fonte: só completa canais/escudos
+                atual = indice[k]
+                atual["onde_assistir"] = junta_canais(atual["onde_assistir"], onde)
+                atual["escudo_casa"] = atual["escudo_casa"] or (casa.get("team") or {}).get("logo") or ""
+                atual["escudo_fora"] = atual["escudo_fora"] or (fora.get("team") or {}).get("logo") or ""
+                continue
             status = ((e.get("status") or {}).get("type") or {}).get("description") or ""
-            eventos.append({
-                "casa": (casa.get("team") or {}).get("displayName") or "",
-                "fora": (fora.get("team") or {}).get("displayName") or "",
-                "liga": liga,
-                "hora": e.get("date") or "",
-                "data": dia,
+            item = {
+                "casa": nome_casa, "fora": nome_fora, "liga": liga,
+                "hora": e.get("date") or "", "data": dia,
                 "escudo_casa": (casa.get("team") or {}).get("logo") or "",
                 "escudo_fora": (fora.get("team") or {}).get("logo") or "",
-                "onde_assistir": onde,
-                "status": status,
-            })
-    except Exception:
-        pass
+                "onde_assistir": onde, "status": status,
+            }
+            indice[k] = item
+            eventos.append(item)
     if not eventos:
         try:
             data = fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer")
-            for e in (data.get("events") or []):
+            for e in data.get("events") or []:
+                liga = e.get("strLeague") or ""
+                do_mapa = next((v for k, v in onde_map if k in liga.lower()), "")
                 eventos.append({
                     "casa": e.get("strHomeTeam") or "", "fora": e.get("strAwayTeam") or "",
-                    "liga": e.get("strLeague") or "", "hora": e.get("strTimestamp") or "",
+                    "liga": liga, "hora": e.get("strTimestamp") or "",
                     "data": dia, "escudo_casa": e.get("strHomeTeamBadge") or "",
                     "escudo_fora": e.get("strAwayTeamBadge") or "",
-                    "onde_assistir": e.get("strTVStation") or "", "status": "",
+                    "onde_assistir": junta_canais(e.get("strTVStation") or "", do_mapa),
+                    "status": "",
                 })
         except Exception:
             pass
-    return jsonify({"dia": dia, "jogos": eventos})
+    resp = jsonify({"dia": dia, "jogos": eventos})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
