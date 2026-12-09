@@ -3,6 +3,151 @@ from flask import Flask, render_template, request, jsonify, send_file, abort
 
 app = Flask(__name__)
 
+# ===== Login do Guia (telefone + senha, aprovação da Iza) =====
+import re, sqlite3, secrets, datetime
+from functools import wraps
+from flask import session, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
+
+app.secret_key = os.environ.get("GUIA_SECRET_KEY") or secrets.token_hex(32)
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                  SESSION_COOKIE_SECURE=bool(os.environ.get("RAILWAY_ENVIRONMENT")),
+                  PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=30))
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "")
+DATA_DIR = (os.environ.get("GUIA_DATA_DIR") or os.environ.get("RAILWAY_VOLUME_MOUNT_PATH")
+            or os.path.join(os.path.dirname(__file__), "data"))
+
+def db():
+    if DATABASE_URL:
+        import psycopg2, psycopg2.extras
+        url = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+        conn = psycopg2.connect(url, cursor_factory=psycopg2.extras.RealDictCursor)
+        return conn, "%s"
+    os.makedirs(DATA_DIR, exist_ok=True)
+    conn = sqlite3.connect(os.path.join(DATA_DIR, "guia.db"))
+    conn.row_factory = sqlite3.Row
+    return conn, "?"
+
+def db_init():
+    conn, _ = db(); cur = conn.cursor()
+    cur.execute("""CREATE TABLE IF NOT EXISTS revendedores(
+        telefone TEXT PRIMARY KEY, nome TEXT, senha_hash TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pendente', criado_em TEXT, atualizado_em TEXT)""")
+    conn.commit(); conn.close()
+
+try:
+    db_init()
+except Exception as e:
+    print("guia db_init erro:", e)
+
+def norm_phone(p):
+    d = re.sub(r"\D", "", p or "")
+    if d.startswith("55") and len(d) > 11: d = d[2:]
+    return d
+
+def get_user(tel):
+    conn, ph = db(); cur = conn.cursor()
+    cur.execute(f"SELECT * FROM revendedores WHERE telefone={ph}", (tel,))
+    row = cur.fetchone(); conn.close()
+    return dict(row) if row else None
+
+def set_status(tel, status):
+    conn, ph = db(); cur = conn.cursor()
+    cur.execute(f"UPDATE revendedores SET status={ph}, atualizado_em={ph} WHERE telefone={ph}",
+                (status, datetime.datetime.now().isoformat(timespec="seconds"), tel))
+    conn.commit(); conn.close()
+
+PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico"}
+
+@app.before_request
+def exigir_login():
+    if request.path in PUBLIC_PATHS or request.path.startswith("/static/"):
+        return None
+    if request.path.startswith("/admin"):
+        if session.get("admin"): return None
+        return redirect(url_for("admin_login"))
+    tel = session.get("telefone")
+    if tel:
+        u = get_user(tel)
+        if u and u["status"] == "aprovado":
+            return None
+        session.clear()
+    if request.path.startswith("/api/"):
+        return jsonify({"erro": "login necessário"}), 401
+    return redirect(url_for("login"))
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    erro = None
+    if request.method == "POST":
+        tel = norm_phone(request.form.get("telefone"))
+        u = get_user(tel) if tel else None
+        if not u or not check_password_hash(u["senha_hash"], request.form.get("senha") or ""):
+            erro = "Telefone ou senha incorretos."
+        elif u["status"] == "pendente":
+            erro = "Seu cadastro foi recebido e está aguardando aprovação. Assim que for aprovado, é só entrar aqui."
+        elif u["status"] != "aprovado":
+            erro = "Seu acesso não foi aprovado. Fale com a equipe NETPLAY TV no WhatsApp."
+        else:
+            session.clear(); session.permanent = True; session["telefone"] = tel
+            return redirect("/")
+    return render_template("login.html", modo="login", erro=erro,
+                           ok=request.args.get("ok"))
+
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
+    erro = None
+    if request.method == "POST":
+        nome = (request.form.get("nome") or "").strip()
+        tel = norm_phone(request.form.get("telefone"))
+        senha = request.form.get("senha") or ""
+        if len(nome) < 2: erro = "Digite seu nome."
+        elif len(tel) < 10 or len(tel) > 11: erro = "Digite um telefone válido com DDD."
+        elif len(senha) < 6: erro = "A senha precisa ter pelo menos 6 caracteres."
+        elif get_user(tel): erro = "Esse telefone já tem cadastro. É só entrar."
+        else:
+            conn, ph = db(); cur = conn.cursor()
+            now = datetime.datetime.now().isoformat(timespec="seconds")
+            cur.execute(f"INSERT INTO revendedores(telefone,nome,senha_hash,status,criado_em,atualizado_em) VALUES({ph},{ph},{ph},'pendente',{ph},{ph})",
+                        (tel, nome, generate_password_hash(senha), now, now))
+            conn.commit(); conn.close()
+            return redirect(url_for("login", ok="Cadastro enviado! Aguarde a aprovação para entrar."))
+    return render_template("login.html", modo="cadastro", erro=erro)
+
+@app.route("/sair")
+def sair():
+    session.clear(); return redirect(url_for("login"))
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    erro = None
+    if request.method == "POST":
+        esperado = os.environ.get("GUIA_ADMIN_PASSWORD", "")
+        if esperado and secrets.compare_digest(request.form.get("senha") or "", esperado):
+            session.clear(); session.permanent = True; session["admin"] = True
+            return redirect(url_for("admin"))
+        erro = "Senha incorreta." if esperado else "Admin não configurado: defina GUIA_ADMIN_PASSWORD nas Variables do Railway."
+    return render_template("login.html", modo="admin", erro=erro)
+
+@app.route("/admin", methods=["GET", "POST"])
+def admin():
+    if request.method == "POST":
+        tel = norm_phone(request.form.get("telefone"))
+        acao = request.form.get("acao")
+        if tel and acao in ("aprovado", "recusado", "pendente"):
+            set_status(tel, acao)
+        return redirect(url_for("admin"))
+    conn, _ = db(); cur = conn.cursor()
+    cur.execute("SELECT telefone,nome,status,criado_em FROM revendedores ORDER BY CASE status WHEN 'pendente' THEN 0 WHEN 'aprovado' THEN 1 ELSE 2 END, criado_em DESC")
+    users = [dict(r) for r in cur.fetchall()]; conn.close()
+    return render_template("admin.html", users=users)
+
+@app.route("/admin/sair")
+def admin_sair():
+    session.clear(); return redirect(url_for("admin_login"))
+# ===== fim login =====
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=12) as r:
