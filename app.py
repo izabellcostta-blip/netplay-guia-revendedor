@@ -88,7 +88,7 @@ def login():
         elif u["status"] == "pendente":
             erro = "Seu cadastro foi recebido e está aguardando aprovação. Assim que for aprovado, é só entrar aqui."
         elif u["status"] != "aprovado":
-            erro = "Seu acesso não foi aprovado. Fale com a equipe NETPLAY TV no WhatsApp."
+            erro = "Seu acesso não foi aprovado. Entre em contato com o seu Master."
         else:
             session.clear(); session.permanent = True; session["telefone"] = tel
             return redirect("/")
