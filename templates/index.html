@@ -347,7 +347,17 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .copy-btn.big{min-height:52px;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.02em;border-radius:12px;padding:12px 10px}
 .copy-btn.big.green-b{background:#16a34a;border-color:#16a34a;color:#fff}
 .copy-btn.big.green-b:hover{background:#15803d}
-.launch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+/* Top 10 da Semana: grade profissional, posicao 1-10, skeleton */
+.launch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;width:100%}
+.launch-item{position:relative;overflow:hidden}
+.launch-item .lrank{position:absolute;top:6px;left:6px;z-index:2;min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(180deg,#f5c542,#d97706);color:#1a1200;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.launch-item .ln{font-family:"Sora","Manrope",sans-serif}
+.launch-skel{border:1px solid var(--line);border-radius:12px;padding:7px;background:#060a14;display:flex;flex-direction:column;gap:7px}
+.launch-skel .sk-img{width:100%;aspect-ratio:2/3;border-radius:8px;background:linear-gradient(110deg,#101a30 30%,#1d2f52 50%,#101a30 70%);background-size:200% 100%;animation:launchShine 1.2s linear infinite}
+.launch-skel .sk-line{height:11px;border-radius:6px;background:linear-gradient(110deg,#101a30 30%,#1d2f52 50%,#101a30 70%);background-size:200% 100%;animation:launchShine 1.2s linear infinite}
+.launch-skel .sk-line.short{width:55%}
+@keyframes launchShine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.launch-skel .sk-img,.launch-skel .sk-line{animation:none}}
 .launch-item{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:7px;cursor:pointer;color:var(--txt);font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:5px;transition:border-color .2s,transform .2s}
 .launch-item:hover{border-color:var(--neon)}
 .launch-item img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#101a30;display:block}
@@ -411,7 +421,7 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
   .jogo-card .jinfo{flex:1 1 180px}
   .jogo-card .jadd{width:100%;min-height:46px;font-size:13.5px}
   .jogos-list{max-height:72vh}
-  .launch-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+  .launch-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:9px}
   .sr-item{padding:12px}
   .sr-item img{width:48px;height:70px}
   .preview-box{padding:12px}
@@ -863,7 +873,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <div class="search-results" id="bResults" role="listbox" aria-label="Resultados da busca"></div>
           <p class="search-status" id="bStatus">Digite o nome e toque na capa do conteúdo para montar o banner.</p>
         </div>
-        <div class="field"><label>🏆 Top 10 da Semana — toque na capa para montar o banner</label>
+        <div class="field"><label id="launchTitle">🏆 Top 10 de Filmes da Semana — toque na capa para montar o banner</label>
           <div class="launch-grid" id="launchGrid"><p class="search-status" style="margin:0">Carregando lançamentos…</p></div>
         </div>
         <div class="field"><label for="bCompany">Nome da empresa</label><input id="bCompany" type="text" value="NETPLAY TV" maxlength="30"></div>
@@ -1446,7 +1456,8 @@ function extractItems(data){
   var arr=null;
   if(Array.isArray(data))arr=data;
   else if(data){
-    if(Array.isArray(data.metas))arr=data.metas;
+    if(Array.isArray(data.resultados))arr=data.resultados;
+    else if(Array.isArray(data.metas))arr=data.metas;
     else if(Array.isArray(data.results))arr=data.results;
     else if(Array.isArray(data.items))arr=data.items;
     else if(data.meta)arr=[data.meta];
@@ -2804,33 +2815,67 @@ $id('jShare').addEventListener('click',function(){
   shareCanvasFile(jCanvas,'banner-jogos-do-dia.png',jogosCaption());
 });
 
-/* ---------- lançamentos da semana ---------- */
-var launchLoaded=false;
+/* ---------- Top 10 da Semana: atualiza todo dia, igual Jogos do Dia ---------- */
+var launchLoaded=false,launchSeq=0,launchDay='';
+function launchTodaySP(){
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());}
+  catch(e){return new Date().toISOString().slice(0,10);}
+}
+function launchSkeleton(grid){
+  var h='';
+  for(var i=0;i<10;i++)h+='<div class="launch-skel" aria-hidden="true"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div>';
+  grid.innerHTML=h;
+}
+function renderTop10(grid,items){
+  grid.innerHTML='';
+  items.slice(0,10).forEach(function(it,idx){
+    var b=document.createElement('button');b.type='button';b.className='launch-item';
+    b.setAttribute('aria-label','Posição '+(idx+1)+': '+it.name+(it.year?', '+it.year:''));
+    b.innerHTML='<span class="lrank">'+(idx+1)+'</span><img alt=""><span class="ln"></span><span class="lm"></span>';
+    var im=b.querySelector('img');im.src=it.img||'';im.alt='Capa de '+it.name;im.loading='lazy';im.style.visibility=it.img?'visible':'hidden';
+    b.querySelector('.ln').textContent=it.name;
+    b.querySelector('.lm').textContent=(it.year?it.year+' · ':'')+typeLabel();
+    b.addEventListener('click',function(){selectContent(it);$id('bPrev').scrollIntoView({behavior:'smooth',block:'center'});});
+    grid.appendChild(b);
+  });
+}
 function loadLancamentos(){
   launchLoaded=true;
   var grid=$id('launchGrid');if(!grid)return;
-  grid.innerHTML='<p class="search-status" style="margin:0">Carregando lançamentos…</p>';
-  var kind=cinemetaKind();
-  var tipo=bType.value;
-  fetchJson('/api/lancamentos?tipo='+encodeURIComponent(tipo)).catch(function(){
-    return fetchJson('https://v3-cinemeta.strem.io/catalog/'+kind+'/year.json');
-  }).then(function(data){
-    var items=extractItems(data).slice(0,10);
-    if(!items.length){grid.innerHTML='<p class="search-status" style="margin:0">Não foi possível carregar os lançamentos agora. Use a busca acima.</p>';return;}
-    grid.innerHTML='';
-    items.forEach(function(it){
-      var b=document.createElement('button');b.type='button';b.className='launch-item';
-      b.innerHTML='<img alt=""><span class="ln"></span><span class="lm"></span>';
-      var im=b.querySelector('img');im.src=it.img||'';im.alt='Capa de '+it.name;im.loading='lazy';im.style.visibility=it.img?'visible':'hidden';
-      b.querySelector('.ln').textContent=it.name;
-      b.querySelector('.lm').textContent=it.year||'';
-      b.addEventListener('click',function(){selectContent(it);$id('bPrev').scrollIntoView({behavior:'smooth',block:'center'});});
-      grid.appendChild(b);
-    });
+  var tipo=bType.value,kind=cinemetaKind(),seq=++launchSeq;
+  launchDay=launchTodaySP();
+  var titulo=$id('launchTitle');
+  if(titulo)titulo.textContent='🏆 Top 10 de '+(tipo==='serie'?'Séries':(tipo==='novela'?'Novelas':'Filmes'))+' da Semana — toque na capa para montar o banner';
+  launchSkeleton(grid);
+  /* Reserva no aparelho: última grade boa deste tipo, só para nunca
+     mostrar erro se a rede/fonte falhar; a busca do dia sempre roda. */
+  var reserva=[];
+  try{reserva=extractItems(JSON.parse(localStorage.getItem('netplay-top10-'+tipo)||'null')); }catch(e){}
+  fetchJson('/api/lancamentos?tipo='+encodeURIComponent(tipo)).then(function(data){
+    var items=extractItems(data);
+    if(!items.length)throw new Error('vazio');
+    return items;
   }).catch(function(){
-    grid.innerHTML='<p class="search-status" style="margin:0">Não foi possível carregar os lançamentos agora. Use a busca acima.</p>';
+    return fetchJson('https://v3-cinemeta.strem.io/catalog/'+kind+'/year.json')
+      .then(function(data){return extractItems(data);});
+  }).then(function(items){
+    if(seq!==launchSeq||bType.value!==tipo)return;
+    if(!items.length)throw new Error('vazio');
+    try{localStorage.setItem('netplay-top10-'+tipo,JSON.stringify({resultados:items.slice(0,10).map(function(it){return{titulo:it.name,ano:it.year,capa:it.img,sinopse:it.syn,imdb_id:it.imdb};}),data:launchDay}));}catch(e){}
+    renderTop10(grid,items);
+  }).catch(function(){
+    if(seq!==launchSeq||bType.value!==tipo)return;
+    if(reserva.length){renderTop10(grid,reserva);return;}
+    grid.innerHTML='<p class="search-status" style="grid-column:1/-1;margin:0">Atualizando o Top 10… toque em Filme, Série ou Novela para tentar de novo.</p>';
   });
 }
+/* Virada do dia com a página aberta: busca a lista nova sozinho. */
+setInterval(function(){
+  if(currentRoute()==='banner'&&launchDay&&launchTodaySP()!==launchDay)loadLancamentos();
+},60000);
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&currentRoute()==='banner'&&launchDay&&launchTodaySP()!==launchDay)loadLancamentos();
+});
 
 /* ---------- calculadora ---------- */
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
@@ -2870,7 +2915,7 @@ function showPage(){
   });
   document.title=PAGE_TITLES[r];
   window.scrollTo(0,0);
-  if(r==='banner'){setTimeout(function(){updatePreview();if(!launchLoaded)loadLancamentos();},30);}
+  if(r==='banner'){setTimeout(function(){updatePreview();loadLancamentos();},30);}
   if(r==='jogos'){setTimeout(function(){updateJogosPreview();if(!jogosLoaded&&!jogosLoading)loadJogos();},30);}
   if(r==='banner-planos'){setTimeout(function(){updatePlanosPreview();},30);}
 }
