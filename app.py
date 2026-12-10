@@ -175,6 +175,82 @@ def download_apk():
 def health():
     return {"ok": True, "app": "NETPLAY TV BR - Guia do Revendedor"}
 
+# ===== Proxy de imagem dos banners (capa/escudos sem contaminar o canvas) =====
+# Capa (Cinemeta/TVMaze) e escudos (ESPN/Livescore/TheSportsDB) vêm de
+# domínios externos sem CORS: desenhados direto no canvas, o navegador
+# bloqueia o PNG ("capa não liberou o download"). Servindo a imagem pelo
+# nosso domínio com CORS liberado, o canvas fica limpo e baixa sempre.
+# Login: a rota é /api/*, então o exigir_login já protege igual às outras.
+import socket, ipaddress
+from flask import Response
+
+def _url_imagem_segura(url):
+    """Anti-SSRF: só http/https público; bloqueia localhost/IP privado,
+    reservado, link-local e multicast, inclusive após redirect."""
+    partes = urllib.parse.urlparse(url or "")
+    if partes.scheme not in ("http", "https") or not partes.hostname:
+        return False
+    host = partes.hostname.lower()
+    if host in ("localhost",) or host.endswith((".local", ".internal")):
+        return False
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except Exception:
+        return False
+    if not infos:
+        return False
+    bloqueadas = [ipaddress.ip_network(r) for r in (
+        "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8",
+        "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.168.0.0/16",
+        "224.0.0.0/4", "240.0.0.0/4", "::1/128", "fc00::/7", "fe80::/10",
+        "ff00::/8")]
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0])
+        except Exception:
+            return False
+        if ip.is_unspecified or any(ip.version == rede.version and ip in rede
+                                    for rede in bloqueadas):
+            return False
+    return True
+
+class _RedirectSeguro(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _url_imagem_segura(newurl):
+            raise urllib.error.URLError("redirect bloqueado")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+@app.route("/api/imagem")
+def imagem_proxy():
+    url = (request.args.get("url") or "").strip()
+    if not _url_imagem_segura(url):
+        return jsonify({"erro": "url de imagem não permitida"}), 400
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+        "Accept": "image/*"})
+    opener = urllib.request.build_opener(_RedirectSeguro)
+    try:
+        with opener.open(req, timeout=12) as r:
+            tipo = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            dados = r.read(12 * 1024 * 1024 + 1)
+    except Exception:
+        return jsonify({"erro": "não consegui buscar a imagem"}), 502
+    if len(dados) > 12 * 1024 * 1024:
+        return jsonify({"erro": "imagem grande demais"}), 413
+    if not tipo.startswith("image/"):
+        # alguns CDNs servem octet-stream; confirma pela assinatura do arquivo
+        assinaturas = [(b"\xff\xd8\xff", "image/jpeg"), (b"\x89PNG", "image/png"),
+                       (b"GIF8", "image/gif"), (b"RIFF", "image/webp"),
+                       (b"<svg", "image/svg+xml")]
+        tipo = next((t for sig, t in assinaturas if dados.startswith(sig)), "")
+        if not tipo:
+            return jsonify({"erro": "isso não é uma imagem"}), 415
+    resp = Response(dados, content_type=tipo)
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Cache-Control"] = "private, max-age=86400"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
 # ===== Conteúdo (filmes/séries/novelas): fonte principal única =====
 # Fonte principal estável e gratuita, sem chave: Cinemeta (catálogo
 # mundial com capa, ano, sinopse e lançamentos pelo catálogo "year").
