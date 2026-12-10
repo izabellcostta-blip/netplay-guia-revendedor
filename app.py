@@ -148,10 +148,18 @@ def admin_sair():
     session.clear(); return redirect(url_for("admin_login"))
 # ===== fim login =====
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=12) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+def fetch_json(url, tentativas=2):
+    """GET JSON com uma nova tentativa: fonte estável não pode cair por
+    um soluço de rede. Sem cache: sempre busca o dado atual."""
+    ultimo = None
+    for _ in range(max(1, tentativas)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except Exception as e:
+            ultimo = e
+    raise ultimo
 
 @app.route("/")
 def index():
@@ -167,80 +175,239 @@ def download_apk():
 def health():
     return {"ok": True, "app": "NETPLAY TV BR - Guia do Revendedor"}
 
+# ===== Conteúdo (filmes/séries/novelas): fonte principal única =====
+# Fonte principal estável e gratuita, sem chave: Cinemeta (catálogo
+# mundial com capa, ano, sinopse e lançamentos pelo catálogo "year").
+# TVMaze entra só como complemento automático de série/novela quando o
+# Cinemeta não traz sinopse ou não encontra a novela brasileira.
+# TMDB exigiria chave de API nova; sem chave aprovada, não usamos.
+def _sem_html(txt):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", txt or "")).strip()
+
+def _ano_de(valor):
+    m = re.search(r"(19|20)\d{2}", str(valor or ""))
+    return m.group(0) if m else ""
+
+def _item_conteudo(titulo, ano, capa, fundo, imdb_id, kind, sinopse, lancamento=""):
+    return {"titulo": titulo or "", "ano": _ano_de(ano) or (ano or ""),
+            "capa": capa or "", "fundo": fundo or capa or "",
+            "imdb_id": imdb_id or "", "tipo": kind,
+            "sinopse": _sem_html(sinopse), "lancamento": lancamento or ""}
+
+def _cinemeta_busca(kind, q):
+    url = f"https://v3-cinemeta.strem.io/catalog/{kind}/top/search={urllib.parse.quote(q)}.json"
+    out = []
+    for m in (fetch_json(url).get("metas") or [])[:20]:
+        out.append(_item_conteudo(m.get("name"), m.get("releaseInfo") or m.get("year"),
+                                  m.get("poster"), m.get("background"),
+                                  m.get("imdb_id") or m.get("id"), kind,
+                                  m.get("description"), m.get("released")))
+    return out
+
+def _tvmaze_busca(q):
+    out = []
+    for item in fetch_json("https://api.tvmaze.com/search/shows?q=" + urllib.parse.quote(q))[:20]:
+        sh = item.get("show") or {}
+        img = (sh.get("image") or {}).get("original") or (sh.get("image") or {}).get("medium") or ""
+        ext = sh.get("externals") or {}
+        out.append(_item_conteudo(sh.get("name"), sh.get("premiered"), img, img,
+                                  ext.get("imdb") or "", "series",
+                                  sh.get("summary"), sh.get("premiered")))
+    return out
+
+def _mescla_conteudo(principal, complemento, q=""):
+    """Dedupe por título+ano (ou IMDb), completando sinopse/capa que
+    faltar; título exato buscado vem primeiro, depois o mais recente."""
+    import unicodedata
+    def chave(it):
+        t = unicodedata.normalize("NFD", it["titulo"]).encode("ascii", "ignore").decode().lower()
+        return (re.sub(r"[^a-z0-9]+", " ", t).strip(), it["ano"])
+    vistos, out = {}, []
+    for it in list(principal) + list(complemento):
+        if not it["titulo"]:
+            continue
+        k = chave(it)
+        atual = vistos.get(k)
+        if atual is None and it["imdb_id"]:
+            atual = next((x for x in out if x["imdb_id"] == it["imdb_id"]), None)
+        if atual is None:
+            vistos[k] = it
+            out.append(it)
+            continue
+        for campo in ("capa", "fundo", "imdb_id", "sinopse", "lancamento", "ano"):
+            if not atual.get(campo) and it.get(campo):
+                atual[campo] = it[campo]
+        if len(it.get("sinopse") or "") > len(atual.get("sinopse") or ""):
+            atual["sinopse"] = it["sinopse"]
+    qn = re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFD", q).encode("ascii", "ignore").decode().lower()).strip()
+    def ordem(it):
+        t = re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFD", it["titulo"]).encode("ascii", "ignore").decode().lower()).strip()
+        return (0 if qn and t == qn else 1, -(int(it["ano"]) if it["ano"].isdigit() else 0))
+    out.sort(key=ordem)
+    return out
+
 @app.route("/api/buscar")
 def buscar():
-    """Busca capas de filmes/séries (Cinemeta + TVMaze) para o gerador de banner."""
+    """Busca mundial de filme/série/novela: capa, ano e sinopse.
+
+    Uma fonte principal (Cinemeta) para os três tipos; TVMaze só
+    complementa série/novela. Novela brasileira continua encontrável
+    pelo título em português nas duas fontes mescladas.
+    """
     tipo = (request.args.get("tipo") or "filme").lower()
     q = (request.args.get("q") or "").strip()
     if len(q) < 2:
         return jsonify({"resultados": []})
     kind = "series" if tipo in ("serie", "série", "series", "tv", "novela", "novelas") else "movie"
-    resultados = []
+    principal, complemento = [], []
     try:
-        url = f"https://v3-cinemeta.strem.io/catalog/{kind}/top/search={urllib.parse.quote(q)}.json"
-        data = fetch_json(url)
-        for m in (data.get("metas") or [])[:12]:
-            resultados.append({
-                "titulo": m.get("name") or "",
-                "ano": m.get("releaseInfo") or "",
-                "capa": m.get("poster") or "",
-                "fundo": m.get("background") or "",
-                "imdb_id": m.get("imdb_id") or m.get("id") or "",
-                "tipo": kind,
-                "sinopse": "",
-            })
+        principal = _cinemeta_busca(kind, q)
     except Exception:
         pass
     if kind == "series":
         try:
-            data = fetch_json("https://api.tvmaze.com/search/shows?q=" + urllib.parse.quote(q))
-            for item in data[:12]:
-                s = item.get("show") or {}
-                img = (s.get("image") or {}).get("original") or (s.get("image") or {}).get("medium") or ""
-                resultados.append({
-                    "titulo": s.get("name") or "",
-                    "ano": (s.get("premiered") or "")[:4],
-                    "capa": img, "fundo": img, "imdb_id": "",
-                    "tipo": "series",
-                    "sinopse": (s.get("summary") or "").replace("<p>", "").replace("</p>", "").replace("<b>", "").replace("</b>", ""),
-                })
+            complemento = _tvmaze_busca(q)
         except Exception:
             pass
-    return jsonify({"resultados": resultados})
+    # Novela: título em português do TVMaze na frente quando ele acha;
+    # filme/série: Cinemeta manda. Nada é removido, só ordenado.
+    if tipo in ("novela", "novelas") and complemento:
+        resultados = _mescla_conteudo(complemento, principal, q)
+    else:
+        resultados = _mescla_conteudo(principal, complemento, q)
+    resp = jsonify({"resultados": resultados[:20], "fonte": "cinemeta+tvmaze" if complemento else "cinemeta"})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 @app.route("/api/detalhes")
 def detalhes():
-    kind = "series" if (request.args.get("tipo") or "") in ("serie", "série", "series") else "movie"
+    kind = "series" if (request.args.get("tipo") or "") in ("serie", "série", "series", "novela", "novelas") else "movie"
     imdb_id = (request.args.get("id") or "").strip()
-    if not imdb_id:
+    titulo = (request.args.get("titulo") or "").strip()
+    if not imdb_id and not titulo:
         return jsonify({})
-    try:
-        data = fetch_json(f"https://v3-cinemeta.strem.io/meta/{kind}/{urllib.parse.quote(imdb_id)}.json")
-        meta = data.get("meta") or {}
-        return jsonify({
-            "titulo": meta.get("name") or "",
-            "ano": meta.get("releaseInfo") or meta.get("year") or "",
-            "capa": meta.get("poster") or "",
-            "fundo": meta.get("background") or "",
-            "sinopse": meta.get("description") or "",
-            "generos": meta.get("genres") or [],
-        })
-    except Exception:
-        return jsonify({})
+    meta = {}
+    if imdb_id:
+        try:
+            meta = fetch_json(f"https://v3-cinemeta.strem.io/meta/{kind}/{urllib.parse.quote(imdb_id)}.json").get("meta") or {}
+        except Exception:
+            meta = {}
+    sinopse = _sem_html(meta.get("description"))
+    # Complemento automático: série/novela sem sinopse (ou curta demais)
+    # completa pelo TVMaze, sem trocar capa/título da fonte principal.
+    if kind == "series" and len(sinopse) < 80 and (titulo or meta.get("name")):
+        try:
+            for it in _tvmaze_busca(titulo or meta.get("name")):
+                if it["sinopse"] and (not meta.get("name") or
+                                      it["titulo"].lower() in (titulo or meta["name"]).lower()
+                                      or (titulo or meta["name"]).lower() in it["titulo"].lower()):
+                    if len(it["sinopse"]) > len(sinopse):
+                        sinopse = it["sinopse"]
+                    break
+        except Exception:
+            pass
+    return jsonify({
+        "titulo": titulo or meta.get("name") or "",
+        "ano": _ano_de(meta.get("releaseInfo") or meta.get("year") or meta.get("released")),
+        "capa": meta.get("poster") or "",
+        "fundo": meta.get("background") or "",
+        "sinopse": sinopse,
+        "generos": meta.get("genres") or meta.get("genre") or [],
+    })
 
+@app.route("/api/lancamentos")
+def lancamentos():
+    """Lançamentos recentes da fonte principal (catálogo year do
+    Cinemeta), sempre buscados na hora, sem cache velho."""
+    tipo = (request.args.get("tipo") or "filme").lower()
+    kind = "series" if tipo in ("serie", "série", "series", "tv", "novela", "novelas") else "movie"
+    hoje = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
+    itens = []
+    try:
+        metas = fetch_json(f"https://v3-cinemeta.strem.io/catalog/{kind}/year.json").get("metas") or []
+    except Exception:
+        metas = []
+    for m in metas:
+        lanc = (m.get("released") or "")[:10]
+        itens.append((_item_conteudo(m.get("name"), m.get("releaseInfo") or m.get("year"),
+                                     m.get("poster"), m.get("background"),
+                                     m.get("imdb_id") or m.get("id"), kind,
+                                     m.get("description"), lanc),
+                      (m.get("country") or "")))
+    if tipo in ("novela", "novelas"):
+        # Novela: grade brasileira atual do TVMaze (últimos 7 dias,
+        # só ficção) na frente — é onde a novela no ar aparece — e
+        # lançamentos brasileiros marcados pela fonte principal depois.
+        from concurrent.futures import ThreadPoolExecutor as _Pool
+        def _grade(dia_grade):
+            try:
+                return fetch_json(f"https://api.tvmaze.com/schedule?country=BR&date={dia_grade.isoformat()}")
+            except Exception:
+                return []
+        dias = [hoje - datetime.timedelta(days=i) for i in range(7)]
+        with _Pool(max_workers=7) as pool:
+            grades = list(pool.map(_grade, dias))
+        atuais = []
+        for grade in grades:
+            for ep in grade or []:
+                sh = ep.get("show") or {}
+                if (sh.get("type") or "") != "Scripted":
+                    continue
+                img = (sh.get("image") or {}).get("original") or (sh.get("image") or {}).get("medium") or ""
+                ext = sh.get("externals") or {}
+                atuais.append(_item_conteudo(sh.get("name"), sh.get("premiered"), img, img,
+                                             ext.get("imdb") or "", "series",
+                                             sh.get("summary"), sh.get("premiered")))
+        br = [it for it, pais in itens if "brazil" in pais.lower() or "brasil" in pais.lower()]
+        resto = [it for it, _ in itens]
+        mesclados = _mescla_conteudo(atuais + br, resto)
+        resp = jsonify({"resultados": mesclados[:20], "fonte": "tvmaze-grade-br+cinemeta-year"})
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+    def ordem(par):
+        it = par[0]
+        try:
+            d = datetime.date.fromisoformat(it["lancamento"]) if it["lancamento"] else None
+        except Exception:
+            d = None
+        # Já lançado mais recente primeiro; estreia futura logo depois.
+        if d and d <= hoje:
+            return (0, -d.toordinal())
+        if d:
+            return (1, d.toordinal())
+        return (2, -(int(it["ano"]) if it["ano"].isdigit() else 0))
+    itens.sort(key=ordem)
+    resp = jsonify({"resultados": [it for it, _ in itens[:20]], "fonte": "cinemeta-year"})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 @app.route("/api/traduzir")
 def traduzir():
     texto = (request.args.get("texto") or "").strip()
     if not texto:
         return jsonify({"texto": ""})
+    # Traduz em pedaços por frase para sinopse longa nunca ser cortada.
+    pedacos, atual = [], ""
+    for frase in re.split(r"(?<=[.!?])\s+", texto):
+        if len(atual) + len(frase) + 1 > 1800 and atual:
+            pedacos.append(atual); atual = frase
+        else:
+            atual = (atual + " " + frase).strip()
+    if atual:
+        pedacos.append(atual)
+    traduzidos = []
+    for pedaco in pedacos:
+        traduzidos.append(_traduzir_pedaco(pedaco))
+    return jsonify({"texto": " ".join(traduzidos).strip()})
+
+def _traduzir_pedaco(texto):
     # 1) Google Translate (endpoint público)
     try:
         url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt-BR&dt=t&q=" + urllib.parse.quote(texto[:4500])
         data = fetch_json(url)
         traduzido = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
         if traduzido and traduzido.strip().lower() != texto.strip().lower():
-            return jsonify({"texto": traduzido})
+            return traduzido
     except Exception:
         pass
     # 2) deep-translator
@@ -248,7 +415,7 @@ def traduzir():
         from deep_translator import GoogleTranslator
         traduzido = GoogleTranslator(source="auto", target="pt").translate(texto[:4500])
         if traduzido and traduzido.strip().lower() != texto.strip().lower():
-            return jsonify({"texto": traduzido})
+            return traduzido
     except Exception:
         pass
     # 3) MyMemory
@@ -256,11 +423,11 @@ def traduzir():
         url = "https://api.mymemory.translated.net/get?langpair=en|pt-BR&q=" + urllib.parse.quote(texto[:500])
         data = fetch_json(url)
         traduzido = ((data.get("responseData") or {}).get("translatedText") or "")
-        if traduzido and "MYMEMORY WARNING" not in traduzido:
-            return jsonify({"texto": traduzido})
+        if traduzido and "MYMEMORY WARNING" not in traduzido and len(texto) <= 500:
+            return traduzido
     except Exception:
         pass
-    return jsonify({"texto": texto})
+    return texto
 
 @app.route("/api/jogos")
 def jogos():
@@ -277,9 +444,15 @@ def jogos():
     """
     import datetime, unicodedata
     from concurrent.futures import ThreadPoolExecutor
-    dia = (request.args.get("dia") or request.args.get("d")
-           or datetime.date.today().isoformat()).strip()
     BRT = datetime.timezone(datetime.timedelta(hours=-3))
+    # Virada de dia pelo horário de Brasília, nunca pelo relógio do
+    # servidor: cada abertura busca o dia atual, sem cache velho.
+    dia = (request.args.get("dia") or request.args.get("d")
+           or datetime.datetime.now(BRT).date().isoformat()).strip()
+    try:
+        dia = datetime.date.fromisoformat(dia).isoformat()
+    except Exception:
+        dia = datetime.datetime.now(BRT).date().isoformat()
 
     canais_br = [
         (r"globoplay", "Globoplay"), (r"\bge\s*tv\b", "ge TV"),
@@ -744,6 +917,7 @@ def jogos():
                                 parse_hora(i.get("hora")) or datetime.datetime.max.replace(tzinfo=datetime.timezone.utc),
                                 i.get("liga") or "", i.get("casa") or ""))
     resp = jsonify({"dia": dia, "jogos": eventos, "total": len(eventos),
+                    "fonte": "guia-jogos (ESPN+Livescore+OneFootball+TheSportsDB)",
                     "femininos": sum(1 for i in eventos if i["genero"] == "feminino"),
                     "masculinos": sum(1 for i in eventos if i["genero"] == "masculino")})
     resp.headers["Cache-Control"] = "no-store"
