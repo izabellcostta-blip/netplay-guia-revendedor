@@ -1092,6 +1092,47 @@ searchInput.addEventListener('input',function(){
 /* ---------- gerador de banner profissional ---------- */
 var canvas=document.getElementById('bannerCanvas'),ctx=canvas.getContext('2d');
 function $id(id){return document.getElementById(id);}
+/* Imagem externa (capa/escudo) entra no banner pelo nosso servidor
+   (/api/imagem, com CORS liberado) para o canvas não contaminar e o
+   download do PNG nunca ser bloqueado pelo navegador. */
+function proxiedImg(url){
+  if(!url||typeof url!=='string')return url;
+  if(!/^https?:\/\//i.test(url))return url;
+  try{if(new URL(url).origin===window.location.origin)return url;}catch(e){return url;}
+  return '/api/imagem?url='+encodeURIComponent(url);
+}
+/* Baixa o canvas como PNG via blob. No iPhone/Safari o download direto
+   pode ser bloqueado: abre a imagem em nova aba para salvar segurando
+   o dedo. Erro (canvas contaminado) só aparece em último caso. */
+function downloadCanvas(cv,filename,okMsg,errMsg){
+  function abrirReserva(blobUrl){
+    var w=null;
+    try{w=window.open(blobUrl,'_blank');}catch(e){}
+    if(w){showToast('Banner aberto — segure o dedo na imagem e toque em Salvar ✓');return true;}
+    return false;
+  }
+  function baixar(blob){
+    if(!blob)throw new Error('sem blob');
+    var blobUrl=URL.createObjectURL(blob);
+    var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios&&abrirReserva(blobUrl)){setTimeout(function(){URL.revokeObjectURL(blobUrl);},60000);return;}
+    var a=document.createElement('a');
+    a.download=filename;a.href=blobUrl;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(blobUrl);},60000);
+    showToast(okMsg);
+  }
+  try{
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        try{baixar(blob);}
+        catch(e){try{var a=document.createElement('a');a.download=filename;a.href=cv.toDataURL('image/png');a.click();showToast(okMsg);}catch(e2){showToast(errMsg);}}
+      },'image/png');
+    }else{
+      var a=document.createElement('a');a.download=filename;a.href=cv.toDataURL('image/png');a.click();showToast(okMsg);
+    }
+  }catch(e){showToast(errMsg);}
+}
 var bType=$id('bType'),bSearch=$id('bSearch'),bResults=$id('bResults'),bStatus=$id('bStatus'),
     bCompany=$id('bCompany'),bWhats=$id('bWhats'),bAccent=$id('bAccent'),bBg=$id('bBg'),
     bTitle=$id('bTitle'),bYear=$id('bYear'),bSynopsis=$id('bSynopsis'),
@@ -1421,12 +1462,19 @@ function loadCover(url){
   var im=new Image();im.crossOrigin='anonymous';
   im.onload=function(){coverImg=im;coverSrc=url;updatePreview();};
   im.onerror=function(){
-    var im2=new Image();
+    /* reserva: direto do domínio da capa, ainda com CORS */
+    var im2=new Image();im2.crossOrigin='anonymous';
     im2.onload=function(){coverImg=im2;coverSrc=url;updatePreview();};
-    im2.onerror=function(){coverImg=null;coverSrc=url;updatePreview();};
+    im2.onerror=function(){
+      /* último caso: sem CORS, só para a prévia aparecer */
+      var im3=new Image();
+      im3.onload=function(){coverImg=im3;coverSrc=url;updatePreview();};
+      im3.onerror=function(){coverImg=null;coverSrc=url;updatePreview();};
+      im3.src=url;
+    };
     im2.src=url;
   };
-  im.src=url;
+  im.src=proxiedImg(url);
 }
 /* ----- uploads: logo do revendedor e capa manual ----- */
 function wireUpload(btnId,fileId,nameId,cb){
@@ -1608,15 +1656,10 @@ $id('bDownload').addEventListener('click',function(){
   }
   Promise.all(jobs).catch(function(){}).then(function(){
     drawBannerCanvas();
-    try{
-      var a=document.createElement('a');
-      var slug=(bTitle.value||'banner').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      a.download='banner-'+(slug||'netplay')+'-'+(bannerFormat==='story'?'story-9x16':'quadrado-1x1')+'.png';
-      a.href=canvas.toDataURL('image/png');a.click();
-      showToast('Banner baixado ✓');
-    }catch(e){
-      showToast('Essa capa não liberou o download. Envie a capa por arquivo (abaixo da sinopse) e baixe de novo.');
-    }
+    var slug=(bTitle.value||'banner').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    downloadCanvas(canvas,'banner-'+(slug||'netplay')+'-'+(bannerFormat==='story'?'story-9x16':'quadrado-1x1')+'.png',
+      'Banner baixado ✓',
+      'Essa capa não liberou o download. Envie a capa por arquivo (abaixo da sinopse) e baixe de novo.');
   });
 });
 updatePreview();
@@ -1931,11 +1974,17 @@ function loadBadge(url,name){
   var im=new Image();im.crossOrigin='anonymous';
   im.onload=function(){updateJogosPreview();};
   im.onerror=function(){
-    var mono=teamMonogram(name);
-    if(src===mono)return;
-    var im2=new Image();im2.onload=function(){badgeImgs[src]=im2;updateJogosPreview();};im2.src=mono;
+    /* reserva: direto do domínio do escudo, ainda com CORS */
+    var im2=new Image();im2.crossOrigin='anonymous';
+    im2.onload=function(){badgeImgs[src]=im2;updateJogosPreview();};
+    im2.onerror=function(){
+      var mono=teamMonogram(name);
+      if(src===mono)return;
+      var im3=new Image();im3.onload=function(){badgeImgs[src]=im3;updateJogosPreview();};im3.src=mono;
+    };
+    im2.src=src;
   };
-  im.src=src;badgeImgs[src]=im;return im;
+  im.src=proxiedImg(src);badgeImgs[src]=im;return im;
 }
 function teamTokens(name){
   var txt=(''+(name||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -2319,16 +2368,11 @@ $id('jDownload').addEventListener('click',function(){
   if(document.fonts&&document.fonts.load){jobs=[document.fonts.load('800 100px Sora'),document.fonts.load('700 40px Sora'),document.fonts.load('600 36px Manrope')];}
   Promise.all(jobs).catch(function(){}).then(function(){
     drawJogosCanvas();
-    try{
-      var a=document.createElement('a');
-      var base=jogosMode==='single'?('jogo-'+(selGame.home+'-'+selGame.away)):'jogos-do-dia';
-      var slug=base.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-      a.download='banner-'+(slug||'jogos')+'-'+(jogosFormat==='story'?'story-9x16':'quadrado-1x1')+'.png';
-      a.href=jCanvas.toDataURL('image/png');a.click();
-      showToast('Banner de jogos baixado ✓');
-    }catch(e){
-      showToast('Um escudo não liberou o download. Tente outro jogo ou recarregue os jogos.');
-    }
+    var base=jogosMode==='single'?('jogo-'+(selGame.home+'-'+selGame.away)):'jogos-do-dia';
+    var slug=base.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    downloadCanvas(jCanvas,'banner-'+(slug||'jogos')+'-'+(jogosFormat==='story'?'story-9x16':'quadrado-1x1')+'.png',
+      'Banner de jogos baixado ✓',
+      'Um escudo não liberou o download. Tente outro jogo ou recarregue os jogos.');
   });
 });
 updateJogosPreview();
@@ -2472,12 +2516,8 @@ $id('pDownload').addEventListener('click',function(){
   if(document.fonts&&document.fonts.load){jobs=[document.fonts.load('800 100px Sora'),document.fonts.load('700 44px Sora'),document.fonts.load('600 32px Manrope')];}
   Promise.all(jobs).catch(function(){}).then(function(){
     drawPlanosCanvas();
-    try{
-      var a=document.createElement('a');
-      a.download='banner-planos-cliente-final'+'-'+(planosFormat==='story'?'story-9x16':'quadrado-1x1')+'.png';
-      a.href=pCanvas.toDataURL('image/png');a.click();
-      showToast('Banner de planos baixado ✓');
-    }catch(e){showToast('Não consegui gerar o PNG agora. Tente de novo.');}
+    downloadCanvas(pCanvas,'banner-planos-cliente-final'+'-'+(planosFormat==='story'?'story-9x16':'quadrado-1x1')+'.png',
+      'Banner de planos baixado ✓','Não consegui gerar o PNG agora. Tente de novo.');
   });
 });
 function planosCaption(){
