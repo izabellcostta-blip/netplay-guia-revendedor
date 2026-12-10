@@ -264,16 +264,22 @@ def traduzir():
 
 @app.route("/api/jogos")
 def jogos():
-    """Jogos do dia + onde assistir no Brasil.
+    """Jogos do dia do mundo inteiro (feminino e masculino) + onde assistir no Brasil.
 
-    Regra diária: a cada chamada pesquisa de novo (sem cache) a ESPN
-    (geral e região Brasil/pt) e lê broadcasts/geoBroadcasts de cada jogo
-    para puxar os canais abertos e fechados que transmitem hoje; o mapa
-    por competição completa quando a fonte não traz o canal do jogo.
+    Regra diária (Iza, 2026-12-10): puxar TODOS os jogos que as fontes
+    listarem no dia, sem filtrar só destaques. Fontes mescladas e
+    deduplicadas a cada chamada, sem cache: ESPN geral + Brasil/pt +
+    ligas brasileiras/estaduais, Livescore, OneFootball e TheSportsDB.
+    Destaques (Brasil, feminino brasileiro, Europa/Conference, ligas
+    grandes) vêm primeiro; a lista completa fica com rolagem e busca.
+    Canal só quando confirmado por broadcast brasileiro da fonte ou
+    pelo mapa da competição; sem confirmação, sem canal inventado.
     """
     import datetime, unicodedata
+    from concurrent.futures import ThreadPoolExecutor
     dia = (request.args.get("dia") or request.args.get("d")
            or datetime.date.today().isoformat()).strip()
+    BRT = datetime.timezone(datetime.timedelta(hours=-3))
 
     canais_br = [
         (r"globoplay", "Globoplay"), (r"\bge\s*tv\b", "ge TV"),
@@ -282,8 +288,10 @@ def jogos():
         (r"hbo\s*max|\bmax\b", "HBO Max"), (r"disney", "Disney+"),
         (r"prime\s*video|amazon", "Prime Video"), (r"paramount", "Paramount+"),
         (r"bandsports", "BandSports"), (r"canal\s*goat|\bgoat\b", "Canal GOAT"),
-        (r"redetv", "RedeTV!"), (r"\bsbt\b", "SBT"), (r"record", "Record"),
-        (r"\bband\b", "Band"), (r"espn", "ESPN"), (r"globo", "Globo"),
+        (r"redetv", "RedeTV!"), (r"\bsbt\b", "SBT"),
+        (r"record\s*news", "Record News"), (r"record", "Record"),
+        (r"\bband\b", "Band"), (r"espn\s*4", "ESPN 4"), (r"espn", "ESPN"),
+        (r"globo", "Globo"),
         (r"apple\s*tv", "Apple TV+"), (r"netflix", "Netflix"),
         (r"onefootball", "OneFootball"), (r"youtube", "YouTube"),
         (r"n\s*sports|nsports", "N Sports"), (r"xsports", "XSports"),
@@ -316,6 +324,9 @@ def jogos():
             return ", ".join(out[:-1]) + " e " + out[-1]
         return out[0] if out else ""
     def canais_broadcast(comp, ev):
+        # Só broadcast brasileiro confirmado: geoBroadcasts região BR/pt.
+        # broadcasts genéricos da ESPN são dos EUA (ex.: Paramount+ na
+        # Europa League) e NÃO valem como canal no Brasil.
         nomes = []
         def add(n):
             c = canon(n or "")
@@ -325,6 +336,10 @@ def jogos():
             for b in lista or []:
                 if not isinstance(b, dict):
                     continue
+                regiao = str(b.get("region") or "").lower()
+                lingua = str(b.get("lang") or "").lower()
+                if regiao not in ("br", "brazil", "brasil") and lingua not in ("pt", "pt-br"):
+                    continue
                 for n in b.get("names") or []:
                     add(n)
                 add(b.get("name")); add(b.get("station")); add(b.get("channel"))
@@ -333,24 +348,32 @@ def jogos():
                     add(media.get("shortName")); add(media.get("name")); add(media.get("slug"))
         for fonte in (comp, ev):
             if isinstance(fonte, dict):
-                scan(fonte.get("broadcasts")); scan(fonte.get("geoBroadcasts"))
+                scan(fonte.get("geoBroadcasts"))
         return ", ".join(nomes)
 
     onde_map = [
+        # Feminino brasileiro primeiro, antes de qualquer regra genérica.
+        ("paulistão feminino", "sportv, Record News, HBO Max e CazéTV"),
+        ("paulista feminino", "sportv, Record News, HBO Max e CazéTV"),
+        ("paulistão f", "sportv, Record News, HBO Max e CazéTV"),
         ("libertadores feminina", "sportv, Globoplay e CazéTV"),
         ("brasileirão feminino", "Globo, sportv, TV Brasil e CazéTV"),
+        ("brasileiro feminino", "Globo, sportv, TV Brasil e CazéTV"),
         ("copa do nordeste", "SBT, ESPN e Disney+"),
         ("copa verde", "TV Brasil e Band"),
         ("série c", "Band, DAZN e Nosso Futebol"), ("serie c", "Band, DAZN e Nosso Futebol"),
         ("série d", "TV Brasil"), ("serie d", "TV Brasil"),
         ("mineiro", "Globo, sportv e Premiere"), ("gaúcho", "Globo, sportv e Premiere"),
         ("gaucho", "Globo, sportv e Premiere"), ("paulista", "Record, CazéTV e HBO Max"),
+        ("paulistão", "Record, CazéTV e HBO Max"),
         ("carioca", "Band, sportv e Premiere"), ("baiano", "TVE"),
         ("pernambucano", "Globo e sportv"), ("cearense", "TV Verdes Mares, TV Ceará e FCF TV"),
         ("goiano", "TV Brasil Central e TV Anhanguera"),
         ("paranaense", "Record e N Sports"), ("catarinense", "NSC TV e sportv"),
         ("champions league", "SBT, TNT e HBO Max"),
-        ("europa league", "CazéTV e Disney+"), ("conference league", "CazéTV e Disney+"),
+        ("liga europa", "CazéTV"), ("europa league", "CazéTV"),
+        ("conference league", "CazéTV"), ("conference", "CazéTV"),
+        ("league one", "ESPN 4 e Disney+"),
         ("brasileir", "Globo, sportv, Premiere e CazéTV"),
         ("copa do brasil", "Globo, sportv, Premiere e Prime Video"),
         ("libertadores", "Globo, ESPN, Disney+ e Paramount+"),
@@ -362,7 +385,8 @@ def jogos():
         ("ligue 1", "CazéTV e Disney+"), ("português", "ESPN e Disney+"),
         ("holandês", "Disney+"), ("eredivisie", "Disney+"),
         ("argentino", "ESPN e Disney+"), ("mexicano", "Disney+"),
-        ("saudi", "BandSports e Canal GOAT"), ("mls", "Apple TV+"),
+        ("saudi", "Canal GOAT e BandSports"), ("arábia", "Canal GOAT e BandSports"),
+        ("arabia", "Canal GOAT e BandSports"), ("mls", "Apple TV+"),
         ("nba", "ESPN, Disney+ e Prime Video"),
         ("intercontinental", "Globo, sportv, Globoplay, ge TV e CazéTV"),
         ("mundial de clubes", "Globo, sportv, Globoplay, ge TV e CazéTV"),
@@ -376,68 +400,249 @@ def jogos():
         ("recopa", "ESPN e Disney+"), ("supercopa", "Globo, sportv e Prime Video"),
         ("eliminatórias", "Globo e sportv"), ("seleção brasileira", "Globo e sportv"),
     ]
+    def mapa_canais(liga, pais=""):
+        l = (liga or "").lower()
+        p = (pais or "").lower()
+        # Egípcio: "Egyptian Premier League" não é a Premier League inglesa;
+        # sem canal confirmado pela fonte, fica sem canal.
+        if "egypt" in l or "egito" in l or "egípcio" in l or "egito" in p or "egypt" in p:
+            return ""
+        # Premier League só a inglesa; saudita feminina/outras não herdam canal.
+        if "premier league" in l and not (l.strip() in ("premier league", "english premier league")
+                                          and "women" not in l and "saudi" not in l
+                                          and p in ("", "inglaterra", "england")):
+            if "saudi" in l:
+                return "Canal GOAT e BandSports" if "women" not in l else ""
+            return ""
+        # Ligue 1 só a francesa.
+        if "ligue 1" in l and p and not any(x in p for x in ("fran", "france")):
+            return ""
+        return next((v for k, v in onde_map if k in l), "")
+
     def sem_acento(s):
         return unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
-    def chave(casa, fora):
-        return sem_acento(casa) + " x " + sem_acento(fora)
-
-    eventos, indice = [], {}
-    ymd = dia.replace("-", "")
-    urls = [
-        f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000&region=br&lang=pt",
-        f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000",
-    ]
-    for url in urls:
+    _lixo = {"fc", "sc", "ec", "ac", "cf", "club", "clube", "women", "woman",
+             "feminino", "femenil", "al", "as", "the", "de", "do", "da", "egy"}
+    _alias = [("estrela vermelha", "red star"), ("saburtalo tbilisi", "iberia"),
+              ("amesterdao", "amsterdam"), ("salzburgo", "salzburg"), ("praga", "prague"),
+              ("franca", "france"), ("italia", "italy"), ("espanha", "spain"),
+              ("alemanha", "germany"), ("inglaterra", "england"), ("hearts", "heart"),
+              ("copenhage", "copenhagen"), ("kuopian palloseura", "kups"),
+              ("freiburgo", "freiburg"), ("munique", "munich"), ("londres", "london")]
+    def tokens_time(nome):
+        txt = sem_acento(nome)
+        for de, para in _alias:
+            txt = txt.replace(de, para)
+        toks = {t for t in re.split(r"[^a-z0-9]+", txt) if t and t not in _lixo}
+        toks.discard("u17"); toks.discard("sub17"); toks.discard("sub")
+        if "st" in toks:
+            toks.discard("st"); toks.add("sint")
+        return toks
+    def mesmo_time(a, b):
+        ta, tb = tokens_time(a), tokens_time(b)
+        if not ta or not tb:
+            return False
+        if ta == tb or ta <= tb or tb <= ta:
+            return True
+        return len(ta & tb) / max(1, len(ta | tb)) >= 0.5
+    def parse_hora(txt):
+        s = (txt or "").strip()
+        if not s:
+            return None
         try:
-            data = fetch_json(url)
+            if re.fullmatch(r"\d{14}", s):  # Livescore Esd: relógio UTC+3
+                return (datetime.datetime.strptime(s, "%Y%m%d%H%M%S")
+                        - datetime.timedelta(hours=3)).replace(tzinfo=datetime.timezone.utc)
+            d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00").replace(" ", "T", 1))
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=datetime.timezone.utc)
+            return d
         except Exception:
-            continue
-        for e in data.get("events") or []:
+            return None
+    def eh_feminino(item):
+        txt = sem_acento(" ".join([item.get("liga") or "", item.get("casa") or "",
+                                   item.get("fora") or ""]))
+        return bool(re.search(r"women|feminino|femenil|paulistao f\b|liga f\b|womens|ncaaw", txt))
+    _top = ["brasil", "brazil", "brasileir", "copa do brasil", "libertadores",
+            "sul-americana", "sudamericana", "feminino", "paulistao", "paulista",
+            "carioca", "mineiro", "gaucho", "baiano", "pernambucano", "cearense",
+            "goiano", "paranaense", "catarinense", "europa league", "liga europa",
+            "conference", "champions league", "premier league", "la liga",
+            "serie a", "bundesliga", "ligue 1", "primeira liga", "mls",
+            "copa do mundo", "world cup", "selecao brasileira"]
+    def eh_destaque(item):
+        txt = sem_acento(" ".join([item.get("liga") or "", item.get("pais") or ""]))
+        return any(k in txt for k in _top)
+
+    eventos = []
+    def add_evento(item):
+        if not item.get("casa") or not item.get("fora"):
+            return
+        if sem_acento(item["casa"]).strip() in ("guest", "tbd") or sem_acento(item["fora"]).strip() in ("guest", "tbd"):
+            return
+        quando = parse_hora(item.get("hora"))
+        if quando is not None and quando.astimezone(BRT).date().isoformat() != dia:
+            return  # só jogos de hoje no horário de Brasília
+        if quando is not None:
+            item["hora"] = quando.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        item["onde_assistir"] = junta_canais(item.get("onde_assistir") or "",
+                                             mapa_canais(item.get("liga"), item.get("pais")))
+        for atual in eventos:
+            par_igual = ((mesmo_time(atual["casa"], item["casa"]) and mesmo_time(atual["fora"], item["fora"]))
+                         or (mesmo_time(atual["casa"], item["fora"]) and mesmo_time(atual["fora"], item["casa"])))
+            if not par_igual:
+                # Fontes traduzem nomes (Freiburgo/Freiburg, Espanha/Spain):
+                # mesmo horário + um dos times igual = mesma partida.
+                outro_tmp = parse_hora(atual.get("hora"))
+                um_igual = (mesmo_time(atual["casa"], item["casa"]) or mesmo_time(atual["fora"], item["fora"])
+                            or mesmo_time(atual["casa"], item["fora"]) or mesmo_time(atual["fora"], item["casa"]))
+                if not (quando and outro_tmp and abs((quando - outro_tmp).total_seconds()) <= 300 and um_igual):
+                    continue
+            outro = parse_hora(atual.get("hora"))
+            if quando and outro and abs((quando - outro).total_seconds()) > 3 * 3600:
+                continue
+            atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
+                                                  item.get("onde_assistir") or "")
+            for campo in ("escudo_casa", "escudo_fora", "pais", "status"):
+                if not atual.get(campo) and item.get(campo):
+                    atual[campo] = item[campo]
+            if (not atual.get("liga") or atual["liga"] == "Futebol") and item.get("liga"):
+                atual["liga"] = item["liga"]
+            return
+        eventos.append(item)
+
+    ymd = dia.replace("-", "")
+    espn_slugs = ["all", "bra.1", "bra.2", "bra.copa_do_brazil", "bra.camp.paulista",
+                  "bra.camp.carioca", "bra.camp.gaucho", "bra.camp.mineiro",
+                  "uefa.europa", "uefa.europa.conf", "eng.3", "ksa.1"]
+    urls_espn = [f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000&region=br&lang=pt",
+                 f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000"]
+    urls_espn += [f"https://site.api.espn.com/apis/site/v2/sports/soccer/{s}/scoreboard?dates={ymd}&limit=200&region=br&lang=pt"
+                  for s in espn_slugs[1:]]
+
+    def busca_espn(url):
+        try:
+            return fetch_json(url).get("events") or []
+        except Exception:
+            return []
+    def busca_livescore():
+        try:
+            req = urllib.request.Request(
+                f"https://prod-public-api.livescore.com/v1/api/app/date/soccer/{ymd}/3?MD=1&countryCode=BR&locale=pt",
+                headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.livescore.com/"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.loads(r.read().decode("utf-8", "ignore")).get("Stages") or []
+        except Exception:
+            return []
+    def busca_onefootball():
+        try:
+            req = urllib.request.Request(
+                f"https://onefootball.com/en/matches?date={dia}",
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                html = r.read().decode("utf-8", "ignore")
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+            return json.loads(m.group(1)) if m else {}
+        except Exception:
+            return {}
+    def busca_tsdb():
+        try:
+            return fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer").get("events") or []
+        except Exception:
+            return []
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fut_espn = [pool.submit(busca_espn, u) for u in urls_espn]
+        fut_live = pool.submit(busca_livescore)
+        fut_one = pool.submit(busca_onefootball)
+        fut_tsdb = pool.submit(busca_tsdb)
+        listas_espn = [f.result() for f in fut_espn]
+        stages = fut_live.result()
+        one_data = fut_one.result()
+        tsdb_eventos = fut_tsdb.result()
+
+    for lista in listas_espn:
+        for e in lista:
             c = (e.get("competitions") or [{}])[0]
             comp = c.get("competitors") or []
             casa = next((x for x in comp if x.get("homeAway") == "home"), comp[0] if comp else {})
             fora = next((x for x in comp if x.get("homeAway") == "away"), comp[1] if len(comp) > 1 else {})
-            nome_casa = (casa.get("team") or {}).get("displayName") or ""
-            nome_fora = (fora.get("team") or {}).get("displayName") or ""
-            if not nome_casa or not nome_fora:
-                continue
             liga = (c.get("altGameNote") or "").split(",")[0].strip()
-            do_mapa = next((v for k, v in onde_map if k in liga.lower()), "")
-            onde = junta_canais(canais_broadcast(c, e), do_mapa)
-            k = chave(nome_casa, nome_fora)
-            if k in indice:  # mesma partida na outra fonte: só completa canais/escudos
-                atual = indice[k]
-                atual["onde_assistir"] = junta_canais(atual["onde_assistir"], onde)
-                atual["escudo_casa"] = atual["escudo_casa"] or (casa.get("team") or {}).get("logo") or ""
-                atual["escudo_fora"] = atual["escudo_fora"] or (fora.get("team") or {}).get("logo") or ""
-                continue
-            status = ((e.get("status") or {}).get("type") or {}).get("description") or ""
-            item = {
-                "casa": nome_casa, "fora": nome_fora, "liga": liga,
-                "hora": e.get("date") or "", "data": dia,
+            add_evento({
+                "casa": (casa.get("team") or {}).get("displayName") or "",
+                "fora": (fora.get("team") or {}).get("displayName") or "",
+                "liga": liga, "pais": "", "hora": e.get("date") or "", "data": dia,
                 "escudo_casa": (casa.get("team") or {}).get("logo") or "",
                 "escudo_fora": (fora.get("team") or {}).get("logo") or "",
-                "onde_assistir": onde, "status": status,
-            }
-            indice[k] = item
-            eventos.append(item)
-    if not eventos:
-        try:
-            data = fetch_json(f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={urllib.parse.quote(dia)}&s=Soccer")
-            for e in data.get("events") or []:
-                liga = e.get("strLeague") or ""
-                do_mapa = next((v for k, v in onde_map if k in liga.lower()), "")
-                eventos.append({
-                    "casa": e.get("strHomeTeam") or "", "fora": e.get("strAwayTeam") or "",
-                    "liga": liga, "hora": e.get("strTimestamp") or "",
-                    "data": dia, "escudo_casa": e.get("strHomeTeamBadge") or "",
-                    "escudo_fora": e.get("strAwayTeamBadge") or "",
-                    "onde_assistir": junta_canais(e.get("strTVStation") or "", do_mapa),
-                    "status": "",
+                "onde_assistir": canais_broadcast(c, e),
+                "status": ((e.get("status") or {}).get("type") or {}).get("description") or "",
+            })
+
+    for st in stages:
+        pais = st.get("CompD") or st.get("Cnm") or ""
+        cnm, snm = st.get("Cnm") or "", st.get("Snm") or ""
+        if st.get("Ccd") == "europa-league":
+            liga = "Europa League"
+        elif "conference" in (st.get("Ccd") or "") or "conference" in cnm.lower():
+            liga = "Conference League"
+        elif snm and snm not in ("League Stage",) and cnm != snm:
+            liga = snm
+        else:
+            liga = cnm or snm or "Futebol"
+        for e in st.get("Events") or []:
+            t1 = (e.get("T1") or [{}])[0]
+            t2 = (e.get("T2") or [{}])[0]
+            add_evento({
+                "casa": t1.get("Nm") or "", "fora": t2.get("Nm") or "",
+                "liga": liga, "pais": pais, "hora": str(e.get("Esd") or ""), "data": dia,
+                "escudo_casa": "", "escudo_fora": "", "onde_assistir": "", "status": "",
+            })
+
+    def walk_one(x):
+        if isinstance(x, dict):
+            if x.get("matchId") and isinstance(x.get("homeTeam"), dict):
+                liga = x.get("competitionName") or ""
+                try:
+                    liga = liga or x["trackingEvents"][0]["typedServerParameter"]["competition"]["value"]
+                except Exception:
+                    pass
+                add_evento({
+                    "casa": x["homeTeam"].get("name") or "",
+                    "fora": (x.get("awayTeam") or {}).get("name") or "",
+                    "liga": liga or "Futebol", "pais": "",
+                    "hora": x.get("kickoff") or "", "data": dia,
+                    "escudo_casa": ((x["homeTeam"].get("imageObject") or {}).get("path") or ""),
+                    "escudo_fora": (((x.get("awayTeam") or {}).get("imageObject") or {}).get("path") or ""),
+                    "onde_assistir": "", "status": "",
                 })
-        except Exception:
-            pass
-    resp = jsonify({"dia": dia, "jogos": eventos})
+            for v in x.values():
+                walk_one(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk_one(v)
+    walk_one(one_data)
+
+    for e in tsdb_eventos:
+        if (e.get("strSport") or "Soccer") != "Soccer":
+            continue
+        add_evento({
+            "casa": e.get("strHomeTeam") or "", "fora": e.get("strAwayTeam") or "",
+            "liga": e.get("strLeague") or "Futebol", "pais": e.get("strCountry") or "",
+            "hora": e.get("strTimestamp") or "", "data": dia,
+            "escudo_casa": e.get("strHomeTeamBadge") or "",
+            "escudo_fora": e.get("strAwayTeamBadge") or "",
+            "onde_assistir": e.get("strTVStation") or "", "status": "",
+        })
+
+    for item in eventos:
+        item["genero"] = "feminino" if eh_feminino(item) else "masculino"
+        item["destaque"] = eh_destaque(item)
+    eventos.sort(key=lambda i: (0 if i["destaque"] else 1,
+                                parse_hora(i.get("hora")) or datetime.datetime.max.replace(tzinfo=datetime.timezone.utc),
+                                i.get("liga") or "", i.get("casa") or ""))
+    resp = jsonify({"dia": dia, "jogos": eventos, "total": len(eventos),
+                    "femininos": sum(1 for i in eventos if i["genero"] == "feminino"),
+                    "masculinos": sum(1 for i in eventos if i["genero"] == "masculino")})
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
