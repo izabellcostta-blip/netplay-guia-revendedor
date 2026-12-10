@@ -148,14 +148,14 @@ def admin_sair():
     session.clear(); return redirect(url_for("admin_login"))
 # ===== fim login =====
 
-def fetch_json(url, tentativas=2):
+def fetch_json(url, tentativas=2, timeout=12):
     """GET JSON com uma nova tentativa: fonte estável não pode cair por
     um soluço de rede. Sem cache: sempre busca o dado atual."""
     ultimo = None
     for _ in range(max(1, tentativas)):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=12) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8", "ignore"))
         except Exception as e:
             ultimo = e
@@ -315,69 +315,206 @@ def detalhes():
         "generos": meta.get("genres") or meta.get("genre") or [],
     })
 
-@app.route("/api/lancamentos")
-def lancamentos():
-    """Lançamentos recentes da fonte principal (catálogo year do
-    Cinemeta), sempre buscados na hora, sem cache velho."""
-    tipo = (request.args.get("tipo") or "filme").lower()
-    kind = "series" if tipo in ("serie", "série", "series", "tv", "novela", "novelas") else "movie"
-    hoje = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
-    itens = []
+# ===== Top 10 da Semana (filmes/séries/novelas) =====
+# Atualiza TODO DIA, igual Jogos do Dia: cada abertura busca a lista
+# atual na fonte estável (Cinemeta principal + TVMaze novela BR).
+# Cache é só rede de segurança (stale-if-error): se a fonte falhar
+# naquele momento, mostra a última grade boa em vez de erro; no dia
+# seguinte — e a cada abertura — busca de novo, nunca fica preso
+# numa lista velha. Sem cache nenhum, cai para catálogos reserva e,
+# em último caso, para a grade semente abaixo (última grade real
+# conferida), para a tela nunca mostrar grade vazia/erro.
+_TOP10_CACHE = {}
+_TOP10_SEMENTE = {"filme": [{"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt32432428/img", "fundo": "https://images.metahub.space/background/medium/tt32432428/img", "imdb_id": "tt32432428", "lancamento": "2026-12-04", "sinopse": "Stranded in a crumbling New Jersey mall and cut off from the North Pole, Santa Claus is trapped dishing out violent justice to a ruthless Crime Lord and his henchmen overrunning the town's mall.", "tipo": "movie", "titulo": "Violent Night 2"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt36415529/img", "fundo": "https://images.metahub.space/background/medium/tt36415529/img", "imdb_id": "tt36415529", "lancamento": "2026-12-04", "sinopse": "Follows a musician from a family of musicians who returns to Los Angeles. A love letter to the music of the movies and the people who make it.", "tipo": "movie", "titulo": "Behemoth!"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt16995302/img", "fundo": "https://images.metahub.space/background/medium/tt16995302/img", "imdb_id": "tt16995302", "lancamento": "2026-12-02", "sinopse": "When Santa's magic bag is stolen, he turns to his naughty list to find Vance, a former thief, to help him get it back.", "tipo": "movie", "titulo": "The Man with the Bag"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt37267166/img", "fundo": "https://images.metahub.space/background/medium/tt37267166/img", "imdb_id": "tt37267166", "lancamento": "2026-11-27", "sinopse": "As cholera threatens to ravage the city of Paris in 1830, a hunchback hunted for medical experiments is caught between political turmoil and impossible love.", "tipo": "movie", "titulo": "The Hunchback, Soul of Paris"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt24818230/img", "fundo": "https://images.metahub.space/background/medium/tt24818230/img", "imdb_id": "tt24818230", "lancamento": "2026-11-26", "sinopse": "John Madden's remarkable journey-from a Super Bowl-winning partnership with Al Davis and the Raiders, to creating Madden NFL, and becoming one of the most iconic voices in football history.", "tipo": "movie", "titulo": "Madden"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt38077943/img", "fundo": "https://images.metahub.space/background/medium/tt38077943/img", "imdb_id": "tt38077943", "lancamento": "2026-11-25", "sinopse": "An awkward teen and her Type-A mother learn her peculiarities might be magical powers, transforming their lives and revealing a hidden magical realm.", "tipo": "movie", "titulo": "Hexed"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt32213169/img", "fundo": "https://images.metahub.space/background/medium/tt32213169/img", "imdb_id": "tt32213169", "lancamento": "2026-11-25", "sinopse": "A self-doubting kid who gets bullied learns to find his inner warrior with the help of his uncle, an elite Navy SEAL, who uses his training to guide the youth over the summer.", "tipo": "movie", "titulo": "Way of the Warrior Kid"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt34966140/img", "fundo": "https://images.metahub.space/background/medium/tt34966140/img", "imdb_id": "tt34966140", "lancamento": "2026-11-25", "sinopse": "A young man named Henry, son of Greg and Pam Focker, faces family chaos when he decides to marry a strong-willed woman who appears to be his complete mismatch.", "tipo": "movie", "titulo": "Focker-In-Law"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt39316936/img", "fundo": "https://images.metahub.space/background/medium/tt39316936/img", "imdb_id": "tt39316936", "lancamento": "2026-11-25", "sinopse": "Holiday travel chaos forces two competing coworkers to road-trip cross-country together, sparking an unexpected connection. A contemporary twist on Planes, Trains and Automobiles.", "tipo": "movie", "titulo": "Clashing Through the Snow"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt14413964/img", "fundo": "https://images.metahub.space/background/medium/tt14413964/img", "imdb_id": "tt14413964", "lancamento": "2026-11-20", "sinopse": "Blamed for magical mischief at the Royal Ball, stepsister Lilith turns her sister into a frog. She must work with Cinderella and a troll to save the kingdom and prove villains deserve happy endings too.", "tipo": "movie", "titulo": "Steps"}], "serie": [{"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt36475261/img", "fundo": "https://images.metahub.space/background/medium/tt36475261/img", "imdb_id": "tt36475261", "lancamento": "2026-12-03", "sinopse": "Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage.", "tipo": "series", "titulo": "Pride and Prejudice"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt43613803/img", "fundo": "https://images.metahub.space/background/medium/tt43613803/img", "imdb_id": "tt43613803", "lancamento": "2026-11-26", "sinopse": "Follows humanity in a future relying on Transfloration technology, which transforms dying humans into plants to combat an oxygen shortage.", "tipo": "series", "titulo": "Fool Night"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt36843594/img", "fundo": "https://images.metahub.space/background/medium/tt36843594/img", "imdb_id": "tt36843594", "lancamento": "2026-11-23", "sinopse": "Follows four women at an archaeological dig in Greece, each facing different life challenges. When they discover a buried secret that could change history, they become entangled in a dangerous international conspiracy.", "tipo": "series", "titulo": "Dig"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt36786185/img", "fundo": "https://images.metahub.space/background/medium/tt36786185/img", "imdb_id": "tt36786185", "lancamento": "2026-11-19", "sinopse": "Follows the tumultuous romance between FTX co-founder Sam Bankman-Fried and his girlfriend Caroline Ellison. It depicts their ambitious attempts to revolutionize the financial system, leading to a $36 billion fraud.", "tipo": "series", "titulo": "The Altruists"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt32375763/img", "fundo": "https://images.metahub.space/background/medium/tt32375763/img", "imdb_id": "tt32375763", "lancamento": "2026-11-13", "sinopse": "Three intertwined timelines follow the planning and execution of a daring heist in Zurich and its aftermath as an FBI agent pursues a master criminal across Europe.", "tipo": "series", "titulo": "12 12 12"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt31842126/img", "fundo": "https://images.metahub.space/background/medium/tt31842126/img", "imdb_id": "tt31842126", "lancamento": "2026-11-12", "sinopse": "The Quinn sisters, Samantha and Charlotte, have spent the last twenty-eight years trying to piece together the lives that were fractured by a single night of violence.", "tipo": "series", "titulo": "The Good Daughter"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt8014982/img", "fundo": "https://images.metahub.space/background/medium/tt8014982/img", "imdb_id": "tt8014982", "lancamento": "2026-11-11", "sinopse": "A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town.", "tipo": "series", "titulo": "The Body"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt15715850/img", "fundo": "https://images.metahub.space/background/medium/tt15715850/img", "imdb_id": "tt15715850", "lancamento": "2026-11-04", "sinopse": "Chronicles Ali's life, career highs/lows, triumphs/struggles in/out of ring. Explores his personal relationships as father, husband, brother, son, behind public persona. Depicts defining moments that shaped boxing legend's iconic ...", "tipo": "series", "titulo": "The Greatest"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt43681696/img", "fundo": "https://images.metahub.space/background/medium/tt43681696/img", "imdb_id": "tt43681696", "lancamento": "2026-11-04", "sinopse": "Explores the 2005 disappearance of 18-year-old Natalee Holloway during a graduation trip to Aruba and her mother Beth's two-decade search for answers and justice.", "tipo": "series", "titulo": "Taken: Natalee Holloway"}, {"ano": "2026", "capa": "https://images.metahub.space/poster/small/tt26598805/img", "fundo": "https://images.metahub.space/background/medium/tt26598805/img", "imdb_id": "tt26598805", "lancamento": "2026-10-30", "sinopse": "Ex-soldier Jonah Lynn leaves Philadelphia for a quiet life. When serial killer Jurek Walter threatens his new home and family, Jonah must protect them, even as he sends his FBI agent daughter Saga to track the killer's last victim.", "tipo": "series", "titulo": "Nocturne"}], "novela": [{"ano": "2026", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/626/1565297.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/626/1565297.jpg", "imdb_id": "", "lancamento": "2026-05-18", "sinopse": "Adriana is Arthur Brandão's physiotherapist. Arthur proposes to her so he can pass on his inheritance, and he dies that same day. Adriana is convicted of a crime she didn't commit.", "tipo": "series", "titulo": "Quem Ama Cuida"}, {"ano": "2025", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/593/1483464.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/593/1483464.jpg", "imdb_id": "tt38591370", "lancamento": "2025-10-20", "sinopse": "It tells the story of Gerluce, a woman of the people, who did everything to prevent her teenage daughter from repeating the fate of her mother and grandmother, Lígia. But when her heiress becomes pregnant, the young woman is capable of a desperate act.", "tipo": "series", "titulo": "Três Graças"}, {"ano": "2025", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/561/1402651.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/561/1402651.jpg", "imdb_id": "tt29894217", "lancamento": "2025-03-31", "sinopse": "Raquel, a hard-working woman who works as a tour guide in Foz do Iguaçu, Paraná. She believes that it is possible to succeed in life with dignity. On the other hand, her daughter, Maria de Fátima, a young woman uninterested in the routine of the quiet city of Paraná, dreams of becoming a digital influencer and getting rich at any cost.", "tipo": "series", "titulo": "Vale Tudo"}, {"ano": "2025", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/553/1384795.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/553/1384795.jpg", "imdb_id": "tt29519538", "lancamento": "2025-01-27", "sinopse": "More than 100 years ago, Sacadura Cabral and Gago Coutinho revolutionized air navigation technology by making the first South Atlantic connection between March 30 and June 17, 1922, connecting Lisbon to Rio de Janeiro. We follow Portuguese aviation pioneers Gago Coutinho and Sacadura Cabral in their fearless race to cross the South Atlantic, driven by a strong spirit of adventure, challenging the limits of human endeavour as they navigated unknown skies. His scientific achievements and innovations in astronomical navigation revealed the way to other planets in the universe.", "tipo": "series", "titulo": "A Travessia"}, {"ano": "2024", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/534/1335544.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/534/1335544.jpg", "imdb_id": "tt29894090", "lancamento": "2024-09-09", "sinopse": "In the paradisical setting of Angra dos Reis, two women have their destinies intertwined in a game of love, power and obsession, which changes the trajectory of their lives forever.", "tipo": "series", "titulo": "Mania de Você"}, {"ano": "2024", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/577/1444297.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/577/1444297.jpg", "imdb_id": "tt29893924", "lancamento": "2024-03-04", "sinopse": "To receive their grandmother's inheritance, five siblings will have the mission of living together and starting a profitable business. Amid joys, adventures, and conflicts, they will discover that family is everything.", "tipo": "series", "titulo": "Família é Tudo"}, {"ano": "2024", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/532/1332274.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/532/1332274.jpg", "imdb_id": "tt29259067", "lancamento": "2024-01-22", "sinopse": "A man without possessions and alone in the world establishes his destiny at the foot of a jequitibá tree. With nature as his witness, he is reborn and makes a pact that will accompany him throughout his life.", "tipo": "series", "titulo": "Renascer"}, {"ano": "2023", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207649.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207649.jpg", "imdb_id": "tt23950448", "lancamento": "2023-05-08", "sinopse": "Brave Aline sets off on a journey to defend her legacy and build a better future for herself and her family. After her husband's murder during an attempted invasion of the land where they live, the teacher becomes an agricultural producer, without ever having planted a seed, facing everything and everyone to make her new dream come true.", "tipo": "series", "titulo": "Terra e Paixão"}, {"ano": "2023", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/478/1195394.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/478/1195394.jpg", "imdb_id": "tt23943146", "lancamento": "2023-03-20", "sinopse": "A story about love and its different manifestations, told through little Marcelino in search of his biggest dream: to meet his mother. Inspired by the book \"Miracle of Marcelino\", the plot takes place in the 1940s.", "tipo": "series", "titulo": "Amor Perfeito"}, {"ano": "2023", "capa": "https://static.tvmaze.com/uploads/images/original_untouched/486/1216402.jpg", "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/486/1216402.jpg", "imdb_id": "tt23943068", "lancamento": "2023-01-16", "sinopse": "", "tipo": "series", "titulo": "Vai na Fé"}]}
+_NOVELAS_TITULOS = ["Quem Ama Cuida", "Três Graças", "Dona de Mim",
+    "Vale Tudo", "Garota do Momento", "Mania de Você", "Volta por Cima",
+    "Família é Tudo", "Renascer", "No Rancho Fundo", "Terra e Paixão",
+    "Amor Perfeito", "Vai na Fé", "Travessia", "Pantanal", "Reis"]
+
+def _top10_cache_path():
+    return os.path.join(DATA_DIR, "top10-cache.json")
+
+def _top10_cache_ler(tipo):
+    if tipo in _TOP10_CACHE:
+        return _TOP10_CACHE[tipo]
     try:
-        metas = fetch_json(f"https://v3-cinemeta.strem.io/catalog/{kind}/year.json").get("metas") or []
+        with open(_top10_cache_path(), encoding="utf-8") as f:
+            dados = json.load(f)
+        if isinstance(dados, dict) and dados.get(tipo):
+            _TOP10_CACHE[tipo] = dados[tipo]
+            return dados[tipo]
     except Exception:
-        metas = []
-    for m in metas:
-        lanc = (m.get("released") or "")[:10]
-        itens.append((_item_conteudo(m.get("name"), m.get("releaseInfo") or m.get("year"),
-                                     m.get("poster"), m.get("background"),
-                                     m.get("imdb_id") or m.get("id"), kind,
-                                     m.get("description"), lanc),
-                      (m.get("country") or "")))
-    if tipo in ("novela", "novelas"):
-        # Novela: grade brasileira atual do TVMaze (últimos 7 dias,
-        # só ficção) na frente — é onde a novela no ar aparece — e
-        # lançamentos brasileiros marcados pela fonte principal depois.
-        from concurrent.futures import ThreadPoolExecutor as _Pool
-        def _grade(dia_grade):
-            try:
-                return fetch_json(f"https://api.tvmaze.com/schedule?country=BR&date={dia_grade.isoformat()}")
-            except Exception:
-                return []
-        dias = [hoje - datetime.timedelta(days=i) for i in range(7)]
-        with _Pool(max_workers=7) as pool:
-            grades = list(pool.map(_grade, dias))
-        atuais = []
-        for grade in grades:
-            for ep in grade or []:
-                sh = ep.get("show") or {}
-                if (sh.get("type") or "") != "Scripted":
-                    continue
-                img = (sh.get("image") or {}).get("original") or (sh.get("image") or {}).get("medium") or ""
-                ext = sh.get("externals") or {}
-                atuais.append(_item_conteudo(sh.get("name"), sh.get("premiered"), img, img,
-                                             ext.get("imdb") or "", "series",
-                                             sh.get("summary"), sh.get("premiered")))
-        br = [it for it, pais in itens if "brazil" in pais.lower() or "brasil" in pais.lower()]
-        resto = [it for it, _ in itens]
-        mesclados = _mescla_conteudo(atuais + br, resto)
-        resp = jsonify({"resultados": mesclados[:20], "fonte": "tvmaze-grade-br+cinemeta-year"})
-        resp.headers["Cache-Control"] = "no-store"
-        return resp
+        pass
+    return None
+
+def _top10_cache_salvar(tipo, grade):
+    _TOP10_CACHE[tipo] = grade
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        dados = {}
+        try:
+            with open(_top10_cache_path(), encoding="utf-8") as f:
+                dados = json.load(f) or {}
+        except Exception:
+            dados = {}
+        dados[tipo] = grade
+        with open(_top10_cache_path(), "w", encoding="utf-8") as f:
+            json.dump(dados, f, ensure_ascii=False)
+    except Exception:
+        pass
+
+def _cinemeta_catalogo(kind, catalogo):
+    metas = fetch_json(
+        f"https://v3-cinemeta.strem.io/catalog/{kind}/{catalogo}.json",
+        tentativas=2, timeout=10).get("metas") or []
+    return [(_item_conteudo(m.get("name"), m.get("releaseInfo") or m.get("year"),
+                            m.get("poster"), m.get("background"),
+                            m.get("imdb_id") or m.get("id"), kind,
+                            m.get("description"), (m.get("released") or "")[:10]),
+             (m.get("country") or "")) for m in metas if m.get("name")]
+
+def _ordenar_lancamentos(pares, hoje):
     def ordem(par):
         it = par[0]
         try:
             d = datetime.date.fromisoformat(it["lancamento"]) if it["lancamento"] else None
         except Exception:
             d = None
-        # Já lançado mais recente primeiro; estreia futura logo depois.
         if d and d <= hoje:
             return (0, -d.toordinal())
         if d:
             return (1, d.toordinal())
-        return (2, -(int(it["ano"]) if it["ano"].isdigit() else 0))
-    itens.sort(key=ordem)
-    resp = jsonify({"resultados": [it for it, _ in itens[:20]], "fonte": "cinemeta-year"})
+        return (2, -(int(it["ano"]) if str(it["ano"]).isdigit() else 0))
+    return sorted(pares, key=ordem)
+
+def _grade_novelas(hoje):
+    """Top novelas: grade brasileira atual do TVMaze na frente e
+    novelas brasileiras recentes buscadas ao vivo na mesma fonte
+    (só português/rede brasileira), mais recente primeiro."""
+    from concurrent.futures import ThreadPoolExecutor as _Pool
+    def _grade(dia_grade):
+        try:
+            return fetch_json(
+                f"https://api.tvmaze.com/schedule?country=BR&date={dia_grade.isoformat()}",
+                tentativas=1, timeout=8)
+        except Exception:
+            return []
+    def _busca(titulo):
+        try:
+            return fetch_json("https://api.tvmaze.com/search/shows?q=" +
+                              urllib.parse.quote(titulo), tentativas=1, timeout=8)
+        except Exception:
+            return []
+    dias = [hoje - datetime.timedelta(days=i) for i in range(7)]
+    with _Pool(max_workers=8) as pool:
+        grades = list(pool.map(_grade, dias))
+        buscas = list(pool.map(_busca, _NOVELAS_TITULOS))
+    no_ar, recentes = [], []
+    def _add(lista, sh):
+        img = (sh.get("image") or {}).get("original") or (sh.get("image") or {}).get("medium") or ""
+        if not sh.get("name") or not img:
+            return
+        ext = sh.get("externals") or {}
+        lista.append(_item_conteudo(sh.get("name"), sh.get("premiered"), img, img,
+                                    ext.get("imdb") or "", "series",
+                                    sh.get("summary"), sh.get("premiered")))
+    for grade in grades:
+        for ep in grade or []:
+            sh = ep.get("show") or {}
+            if (sh.get("type") or "") == "Scripted":
+                _add(no_ar, sh)
+    for resultado in buscas:
+        candidatos = []
+        for item in resultado or []:
+            sh = item.get("show") or {}
+            rede = ((sh.get("network") or {}).get("country") or {}).get("code") or ""
+            if (sh.get("language") or "") == "Portuguese" or rede == "BR":
+                candidatos.append(sh)
+        if candidatos:
+            candidatos.sort(key=lambda s: s.get("premiered") or "", reverse=True)
+            _add(recentes, candidatos[0])
+    recentes.sort(key=lambda it: it["lancamento"] or "", reverse=True)
+    mesclados = _mescla_conteudo(no_ar + recentes, [])
+    # _mescla ordena por ano; recoloca no ar primeiro e recente depois.
+    posicao = {}
+    for i, it in enumerate(no_ar + recentes):
+        posicao.setdefault(it["titulo"].lower(), i)
+    mesclados.sort(key=lambda it: posicao.get(it["titulo"].lower(), 999))
+    return mesclados
+
+def _grade_top10(tipo, hoje):
+    """Busca a grade atual do dia; levanta exceção se vier vazia."""
+    kind = "series" if tipo in ("serie", "série", "series", "tv", "novela", "novelas") else "movie"
+    if tipo in ("novela", "novelas"):
+        grade = _grade_novelas(hoje)
+        if len(grade) >= 10:
+            return grade[:10], "tvmaze-novelas-br"
+        # Completa com lançamentos brasileiros da fonte principal.
+        try:
+            pares = _cinemeta_catalogo("series", "year")
+            br = [it for it, pais in pares
+                  if "brazil" in pais.lower() or "brasil" in pais.lower()]
+            grade = _mescla_conteudo(grade, br)
+        except Exception:
+            pass
+        if grade:
+            return grade[:10], "tvmaze-novelas-br"
+        raise RuntimeError("grade de novelas vazia")
+    pares = []
+    ultimo_erro = None
+    for catalogo in ("year", "top", "imdbRating"):
+        try:
+            pares = _cinemeta_catalogo(kind, catalogo)
+        except Exception as e:
+            ultimo_erro = e
+            pares = []
+        if pares:
+            break
+    if not pares:
+        raise ultimo_erro or RuntimeError("catálogo vazio")
+    ordenados = _ordenar_lancamentos(pares, hoje)
+    grade = _mescla_conteudo([it for it, _ in ordenados], [])
+    # Mantém a ordem de lançamento (mais recente primeiro).
+    posicao = {}
+    for i, (it, _) in enumerate(ordenados):
+        posicao.setdefault(it["titulo"].lower(), i)
+    grade.sort(key=lambda it: posicao.get(it["titulo"].lower(), 999))
+    grade = [it for it in grade if it["capa"]] or grade
+    if not grade:
+        raise RuntimeError("grade vazia")
+    return grade[:10], "cinemeta-year"
+
+@app.route("/api/lancamentos")
+def lancamentos():
+    """Top 10 da Semana por tipo, atualizado todo dia igual Jogos
+    do Dia: busca a lista atual a cada abertura; cache/fallback só
+    para nunca mostrar erro se a fonte falhar naquele momento."""
+    tipo = (request.args.get("tipo") or "filme").lower()
+    if tipo not in ("filme", "serie", "série", "novela"):
+        tipo = "filme"
+    chave = "serie" if tipo == "série" else tipo
+    hoje = datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=-3))).date()
+    try:
+        grade, fonte = _grade_top10(chave, hoje)
+        _top10_cache_salvar(chave, {"data": hoje.isoformat(),
+                                    "resultados": grade, "fonte": fonte})
+        resp = jsonify({"resultados": grade, "fonte": fonte,
+                        "data": hoje.isoformat(), "atualizado": True})
+    except Exception:
+        cache = _top10_cache_ler(chave)
+        if cache and cache.get("resultados"):
+            resp = jsonify({"resultados": cache["resultados"][:10],
+                            "fonte": (cache.get("fonte") or "cache") + "+cache",
+                            "data": cache.get("data") or "",
+                            "atualizado": cache.get("data") == hoje.isoformat()})
+        elif _TOP10_SEMENTE.get(chave):
+            resp = jsonify({"resultados": _TOP10_SEMENTE[chave][:10],
+                            "fonte": "semente", "data": "",
+                            "atualizado": False})
+        else:
+            resp = jsonify({"resultados": [], "fonte": "indisponivel",
+                            "data": hoje.isoformat(), "atualizado": False})
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
