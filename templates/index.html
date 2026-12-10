@@ -177,12 +177,12 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .bprev-side .aqui{color:var(--acc);font-size:5.1cqw;font-weight:700;margin:2.4cqw 0 0}
 .bprev-side .company{color:var(--acc);font-size:8.4cqw;font-weight:800;margin:.5cqw 0 0;line-height:1.08;text-transform:uppercase;word-break:break-word}
 .bprev-title{background:rgba(5,9,20,.87);border:1px solid rgba(255,255,255,.16);border-radius:2.2cqw;padding:2.7cqw 3.5cqw;text-align:center;font-family:"Sora","Manrope",sans-serif;font-weight:700;font-size:4.6cqw;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bprev-syn{background:rgba(5,9,20,.87);border:1px solid rgba(255,255,255,.16);border-radius:2.2cqw;padding:3.3cqw 3.8cqw;font-size:3.55cqw;line-height:1.55;color:#e6edff;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;min-height:15cqw}
+.bprev-syn{background:rgba(5,9,20,.87);border:1px solid rgba(255,255,255,.16);border-radius:2.2cqw;padding:3.3cqw 3.8cqw;font-size:3.55cqw;line-height:1.5;color:#e6edff;overflow:visible;min-height:15cqw;overflow-wrap:anywhere}
 .bprev-wa{margin-top:auto;align-self:center;background:#16a34a;color:#fff;font-weight:800;font-size:4.1cqw;padding:2.3cqw 5cqw;border-radius:999px;font-family:"Sora","Manrope",sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.4);white-space:nowrap}
 .bprev.fmt-story{aspect-ratio:9/16}
 .bprev.fmt-square{aspect-ratio:1/1}
-.bprev.fmt-story .bprev-syn{-webkit-line-clamp:9;min-height:26cqw}
-.bprev.fmt-square .bprev-syn{-webkit-line-clamp:4;min-height:12cqw}
+.bprev.fmt-story .bprev-syn{min-height:26cqw}
+.bprev.fmt-square .bprev-syn{min-height:12cqw}
 .fmt-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fmt-btn{background:#060a14;border:2px solid var(--line);border-radius:14px;color:var(--txt);padding:14px 10px;cursor:pointer;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:15px;line-height:1.25;text-align:center}
 .fmt-btn small{display:block;font-family:"Manrope",sans-serif;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:3px}
@@ -925,7 +925,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
         <div class="divider">OU MONTE MANUALMENTE</div>
         <div class="field"><label for="bTitle">Título do conteúdo</label><input id="bTitle" type="text" placeholder="Ex.: Crystal Lake" maxlength="70"></div>
         <div class="field"><label for="bYear">Ano de lançamento</label><input id="bYear" type="text" inputmode="numeric" placeholder="Ex.: 2026" maxlength="4"></div>
-        <div class="field"><label for="bSynopsis">Sinopse</label><textarea id="bSynopsis" rows="4" maxlength="600" placeholder="A sinopse do filme ou série aparece na caixa do banner…"></textarea></div>
+        <div class="field"><label for="bSynopsis">Sinopse</label><textarea id="bSynopsis" rows="4" maxlength="2000" placeholder="A sinopse do filme ou série aparece na caixa do banner…"></textarea></div>
         <div class="field"><label>Capa do conteúdo (enviar arquivo)</label>
           <button type="button" class="file-btn" id="bCoverBtn">Escolher arquivo <span class="fname" id="bCoverName">Nenhuma capa enviada</span></button>
           <input id="bCoverFile" type="file" accept="image/*" class="hidden">
@@ -1357,6 +1357,25 @@ netplayLogo.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABD4AAAMDCAYAAABKF
   var im=new Image();im.src=p[1];bgImgs[p[0]]=im;
 });
 function stripHtml(s){var d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim();}
+function fitPreviewSynopsis(){
+  /* Sinopse completa sempre (Iza, 2026-12-10): a fonte da prévia
+     diminui conforme o tamanho do texto até caber inteira no formato,
+     sem reticências e sem cortar o final. */
+  var el=$id('bPrevSyn');if(!el)return;
+  var len=(el.textContent||'').length;
+  var story=bannerFormat==='story';
+  var base=story?3.55:3.3;
+  var fs=base;
+  if(len>220)fs=base*0.92;
+  if(len>340)fs=base*0.84;
+  if(len>480)fs=base*0.76;
+  if(len>650)fs=base*0.68;
+  if(len>850)fs=base*0.60;
+  if(len>1100)fs=base*0.53;
+  if(len>1400)fs=base*0.47;
+  el.style.fontSize=fs.toFixed(2)+'cqw';
+  el.style.lineHeight=len>650?'1.38':'1.5';
+}
 function updatePreview(){
   var acc=bannerAccent();
   bPrev.style.setProperty('--acc',acc);
@@ -1372,6 +1391,7 @@ function updatePreview(){
   var yr=(bYear.value||'').trim();
   bPrevTitle.textContent=((bTitle.value||'Título do conteúdo').toUpperCase())+(yr?' · '+yr:'');
   bPrevSyn.textContent=synTranslating?'Traduzindo sinopse…':(bSynopsis.value||'A sinopse do conteúdo escolhido aparece aqui. Busque pelo nome, toque na capa certa e o banner monta sozinho — ou escreva a sinopse manualmente.');
+  fitPreviewSynopsis();
   if(bWhats.value.trim()){bPrevWa.style.display='';bPrevWa.textContent='WhatsApp: '+bWhats.value.trim();}
   else bPrevWa.style.display='none';
   if(coverSrc){bPrevCoverImg.src=coverSrc;bPrevCoverImg.style.display='block';bPrevCoverPh.style.display='none';}
@@ -1410,16 +1430,16 @@ function fetchJson(url){
 }
 function normItem(raw){
   if(!raw)return null;
-  var name=raw.name||raw.title||raw.trackName||'';
+  var name=raw.name||raw.title||raw.titulo||raw.trackName||'';
   if(!name)return null;
-  var year=raw.releaseInfo||raw.year||((raw.releaseDate||raw.premiered||'')+'').slice(0,4)||'';
-  var img=raw.poster||raw.img||raw.image||raw.artworkUrl100||'';
+  var year=raw.releaseInfo||raw.year||raw.ano||((raw.releaseDate||raw.premiered||raw.lancamento||'')+'').slice(0,4)||'';
+  var img=raw.poster||raw.img||raw.image||raw.capa||raw.artworkUrl100||'';
   if(img&&typeof img==='object')img=img.original||img.medium||'';
   if(typeof img==='string'&&img.indexOf('100x100bb.jpg')>-1)img=img.replace('100x100bb.jpg','600x600bb.jpg');
   if(typeof img==='string')img=hiResPoster(img);
-  var syn=raw.description||raw.synopsis||raw.syn||raw.overview||raw.longDescription||raw.shortDescription||'';
+  var syn=raw.description||raw.synopsis||raw.syn||raw.sinopse||raw.overview||raw.longDescription||raw.shortDescription||'';
   if(syn)syn=stripHtml(syn);
-  var imdb=raw.imdb_id||raw.imdbId||((typeof raw.id==='string'&&raw.id.indexOf('tt')===0)?raw.id:'');
+  var imdb=raw.imdb_id||raw.imdbId||raw.imdb||((typeof raw.id==='string'&&raw.id.indexOf('tt')===0)?raw.id:'');
   return {name:name,year:year||'',meta:(year?year+' · ':'')+typeLabel(),img:img||'',syn:syn,imdb:imdb||''};
 }
 function extractItems(data){
@@ -1436,7 +1456,7 @@ function extractItems(data){
   return out;
 }
 function searchSiteApi(q){
-  var tipo=bType.value==='serie'?'serie':'filme';
+  var tipo=bType.value;
   return fetchJson('/api/buscar?tipo='+tipo+'&q='+encodeURIComponent(q)).then(function(data){
     var items=extractItems(data);
     if(!items.length)throw new Error('vazio');
@@ -1466,26 +1486,18 @@ function mergeItems(base,extra){
 }
 function runSearch(q){
   var seq=++searchSeq;
-  /* Novela: busca direto no TVMaze (novelas são "shows") + Cinemeta séries */
-  if(bType.value==='novela'){
-    Promise.all([searchTvMaze(q),searchCinemeta(q).catch(function(){return [];})]).then(function(res){
-      if(seq!==searchSeq)return;
-      var items=mergeItems(res[0]||[],res[1]||[]);
-      if(items.length){renderResults(items);return;}
-      bResults.classList.remove('open');bResults.innerHTML='';
-      bStatus.textContent='Nada encontrado com esse nome. Confira a grafia, tente o nome original ou monte manualmente abaixo: título, ano, sinopse e capa por arquivo.';
-    });
-    return;
-  }
+  /* Fonte principal única e estável: /api/buscar do próprio Guia
+     (Cinemeta mundial + TVMaze complementar de novela/série, já
+     mesclado no servidor). Direto nas fontes só como reserva. */
   searchSiteApi(q).then(function(items){
     if(seq!==searchSeq)return;
     renderResults(items);
   }).catch(function(){
     var jobs=[searchCinemeta(q).catch(function(){return [];})];
-    if(bType.value==='serie')jobs.push(searchTvMaze(q));
+    if(bType.value==='serie'||bType.value==='novela')jobs.push(searchTvMaze(q));
     Promise.all(jobs).then(function(res){
       if(seq!==searchSeq)return;
-      var items=mergeItems(res[0]||[],res[1]||[]);
+      var items=bType.value==='novela'?mergeItems(res[1]||[],res[0]||[]):mergeItems(res[0]||[],res[1]||[]);
       if(items.length){renderResults(items);return;}
       bResults.classList.remove('open');bResults.innerHTML='';
       bStatus.textContent='Nada encontrado com esse nome. Confira a grafia, tente o nome original (em inglês) ou monte manualmente abaixo: título, ano, sinopse e capa por arquivo.';
@@ -1556,27 +1568,26 @@ function selectContent(it){
   bResults.classList.remove('open');
   if(it.img)loadCover(hiResPoster(it.img));else{coverImg=null;coverSrc='';}
   updatePreview();
-  if(it.imdb){
-    /* busca os detalhes (sinopse completa e capa em maior resolução) no Cinemeta */
+  if(it.imdb||it.name){
     bStatus.textContent='Conteúdo selecionado: '+it.name+' — buscando sinopse…';
-    var url='https://v3-cinemeta.strem.io/meta/'+cinemetaKind()+'/'+encodeURIComponent(it.imdb)+'.json';
-    fetchJson(url).then(function(data){
-      var m=(data&&data.meta)||{};
-      if(m.name)bTitle.value=m.name;
-      var my=m.releaseInfo||m.year||((m.released||'')+'').slice(0,4);
+    var detUrl='/api/detalhes?tipo='+encodeURIComponent(bType.value)+'&id='+encodeURIComponent(it.imdb||'')+'&titulo='+encodeURIComponent(it.name);
+    fetchJson(detUrl).catch(function(){
+      if(!it.imdb)throw new Error('sem id');
+      return fetchJson('https://v3-cinemeta.strem.io/meta/'+cinemetaKind()+'/'+encodeURIComponent(it.imdb)+'.json')
+        .then(function(data){var m=(data&&data.meta)||{};return {titulo:m.name,ano:m.releaseInfo||m.year,capa:m.poster,sinopse:m.description?stripHtml(m.description):''};});
+    }).then(function(m){
+      m=m||{};
+      var my=(''+(m.ano||'')).slice(0,4);
       if(my)bYear.value=my;
-      var fullSyn=m.description?stripHtml(m.description):'';
-      if(m.poster)loadCover(hiResPoster(m.poster));
+      if(m.capa)loadCover(hiResPoster(m.capa));
       updatePreview();
-      var finalSyn=fullSyn||it.syn||'';
-      if(finalSyn)translateSynopsis(finalSyn,'Conteúdo selecionado: '+(m.name||it.name)+' ✓ — sinopse em português');
-      else bStatus.textContent='Conteúdo selecionado: '+(m.name||it.name)+' ✓';
+      var finalSyn=(m.sinopse||'').trim()||it.syn||'';
+      if(finalSyn)translateSynopsis(finalSyn,'Conteúdo selecionado: '+it.name+' ✓ — sinopse em português');
+      else bStatus.textContent='Conteúdo selecionado: '+it.name+' ✓';
     }).catch(function(){
       if(it.syn)translateSynopsis(it.syn,'Conteúdo selecionado: '+it.name+' ✓ — sinopse em português');
       else bStatus.textContent='Conteúdo selecionado: '+it.name+' ✓';
     });
-  }else if(it.syn){
-    translateSynopsis(it.syn,'Conteúdo selecionado: '+it.name+' ✓ — sinopse em português');
   }else{
     bStatus.textContent='Conteúdo selecionado: '+it.name+' ✓';
   }
@@ -1640,7 +1651,39 @@ function drawCoverImg(img,x,y,w,h,r){
   ctx.restore();
   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;rr(x,y,w,h,r);ctx.stroke();
 }
-function wrapLines(text,maxW){var words=text.split(/\s+/),lines=[],line='';for(var i=0;i<words.length;i++){var t=line?line+' '+words[i]:words[i];if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=words[i];}else line=t;}if(line)lines.push(line);return lines;}
+function wrapLines(text,maxW){
+  var words=(''+text).split(/\s+/).filter(Boolean),lines=[],line='';
+  for(var i=0;i<words.length;i++){
+    var w=words[i];
+    /* palavra maior que a caixa quebra em pedaços, nunca estoura */
+    while(ctx.measureText(w).width>maxW&&w.length>1){
+      var cut=w.length-1;
+      while(cut>1&&ctx.measureText(w.slice(0,cut)).width>maxW)cut--;
+      if(line){lines.push(line);line='';}
+      lines.push(w.slice(0,cut));w=w.slice(cut);
+    }
+    var t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function fitSynopsis(syn,maxW,maxH,startPx){
+  /* Fonte diminui até a sinopse INTEIRA caber na caixa (Iza,
+     2026-12-10): nunca trunca, nunca reticências, nunca corta o fim. */
+  var size=startPx,lines=[],lineH=0;
+  while(size>=10){
+    ctx.font='500 '+size+'px "Manrope",sans-serif';
+    lines=wrapLines(syn,maxW);
+    lineH=Math.round(size*1.42);
+    if(lines.length*lineH<=maxH)break;
+    size-=1;
+  }
+  ctx.font='500 '+size+'px "Manrope",sans-serif';
+  lines=wrapLines(syn,maxW);
+  lineH=Math.round(size*1.42);
+  return {size:size,lineH:lineH,lines:lines};
+}
 function fitFont(text,weight,startPx,minPx,maxW,family){
   var s=startPx;ctx.font=weight+' '+s+'px '+family;
   while(ctx.measureText(text).width>maxW&&s>minPx){s-=3;ctx.font=weight+' '+s+'px '+family;}
@@ -1712,16 +1755,17 @@ function drawBannerCanvas(){
   var ts=fitFont(title,'700',isStory?50:42,28,920,'"Sora","Manrope",sans-serif');
   ctx.fillStyle='#fff';ctx.font='700 '+ts+'px "Sora","Manrope",sans-serif';ctx.textAlign='center';
   ctx.fillText(title,W/2,titleY+titleH/2+ts*0.36);
-  /* caixa de sinopse — no quadrado, altura reservada para 4 linhas inteiras dentro dos 1080px */
-  var synY=isStory?1080:692,synH=isStory?400:200,synFont=isStory?34:28,synLine=isStory?50:39,synMax=isStory?7:4;
+  /* caixa de sinopse — altura aproveita o espaço até o WhatsApp e a
+     fonte diminui até a sinopse completa caber, sem corte (Iza,
+     2026-12-10). Capa, logo e título ficam como estão. */
+  var synY=isStory?1080:692,synH=isStory?620:248;
   ctx.fillStyle='rgba(5,9,20,.88)';rr(48,synY,984,synH,16);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;rr(48,synY,984,synH,16);ctx.stroke();
-  ctx.fillStyle='#e6edff';ctx.font='500 '+synFont+'px "Manrope",sans-serif';ctx.textAlign='left';
-  var syn=bSynopsis.value||'A sinopse do conteúdo escolhido aparece aqui.';
-  var allLines=wrapLines(syn,924);
-  var lines=allLines.slice(0,synMax);
-  if(allLines.length>synMax){lines[synMax-1]=lines[synMax-1].replace(/[\s\S]{0,3}$/,'')+'…';}
-  lines.forEach(function(l,i){ctx.fillText(l,78,synY+(isStory?64:50)+i*synLine);});
+  ctx.fillStyle='#e6edff';ctx.textAlign='left';
+  var syn=(bSynopsis.value||'A sinopse do conteúdo escolhido aparece aqui.').trim();
+  var fit=fitSynopsis(syn,924,synH-56,isStory?34:28);
+  var synTop=synY+Math.max(30,(synH-fit.lines.length*fit.lineH)/2)+fit.size;
+  fit.lines.forEach(function(l,i){ctx.fillText(l,78,synTop+i*fit.lineH);});
   /* whatsapp */
   if(bWhats.value.trim()){
     var wt='WhatsApp: '+bWhats.value.trim();
@@ -2124,36 +2168,35 @@ function loadJogos(){
   jStatus.textContent='Buscando os jogos de hoje…';
   jListEl.innerHTML='<p style="color:var(--muted);font-size:13.5px;margin:4px 0">Carregando os jogos de hoje…</p>';
   var d=todaySP();
-  var espnUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d.replace(/-/g,'')+'&limit=1000';
-  var espnBrUrl=espnUrl+'&region=br&lang=pt';
-  function settle(p){return p.then(function(v){return {ok:true,v:v};}).catch(function(){return {ok:false,v:null};});}
-  /* ESPN direto SEMPRE + /api/jogos em paralelo: usa-se a lista MAIOR, mesclada sem duplicar.
-     Nunca aceitar a lista pequena do fallback se a ESPN tiver mais jogos. */
-  /* Pesquisa diária, sem cache: ESPN (geral + Brasil/pt) e /api/jogos todo dia,
-     para puxar os canais abertos e fechados que transmitem cada jogo de hoje. */
-  Promise.all([
-    settle(fetchJsonFresh(espnUrl)),
-    settle(fetchJsonFresh(espnBrUrl)),
-    settle(fetchJsonFresh('/api/jogos?dia='+encodeURIComponent(d)+'&_='+Date.now())).then(function(r){
-      if(r.ok)return r;
-      return settle(fetchJsonFresh('/api/jogos?_='+Date.now()));
+  /* Fonte principal única, confiável e estável (Iza, 2026-12-10):
+     /api/jogos do próprio Guia, que no servidor mescla e deduplica
+     ESPN + Livescore + OneFootball + TheSportsDB, com escudo em todo
+     time e canal brasileiro confirmado, sempre do dia atual em
+     Brasília e sem cache. ESPN/TheSportsDB direto do navegador só
+     entram como reserva automática se o servidor falhar — depender
+     de uma fonte só sem reserva é o que derruba a lista. */
+  function reserva(){
+    var espnUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d.replace(/-/g,'')+'&limit=1000&region=br&lang=pt';
+    return fetchJsonFresh(espnUrl).then(function(data){
+      var games=extractGames(data);
+      if(games.length)return games;
+      throw new Error('vazio');
+    }).catch(function(){
+      return fetchJson('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer')
+        .then(function(data){return extractGames(data);});
+    });
+  }
+  fetchJsonFresh('/api/jogos?dia='+encodeURIComponent(d)+'&_='+Date.now())
+    .then(function(data){
+      var games=extractGames(data);
+      if(!games.length)throw new Error('vazio');
+      finishJogos(games);
     })
-  ]).then(function(res){
-    var espnGames=res[0].ok?extractGames(res[0].v):[];
-    var espnBrGames=res[1].ok?extractGames(res[1].v):[];
-    var apiGames=res[2].ok?extractGames(res[2].v):[];
-    var merged=mergeJogos(mergeJogos(espnBrGames,espnGames),apiGames);
-    if(merged.length>=Math.max(espnGames.length,espnBrGames.length,apiGames.length)&&merged.length){
-      finishJogos(merged);
-      return;
-    }
-    if(merged.length){finishJogos(merged);return;}
-    /* último recurso: TheSportsDB */
-    fetchJson('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer').then(function(data){
-      var fb=extractGames(data);
-      if(fb.length)finishJogos(fb);else failLoad();
-    }).catch(failLoad);
-  });
+    .catch(function(){
+      reserva().then(function(games){
+        if(games.length)finishJogos(games);else failLoad();
+      }).catch(failLoad);
+    });
   function finishJogos(found){
     jogosLoading=false;jogosLoaded=true;
     jogos=found;
@@ -2217,6 +2260,13 @@ function setJogosFormat(f){
 document.querySelectorAll('.jfmt-btn').forEach(function(b){b.addEventListener('click',function(){setJogosFormat(b.getAttribute('data-jfmt'));});});
 jFilter.addEventListener('input',renderJogos);
 $id('jReload').addEventListener('click',function(){jogosLoaded=false;loadJogos();});
+/* Virada de dia (Brasília) com a página aberta: recarrega sozinho
+   para nunca mostrar jogo de ontem como se fosse de hoje. */
+var jogosDiaAtual=todaySP();
+setInterval(function(){
+  var hoje=todaySP();
+  if(hoje!==jogosDiaAtual){jogosDiaAtual=hoje;jogosLoaded=false;selGame=null;listGames=[];loadJogos();}
+},60000);
 [jCompanyEl,jWhatsEl].forEach(function(el){el.addEventListener('input',updateJogosPreview);});
 function setBadge(imgEl,phEl,url,name){
   badgeImgFallback(imgEl,name);
@@ -2761,9 +2811,9 @@ function loadLancamentos(){
   var grid=$id('launchGrid');if(!grid)return;
   grid.innerHTML='<p class="search-status" style="margin:0">Carregando lançamentos…</p>';
   var kind=cinemetaKind();
-  var tipo=bType.value==='serie'?'serie':'filme';
-  fetchJson('/api/lancamentos?tipo='+tipo).catch(function(){return fetchJson('/api/lancamentos');}).catch(function(){
-    return fetchJson('https://v3-cinemeta.strem.io/catalog/'+kind+'/top.json');
+  var tipo=bType.value;
+  fetchJson('/api/lancamentos?tipo='+encodeURIComponent(tipo)).catch(function(){
+    return fetchJson('https://v3-cinemeta.strem.io/catalog/'+kind+'/year.json');
   }).then(function(data){
     var items=extractItems(data).slice(0,10);
     if(!items.length){grid.innerHTML='<p class="search-status" style="margin:0">Não foi possível carregar os lançamentos agora. Use a busca acima.</p>';return;}
