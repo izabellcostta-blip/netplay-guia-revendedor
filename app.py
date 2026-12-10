@@ -372,7 +372,7 @@ def jogos():
         ("paranaense", "Record e N Sports"), ("catarinense", "NSC TV e sportv"),
         ("champions league", "SBT, TNT e HBO Max"),
         ("liga europa", "CazéTV"), ("europa league", "CazéTV"),
-        ("conference league", "CazéTV"), ("conference", "CazéTV"),
+        ("conference league", "CazéTV"),
         ("league one", "ESPN 4 e Disney+"),
         ("brasileir", "Globo, sportv, Premiere e CazéTV"),
         ("copa do brasil", "Globo, sportv, Premiere e Prime Video"),
@@ -407,15 +407,35 @@ def jogos():
         # sem canal confirmado pela fonte, fica sem canal.
         if "egypt" in l or "egito" in l or "egípcio" in l or "egito" in p or "egypt" in p:
             return ""
-        # Premier League só a inglesa; saudita feminina/outras não herdam canal.
-        if "premier league" in l and not (l.strip() in ("premier league", "english premier league")
-                                          and "women" not in l and "saudi" not in l
-                                          and p in ("", "inglaterra", "england")):
-            if "saudi" in l:
+        # Nome de liga repetido em vários países NÃO herda canal de outro
+        # país (Iza, 2026-12-10): Premier League de Botsuana/Egito não é a
+        # inglesa. Sem país confirmado da liga certa, fica sem canal; a
+        # mesclagem com outra fonte que confirme o país completa depois.
+        if "premier league" in l:
+            if "saudi" in l or "arábia" in p or "arabia" in p:
                 return "Canal GOAT e BandSports" if "women" not in l else ""
+            if "women" in l:
+                return ""
+            if "english" in l or p in ("inglaterra", "england"):
+                return "ESPN e Disney+"
             return ""
-        # Ligue 1 só a francesa.
-        if "ligue 1" in l and p and not any(x in p for x in ("fran", "france")):
+        if "la liga" in l and not ("spanish" in l or "espanha" in l or "spain" in l
+                                   or p in ("espanha", "spain")):
+            return ""
+        if "serie a" in l and not ("ital" in l or p in ("itália", "italia", "italy")):
+            return ""
+        if "bundesliga" in l and not ("german" in l or "alem" in l
+                                      or p in ("alemanha", "germany")):
+            return ""
+        if "ligue 1" in l and not ("french" in l or "franc" in l
+                                   or any(x in p for x in ("fran", "france"))):
+            return ""
+        if any(k in l for k in ("championship", "league one", "league two", "efl")) \
+                and not ("english" in l or "inglaterra" in l or p in ("inglaterra", "england")):
+            return ""
+        if "champions league" in l and ("afc" in l or "asia" in l or "ásia" in l):
+            return ""
+        if "conference" in l and "conference league" not in l:
             return ""
         return next((v for k, v in onde_map if k in l), "")
 
@@ -503,7 +523,17 @@ def jogos():
                 continue
             atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
                                                   item.get("onde_assistir") or "")
-            for campo in ("escudo_casa", "escudo_fora", "pais", "status"):
+            # Escudo completa de outra fonte, do lado certo do time mesmo
+            # quando a fonte inverteu mando de campo.
+            invertido = (mesmo_time(atual["casa"], item["fora"])
+                         and mesmo_time(atual["fora"], item["casa"])
+                         and not (mesmo_time(atual["casa"], item["casa"])
+                                  and mesmo_time(atual["fora"], item["fora"])))
+            if not atual.get("escudo_casa"):
+                atual["escudo_casa"] = item.get("escudo_fora" if invertido else "escudo_casa") or ""
+            if not atual.get("escudo_fora"):
+                atual["escudo_fora"] = item.get("escudo_casa" if invertido else "escudo_fora") or ""
+            for campo in ("pais", "status"):
                 if not atual.get(campo) and item.get(campo):
                     atual[campo] = item[campo]
             if (not atual.get("liga") or atual["liga"] == "Futebol") and item.get("liga"):
@@ -595,7 +625,9 @@ def jogos():
             add_evento({
                 "casa": t1.get("Nm") or "", "fora": t2.get("Nm") or "",
                 "liga": liga, "pais": pais, "hora": str(e.get("Esd") or ""), "data": dia,
-                "escudo_casa": "", "escudo_fora": "", "onde_assistir": "", "status": "",
+                "escudo_casa": ("https://lsm-static-prod.livescore.com/medium/" + t1["Img"]) if t1.get("Img") else "",
+                "escudo_fora": ("https://lsm-static-prod.livescore.com/medium/" + t2["Img"]) if t2.get("Img") else "",
+                "onde_assistir": "", "status": "",
             })
 
     def walk_one(x):
@@ -634,6 +666,77 @@ def jogos():
             "onde_assistir": e.get("strTVStation") or "", "status": "",
         })
 
+    # Cascata de escudo (Iza, 2026-12-10): todo time com logo, nunca
+    # círculo vazio. O que as fontes do dia não trouxeram, busca no
+    # TheSportsDB por time (validando país para não pegar homônimo de
+    # outro país); se nem assim existir escudo real, monograma bonito
+    # com as iniciais do time.
+    _pais_en = {"botsuana": "botswana", "camaroes": "cameroon", "egito": "egypt",
+                "servia": "serbia", "iraque": "iraq", "polonia": "poland",
+                "inglaterra": "england", "espanha": "spain", "italia": "italy",
+                "alemanha": "germany", "franca": "france", "arabia saudita": "saudi arabia",
+                "brasil": "brazil", "portugal": "portugal", "holanda": "netherlands"}
+    def busca_escudo_tsdb(nome, pais):
+        try:
+            data = fetch_json("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="
+                              + urllib.parse.quote(nome))
+        except Exception:
+            return ""
+        alvo = _pais_en.get(sem_acento(pais).strip(), sem_acento(pais).strip())
+        for t in data.get("teams") or []:
+            if (t.get("strSport") or "Soccer") != "Soccer":
+                continue
+            badge = t.get("strBadge") or t.get("strTeamBadge") or ""
+            if not badge or not mesmo_time(nome, t.get("strTeam") or ""):
+                continue
+            pais_time = sem_acento(t.get("strCountry") or "").strip()
+            if alvo and pais_time and alvo != pais_time:
+                continue
+            if tokens_time(nome) != tokens_time(t.get("strTeam") or "") and not (alvo and alvo == pais_time):
+                continue
+            return badge
+        return ""
+    def monograma(nome):
+        import hashlib
+        palavras = [w for w in re.split(r"[^A-Za-zÀ-ÿ0-9]+", nome or "") if w]
+        iniciais = "".join(w[0] for w in palavras[:2]).upper() or "FC"
+        cores = [("#0b3d2e", "#22c55e"), ("#0a2540", "#38bdf8"), ("#3b0764", "#a78bfa"),
+                 ("#450a0a", "#f87171"), ("#422006", "#facc15"), ("#082f2e", "#2dd4bf")]
+        fundo, acento = cores[int(hashlib.md5(sem_acento(nome).encode()).hexdigest(), 16) % len(cores)]
+        svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'>"
+               f"<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"
+               f"<stop offset='0' stop-color='{fundo}'/><stop offset='1' stop-color='#020617'/></linearGradient></defs>"
+               f"<path d='M120 12 L208 42 V118 C208 172 168 208 120 228 C72 208 32 172 32 118 V42 Z' "
+               f"fill='url(#g)' stroke='{acento}' stroke-width='7'/>"
+               f"<circle cx='120' cy='104' r='52' fill='none' stroke='{acento}' stroke-width='4' opacity='.65'/>"
+               f"<text x='120' y='126' text-anchor='middle' font-family='Arial,sans-serif' "
+               f"font-size='58' font-weight='800' fill='#ffffff'>{iniciais}</text>"
+               f"<text x='120' y='196' text-anchor='middle' font-family='Arial,sans-serif' "
+               f"font-size='21' font-weight='700' letter-spacing='4' fill='{acento}'>FC</text></svg>")
+        return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg, safe="")
+    faltando = {}
+    for item in eventos:
+        for lado in ("casa", "fora"):
+            if not item.get("escudo_" + lado):
+                faltando[(item[lado], item.get("pais") or "")] = ""
+    if faltando:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            achados = list(pool.map(lambda k: busca_escudo_tsdb(k[0], k[1]),
+                                    list(faltando)[:60]))
+        for chave, badge in zip(list(faltando)[:60], achados):
+            faltando[chave] = badge
+    for item in eventos:
+        for lado in ("casa", "fora"):
+            if item.get("escudo_" + lado):
+                item["escudo_" + lado + "_tipo"] = "real"
+            else:
+                badge = faltando.get((item[lado], item.get("pais") or "")) or ""
+                if badge:
+                    item["escudo_" + lado] = badge
+                    item["escudo_" + lado + "_tipo"] = "real"
+                else:
+                    item["escudo_" + lado] = monograma(item[lado])
+                    item["escudo_" + lado + "_tipo"] = "monograma"
     for item in eventos:
         item["genero"] = "feminino" if eh_feminino(item) else "masculino"
         item["destaque"] = eh_destaque(item)
