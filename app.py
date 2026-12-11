@@ -815,7 +815,7 @@ def jogos():
         ("champions league", "SBT, TNT e HBO Max"),
         ("liga europa", "CazéTV"), ("europa league", "CazéTV"),
         ("conference league", "CazéTV"),
-        ("league one", "ESPN 4 e Disney+"),
+        ("league one", "ESPN 4 e Disney+"), ("efl championship", "ESPN e Disney+"),
         ("brasileir", "Globo, sportv, Premiere e CazéTV"),
         ("copa do brasil", "Globo, sportv, Premiere e Prime Video"),
         ("libertadores", "Globo, ESPN, Disney+ e Paramount+"),
@@ -845,6 +845,26 @@ def jogos():
     def mapa_canais(liga, pais=""):
         l = (liga or "").lower()
         p = (pais or "").lower()
+        # Base brasileira CBF (Supercopa Sub-17/Sub-20): só sportv,
+        # nunca o mapa da Supercopa profissional (Iza, 2026-12-11).
+        if "supercopa" in l and any(k in l for k in ("sub-20", "sub 20", "sub-17", "sub 17", "s20", "s17")):
+            return "sportv"
+        # Supercopa de outro país não herda canal da brasileira.
+        if "supercopa" in l and not (p in ("brasil", "brazil") or "brasil" in l or "brazil" in l):
+            return ""
+        # Categorias de base/reserva não herdam canal do profissional.
+        if any(k in l for k in ("u17", "u18", "u20", "u21", "u23", "sub-17", "sub-20",
+                                "premier league 2", "primavera", "academy", "youth")):
+            return ""
+        if "frauen" in l or "feminino" in l and "bundesliga" in l:
+            return "DAZN" if "bundesliga" in l else ""
+        if "2. bundesliga" in l or "3. liga" in l:
+            return ""
+        if ("série c" in l or "serie c" in l or "série d" in l or "serie d" in l) \
+                and not (p in ("brasil", "brazil") or "brasil" in l or "brazilian" in l):
+            return ""
+        if any(k in l for k in ("northern premier", "southern league", "isthmian")):
+            return ""
         # Egípcio: "Egyptian Premier League" não é a Premier League inglesa;
         # sem canal confirmado pela fonte, fica sem canal.
         if "egypt" in l or "egito" in l or "egípcio" in l or "egito" in p or "egypt" in p:
@@ -872,8 +892,8 @@ def jogos():
         if "ligue 1" in l and not ("french" in l or "franc" in l
                                    or any(x in p for x in ("fran", "france"))):
             return ""
-        if any(k in l for k in ("championship", "league one", "league two", "efl")) \
-                and not ("english" in l or "inglaterra" in l or p in ("inglaterra", "england")):
+        if any(k in l for k in ("championship", "league one", "league two")) \
+                and not ("english" in l or "efl" in l or "inglaterra" in l or p in ("inglaterra", "england")):
             return ""
         if "champions league" in l and ("afc" in l or "asia" in l or "ásia" in l):
             return ""
@@ -947,6 +967,12 @@ def jogos():
             return  # só jogos de hoje no horário de Brasília
         if quando is not None:
             item["hora"] = quando.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        _liga_low = (item.get("liga") or "").lower()
+        if "2. bundesliga" in _liga_low or (
+                any(k in _liga_low for k in ("u17", "u18", "u20", "u21", "u23",
+                                             "premier league 2", "primavera"))
+                and "supercopa" not in _liga_low):
+            item["onde_assistir"] = ""  # canal da fonte é de outro país/categoria
         item["onde_assistir"] = junta_canais(item.get("onde_assistir") or "",
                                              mapa_canais(item.get("liga"), item.get("pais")))
         for atual in eventos:
@@ -963,8 +989,9 @@ def jogos():
             outro = parse_hora(atual.get("hora"))
             if quando and outro and abs((quando - outro).total_seconds()) > 3 * 3600:
                 continue
-            atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
-                                                  item.get("onde_assistir") or "")
+            if "2. bundesliga" not in (atual.get("liga") or "").lower():
+                atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
+                                                      item.get("onde_assistir") or "")
             # Escudo completa de outra fonte, do lado certo do time mesmo
             # quando a fonte inverteu mando de campo.
             invertido = (mesmo_time(atual["casa"], item["fora"])
@@ -984,7 +1011,9 @@ def jogos():
         eventos.append(item)
 
     ymd = dia.replace("-", "")
-    espn_slugs = ["all", "bra.1", "bra.2", "bra.copa_do_brazil", "bra.camp.paulista",
+    espn_slugs = ["all", "bra.1", "bra.2", "bra.3", "bra.4", "bra.copa_do_brazil",
+                  "bra.copa_do_nordeste", "bra.supercopa_do_brazil",
+                  "bra.copa_do_brazil_u20", "bra.camp.paulista",
                   "bra.camp.carioca", "bra.camp.gaucho", "bra.camp.mineiro",
                   "uefa.europa", "uefa.europa.conf", "eng.3", "ksa.1"]
     urls_espn = [f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={ymd}&limit=1000&region=br&lang=pt",
@@ -1107,6 +1136,26 @@ def jogos():
             "escudo_fora": e.get("strAwayTeamBadge") or "",
             "onde_assistir": e.get("strTVStation") or "", "status": "",
         })
+
+    # Finais de base da CBF confirmadas (Iza, 2026-12-11): as fontes
+    # internacionais não listam a Supercopa Sub-20/Sub-17, então sem
+    # isto o Vasco nem aparecia para gerar banner. Tabela oficial CBF,
+    # transmissão sportv. Se uma fonte passar a listar, a deduplicação
+    # mescla e mantém um jogo só.
+    _finais_cbf = [
+        ("2026-12-11", "Vasco da Gama", "Atlético Mineiro",
+         "Supercopa do Brasil Sub-20", "2026-12-11T23:00:00Z"),
+        ("2026-12-15", "Corinthians", "Athletico Paranaense",
+         "Supercopa do Brasil Sub-17", "2026-12-15T23:00:00Z"),
+    ]
+    for _dia_f, _casa_f, _fora_f, _liga_f, _hora_f in _finais_cbf:
+        if _dia_f == dia:
+            add_evento({
+                "casa": _casa_f, "fora": _fora_f, "liga": _liga_f,
+                "pais": "Brasil", "hora": _hora_f, "data": dia,
+                "escudo_casa": "", "escudo_fora": "",
+                "onde_assistir": "sportv", "status": "",
+            })
 
     # Cascata de escudo (Iza, 2026-12-10): todo time com logo, nunca
     # círculo vazio. O que as fontes do dia não trouxeram, busca no
