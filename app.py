@@ -170,7 +170,6 @@ def index():
 # /static/, então o exigir_login protege). Lista fechada de arquivos.
 BANNERS_DIVULGACAO = {
     "entretenimento-natal.jpg": "netplay-entretenimento-natal.jpg",
-    "series-inesqueciveis.jpg": "netplay-series-inesqueciveis.jpg",
     "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
     "em-um-so-lugar-streamings.jpg": "netplay-em-um-so-lugar-streamings.jpg",
     "todos-os-streamings.jpg": "netplay-todos-os-streamings.jpg",
