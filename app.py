@@ -177,6 +177,7 @@ BANNERS_DIVULGACAO = {
     "natal-melhor-presente.jpg": "netplay-natal-melhor-presente.jpg",
     "poderoso-servidor.jpg": "netplay-poderoso-servidor.jpg",
     "faca-sua-escolha.jpg": "netplay-faca-sua-escolha.jpg",
+    "mar-de-entretenimento.jpg": "netplay-mar-de-entretenimento.jpg",
     "mais-telas.jpg": "netplay-mais-telas.jpg",
 }
 
