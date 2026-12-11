@@ -1744,6 +1744,8 @@ function drawBannerCanvas(){
   var acc=bannerAccent(),bg=bBg.value;
   /* fundo profissional texturizado na cor escolhida — sem foto sem graça */
   paintProBg(ctx,W,H,contentBgColors(),acc);
+  /* fundinho atrás das informações p/ ler sobre o estádio (Iza, 2026-12-11) — antes da logo, p/ não apagar a logo */
+  if(jogosMode==='single'){jVeil(W,H);}
   /* logo no meio em cima, centralizada no topo (Iza, 2026-12-10 23:38) */
   var logo=userLogoImg||netplayLogo;
   if(logo&&logo.complete&&logo.naturalWidth>0){
@@ -2412,6 +2414,7 @@ function teamInitials(name){return (name||'?').split(/\s+/).filter(Boolean).slic
 /* ----- tabela de jogos (lista) — modelo aprovado Iza 2026-12-10 ----- */
 function drawJogosTable(W,H,isStory,acc){
   paintProBg(jCtx,W,H,jogosBgColors(),acc,'jogos');
+  jVeil(W,H);
   /* logo do revendedor (ou NetPlay TV padrão) centralizada no topo */
   var logo=userLogoImg||netplayLogo,logoBottom=isStory?70:52;
   if(logo&&logo.complete&&logo.naturalWidth>0){
@@ -2427,7 +2430,6 @@ function drawJogosTable(W,H,isStory,acc){
   jCtx.fillStyle=acc;jCtx.font='800 '+ts+'px "Sora",sans-serif';
   jCtx.shadowColor='rgba(0,0,0,.45)';jCtx.shadowBlur=16;jCtx.shadowOffsetY=4;
   var titleY=logoBottom+(isStory?96:78);
-  jVeil(W,H);
   jCtx.fillText(title,W/2,titleY);
   jCtx.shadowBlur=0;jCtx.shadowOffsetY=0;
   var maxR=isStory?7:5,rows=listGames.slice(0,maxR),n=Math.max(rows.length,1);
@@ -2509,6 +2511,8 @@ function drawJogosCanvas(){
   var acc=jogosAccent();
   if(jogosMode==='list'){drawJogosTable(W,H,isStory,acc);return;}
   paintProBg(jCtx,W,H,jogosBgColors(),acc,'jogos');
+  /* fundinho atrás das informações p/ ler sobre o estádio (Iza, 2026-12-11) — antes da logo, p/ não apagar a logo */
+  if(jogosMode==='single'){jVeil(W,H);}
   /* logo no meio em cima, centralizada no topo (Iza, 2026-12-10 23:38) */
   var logo=userLogoImg||netplayLogo;
   if(logo&&logo.complete&&logo.naturalWidth>0){
@@ -2517,12 +2521,7 @@ function drawJogosCanvas(){
     jCtx.save();jCtx.shadowColor='rgba(0,0,0,.55)';jCtx.shadowBlur=18;jCtx.shadowOffsetY=4;
     jCtx.drawImage(logo,(W-tw)/2,isStory?34:24,tw,th);jCtx.restore();
   }
-  /* fundinho atrás das informações p/ ler sobre o estádio (Iza, 2026-12-11) */
   var headY=isStory?410:232;
-  if(jogosMode==='single'){
-    var _watch=(selGame&&selGame.watch)?1:0;
-    jVeil(W,H);
-  }
   /* cabeçalho */
   jCtx.textAlign='center';jCtx.fillStyle='#fff';
   var hs=jFit(jogosMode==='single'?'JOGO DO DIA':'JOGOS DO DIA','800',isStory?104:78,50,940);
