@@ -58,7 +58,7 @@ def set_status(tel, status):
                 (status, datetime.datetime.now().isoformat(timespec="seconds"), tel))
     conn.commit(); conn.close()
 
-PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico"}
+PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico", "/netplay-tv-pc.exe", "/netplay-tv.apk"}
 
 @app.before_request
 def exigir_login():
