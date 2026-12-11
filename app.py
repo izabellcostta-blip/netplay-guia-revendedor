@@ -174,10 +174,6 @@ BANNERS_DIVULGACAO = {
     "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
     "em-um-so-lugar-streamings.jpg": "netplay-em-um-so-lugar-streamings.jpg",
     "todos-os-streamings.jpg": "netplay-todos-os-streamings.jpg",
-    "natal-melhor-presente.jpg": "netplay-natal-melhor-presente.jpg",
-    "poderoso-servidor.jpg": "netplay-poderoso-servidor.jpg",
-    "faca-sua-escolha.jpg": "netplay-faca-sua-escolha.jpg",
-    "mar-de-entretenimento.jpg": "netplay-mar-de-entretenimento.jpg",
     "mais-telas.jpg": "netplay-mais-telas.jpg",
 }
 
