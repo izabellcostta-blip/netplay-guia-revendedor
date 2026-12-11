@@ -211,6 +211,16 @@ def fundo_banner_story():
     # Story 9:16 aprovado por Iza em 2026-12-10 23:28
     return _servir_fundo_banner("fundo-banner-story.jpg")
 
+@app.route("/fundo-jogos.jpg")
+def fundo_jogos():
+    # Quadrado 1:1 Jogos do Dia aprovado por Iza em 2026-12-11
+    return _servir_fundo_banner("fundo-jogos.jpg")
+
+@app.route("/fundo-jogos-story.jpg")
+def fundo_jogos_story():
+    # Story 9:16 Jogos do Dia aprovado por Iza em 2026-12-11
+    return _servir_fundo_banner("fundo-jogos-story.jpg")
+
 @app.route("/netplay-tv.apk")
 def download_apk():
     path=os.path.join(os.path.dirname(__file__),"netplay-tv.apk")
