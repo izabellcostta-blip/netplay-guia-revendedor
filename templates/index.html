@@ -533,6 +533,12 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
   .preview-box>*{order:2}
   .preview-box>.bprev-wrap,.preview-box>div:has(.jprev),.preview-box>div:has(.pprev){order:1}
 }
+
+/* PC detectado pelo mouse: prévia ao lado em cima mesmo com janela estreita/zoom */
+@media(hover:hover) and (pointer:fine){
+  .gen{grid-template-columns:minmax(0,1fr) 400px!important}
+  .preview-box{position:sticky;top:74px}
+}
 </style>
 </head>
 <body>
