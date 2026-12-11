@@ -163,7 +163,9 @@ def fetch_json(url, tentativas=2, timeout=12):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    resp = app.make_response(render_template("index.html"))
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
 
 # ===== Banners de Divulgação (artes prontas azul neon, sem número/preço) =====
 # Servidas pelo próprio app, atrás do login (a rota não é pública nem
