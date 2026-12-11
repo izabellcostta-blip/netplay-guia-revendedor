@@ -539,6 +539,12 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
   .gen{grid-template-columns:minmax(0,1fr) 400px!important}
   .preview-box{position:sticky;top:74px}
 }
+
+/* prévia do lado em qualquer tela maior que celular */
+@media(min-width:561px){
+  .gen{grid-template-columns:minmax(0,1fr) 400px!important}
+  .preview-box{position:sticky!important;top:74px}
+}
 </style>
 </head>
 <body>
