@@ -210,6 +210,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .bprev::before,.jprev:not(.mode-list)::before{content:none;display:none}
 .bprev-in,.jprev-in{z-index:1}
 .bprev-logo,.jprev-logo{z-index:3}
+
+/* logo no meio em cima (Iza, 2026-12-10 23:38): Jogos único/tabela e Séries/Filmes/Novelas, prévia igual ao download */
+.bprev .bprev-logo,.jprev .jprev-logo{left:50%!important;right:auto!important;top:2.4cqw!important;bottom:auto!important;transform:translateX(-50%);width:36cqw!important;max-height:22cqw!important;object-fit:contain}
+.bprev.fmt-square .bprev-logo,.jprev.fmt-square .jprev-logo{top:2.2cqw!important;width:24cqw!important;max-height:13.5cqw!important}
+.bprev .bprev-main{margin-top:21cqw}
+.bprev.fmt-square .bprev-main{margin-top:13.8cqw}
+.jprev:not(.mode-list) .jprev-head{margin-top:20cqw}
+.jprev.fmt-square:not(.mode-list) .jprev-head{margin-top:12.5cqw}
+.jprev.fmt-square:not(.mode-list) .jprev-team img,.jprev.fmt-square:not(.mode-list) .jprev-team .jph{width:8.5cqw;height:8.5cqw}
 /* ===== jogos do dia ===== */
 .jmode-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .jmode-btn{background:#060a14;border:2px solid var(--line);border-radius:14px;color:var(--txt);padding:12px 10px;cursor:pointer;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:14.5px;text-align:center}
@@ -1786,20 +1795,19 @@ function drawBannerCanvas(){
   var acc=bannerAccent(),bg=bBg.value;
   /* fundo profissional texturizado na cor escolhida — sem foto sem graça */
   paintProBg(ctx,W,H,contentBgColors(),acc);
-  /* logo transparente no canto escolhido — discreta, sem fundo e sem recorte */
+  /* logo no meio em cima, centralizada no topo (Iza, 2026-12-10 23:38) */
   var logo=userLogoImg||netplayLogo;
   if(logo&&logo.complete&&logo.naturalWidth>0){
-    var targetW=isStory?205:176;
+    var targetW=isStory?390:260;
     var lw2=targetW,lh2=targetW*logo.naturalHeight/logo.naturalWidth;
-    if(lh2>(isStory?160:132)){lh2=isStory?160:132;lw2=lh2*logo.naturalWidth/logo.naturalHeight;}
+    if(lh2>(isStory?238:145)){lh2=isStory?238:145;lw2=lh2*logo.naturalWidth/logo.naturalHeight;}
     ctx.save();
     ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;ctx.shadowOffsetY=4;
-    var blp=safeLogoXY(W,H,lw2,lh2,isStory);
-    ctx.drawImage(logo,blp[0],blp[1],lw2,lh2);
+    ctx.drawImage(logo,(W-lw2)/2,isStory?34:24,lw2,lh2);
     ctx.restore();
   }
   /* capa — no quadrado ela é menor para título e sinopse caberem sem corte */
-  var cx=48,cy=isStory?300:170,cw=isStory?400:272,ch=isStory?600:400;
+  var cx=48,cy=isStory?330:190,cw=isStory?400:272,ch=isStory?600:400;
   if(coverImg&&coverImg.complete&&coverImg.naturalWidth>0){drawCoverImg(coverImg,cx,cy,cw,ch,18);}
   else{
     ctx.fillStyle='rgba(8,12,24,.62)';rr(cx,cy,cw,ch,18);ctx.fill();
@@ -1810,7 +1818,7 @@ function drawBannerCanvas(){
   /* texto lateral */
   var tx=isStory?490:348,tw=isStory?544:688;ctx.textAlign='left';
   var f1=isStory?57:44,f2=isStory?68:60,f3=isStory?53:42;
-  var y=isStory?362:226;
+  var y=isStory?392:246;
   var isNovela=(bType.value==='novela');
   ctx.fillStyle='#fff';ctx.font='700 '+f1+'px "Sora","Manrope",sans-serif';ctx.fillText(isNovela?'As melhores':'Os melhores',tx,y);
   y+=f2+10;ctx.fillStyle=acc;ctx.font='800 '+f2+'px "Sora","Manrope",sans-serif';ctx.fillText(isNovela?'Novelas':'Filmes & Séries',tx,y);ctx.fillStyle='#fff';
@@ -2539,18 +2547,17 @@ function drawJogosCanvas(){
   var acc=jogosAccent();
   if(jogosMode==='list'){drawJogosTable(W,H,isStory,acc);return;}
   paintProBg(jCtx,W,H,jogosBgColors(),acc);
-  /* logo transparente — discreta, no canto escolhido */
+  /* logo no meio em cima, centralizada no topo (Iza, 2026-12-10 23:38) */
   var logo=userLogoImg||netplayLogo;
   if(logo&&logo.complete&&logo.naturalWidth>0){
-    var tw=isStory?205:150,th=tw*logo.naturalHeight/logo.naturalWidth;
-    if(th>(isStory?160:96)){th=isStory?160:96;tw=th*logo.naturalWidth/logo.naturalHeight;}
+    var tw=isStory?390:260,th=tw*logo.naturalHeight/logo.naturalWidth;
+    if(th>(isStory?238:145)){th=isStory?238:145;tw=th*logo.naturalWidth/logo.naturalHeight;}
     jCtx.save();jCtx.shadowColor='rgba(0,0,0,.55)';jCtx.shadowBlur=18;jCtx.shadowOffsetY=4;
-    var jlp=safeLogoXY(W,H,tw,th,isStory);
-    jCtx.drawImage(logo,jlp[0],jlp[1],tw,th);jCtx.restore();
+    jCtx.drawImage(logo,(W-tw)/2,isStory?34:24,tw,th);jCtx.restore();
   }
   /* cabeçalho */
   jCtx.textAlign='center';jCtx.fillStyle='#fff';
-  var headY=isStory?392:214;
+  var headY=isStory?410:232;
   var hs=jFit(jogosMode==='single'?'JOGO DO DIA':'JOGOS DO DIA','800',isStory?104:78,50,940);
   jCtx.font='800 '+hs+'px "Sora",sans-serif';
   var hA=jogosMode==='single'?'JOGO ':'JOGOS ',hB='DO DIA';
