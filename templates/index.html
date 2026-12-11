@@ -431,6 +431,33 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
   .back-bar{margin:14px 0 16px}
   .back-bar .btn{min-height:44px}
 }
+
+/* ===== Banners de Divulgação (galeria de artes prontas) ===== */
+.gal-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.gal-search{flex:1;min-width:210px;background:#060a14;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 14px;font-size:15px;font-family:inherit;outline:0}
+.gal-search:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(56,182,255,.18)}
+.gal-chips{display:flex;gap:8px;flex-wrap:wrap}
+.gal-chip{background:#081426;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.gal-chip.on{background:rgba(56,182,255,.16);border-color:var(--neon);color:#fff;box-shadow:0 0 0 1px var(--neon)}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.gal-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gal-card:hover{border-color:rgba(56,182,255,.55)}
+.gal-thumb{border:0;padding:0;background:#000;cursor:pointer;display:block;width:100%}
+.gal-thumb img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.gal-info{padding:14px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.gal-info h3{margin:0;font-size:16px}
+.gal-meta{color:var(--muted);font-size:12.5px;font-weight:700}
+.gal-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.gal-actions .btn{flex:1;text-align:center}
+.gal-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 10px}
+.gal-light{position:fixed;inset:0;background:rgba(1,4,12,.92);z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.gal-light.open{display:flex}
+.gal-light figure{margin:0;max-width:min(92vw,640px);text-align:center}
+.gal-light img{width:100%;max-height:76vh;object-fit:contain;border-radius:16px;border:1px solid var(--line)}
+.gal-light figcaption{color:#dbe7f5;font-weight:700;margin:12px 0}
+.gal-light .gal-actions{justify-content:center}
+.gal-light .gal-actions .btn{flex:none;min-width:150px}
+@media(max-width:560px){.gal-grid{grid-template-columns:1fr 1fr;gap:11px}.gal-info{padding:11px}.gal-info h3{font-size:14px}.gal-actions{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -473,10 +500,15 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
       <h3>Suporte e seu Master</h3><p>Dúvida, suporte, cadastro ou acesso? Entre em contato com o seu Master.</p>
       <a class="btn sm green" href="#/links">ACESSAR AGORA</a>
     </div>
-    <div class="menu-card" data-search="material divulgação banners vídeos reels imagens logos status stories bônus drive textos prontos">
+    <div class="menu-card" data-search="material divulgação textos prontos copiar vender">
       <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div>
-      <h3>Material de Divulgação</h3><p>Banners, vídeos, logos e textos prontos para suas redes sociais.</p>
-      <a class="btn sm violet" href="#/materiais">BAIXAR ARQUIVOS</a>
+      <h3>Material de Divulgação</h3><p>Textos prontos para copiar, colar e vender nas suas redes sociais.</p>
+      <a class="btn sm violet" href="#/materiais">VER MATERIAIS</a>
+    </div>
+    <div class="menu-card" data-search="banners divulgação artes prontas baixar natal séries cinema jogos galeria">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+      <h3>Banners de Divulgação</h3><p>Artes profissionais prontas em azul neon para baixar e postar: entretenimento, séries, cinema e tabela de jogos.</p>
+      <a class="btn sm" href="#/banners-divulgacao">VER BANNERS</a>
     </div>
     <div class="menu-card" data-search="gerador banner filme série png baixar arte status story post">
       <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 15h20M7 4v16M17 4v16"/></svg></div>
@@ -630,21 +662,65 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
   </section>
 
   <!-- 3. MATERIAL -->
-  <section class="blk page" id="material" data-route="materiais" data-search="material divulgação drive banners vídeos reels imagens logotipos status stories bônus textos prontos copiar">
+  <section class="blk page" id="material" data-route="materiais" data-search="material divulgação textos prontos copiar vender">
     <div class="back-bar"><a class="btn ghost sm" href="#/">← Voltar ao menu</a><span class="crumb">GUIA DO REVENDEDOR NETPLAY TV</span></div>
         <div class="sec-head"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></div><h2>Material de Divulgação</h2></div>
-    <p class="sec-sub">As pastas oficiais com tudo pronto para você divulgar: banners, vídeos, logos e conteúdos de status. Toque para abrir a pasta no Google Drive.</p>
+    <p class="sec-sub">Textos prontos para copiar e vender. As artes prontas para baixar ficam na galeria <a href="#/banners-divulgacao">Banners de Divulgação</a>.</p>
     <div class="grid c2">
-      <a class="card drive-card" href="https://drive.google.com/drive/folders/1jKUddpHBKUZe0zYFRz4l6ihWZcClWJvz?usp=sharing" target="_blank" rel="noopener"><span class="n">01</span><span><h3>Banners e artes promocionais</h3><p>Artes prontas dos planos e promoções para postar e enviar aos clientes.</p><span class="btn sm violet" style="margin-top:8px">Abrir pasta no Drive</span></span></a>
-      <a class="card drive-card" href="https://drive.google.com/drive/folders/16ztzFRJj6Led_rJ6MecIdhcr9hButY9r" target="_blank" rel="noopener"><span class="n">02</span><span><h3>Vídeos e Reels profissionais</h3><p>Vídeos prontos para Reels, TikTok, anúncios e grupos de clientes.</p><span class="btn sm violet" style="margin-top:8px">Abrir pasta no Drive</span></span></a>
-      <a class="card drive-card" href="https://drive.google.com/drive/folders/1pBF_V1GWTr3j9t4j8w8cCBO-hP6DbAHr" target="_blank" rel="noopener"><span class="n">03</span><span><h3>Imagens e Logotipos</h3><p>Logo NETPLAY TV e imagens de apoio para montar suas próprias artes.</p><span class="btn sm violet" style="margin-top:8px">Abrir pasta no Drive</span></span></a>
-      <a class="card drive-card" href="https://drive.google.com/drive/folders/16EQVavaOWKyuKee26otr-W_yIyWe9noQ" target="_blank" rel="noopener"><span class="n">04</span><span><h3>Conteúdo para Status e Stories</h3><p>Artes no formato certo para postar todo dia no status e nos stories.</p><span class="btn sm violet" style="margin-top:8px">Abrir pasta no Drive</span></span></a>
-      <a class="card drive-card" href="https://drive.google.com/drive/folders/1ZJLtFsIosdV78MYVRLQ1F2c5ANADRTUw" target="_blank" rel="noopener"><span class="n">05</span><span><h3>Atualizações e conteúdos bônus</h3><p>Novidades, lançamentos e materiais extras que chegam para os revendedores.</p><span class="btn sm violet" style="margin-top:8px">Abrir pasta no Drive</span></span></a>
-      <div class="card"><h3>Como usar o material</h3><ul><li>Poste <b style="color:#fff">1 conteúdo por dia</b> no status — constância vende.</li><li>Use o <b style="color:#fff">Gerador de Banner</b> deste guia com o lançamento do dia.</li><li>Troque o número das artes pelo <b style="color:#fff">seu WhatsApp</b> antes de postar.</li><li>Combine arte + texto pronto (abaixo) na mesma postagem.</li></ul></div>
+      <div class="card"><h3>Como usar o material</h3><ul><li>Poste <b style="color:#fff">1 conteúdo por dia</b> no status — constância vende.</li><li>Use o <b style="color:#fff">Gerador de Banner</b> deste guia com o lançamento do dia.</li><li>Baixe as artes prontas na galeria <b style="color:#fff">Banners de Divulgação</b> deste guia.</li><li>Combine arte + texto pronto (abaixo) na mesma postagem.</li></ul></div>
     </div>
 
     <h3 class="mod-title">Textos prontos para copiar e enviar</h3>
     <div class="grid c2" id="copyTexts"></div>
+  </section>
+
+  <!-- BANNERS DE DIVULGAÇÃO -->
+  <section class="blk page" id="banners-divulgacao" data-route="banners-divulgacao" data-search="banners divulgação artes prontas baixar natal séries cinema jogos galeria">
+    <div class="back-bar"><a class="btn ghost sm" href="#/">← Voltar ao menu</a><span class="crumb">GUIA DO REVENDEDOR NETPLAY TV</span></div>
+    <div class="sec-head"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38b6ff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div><h2>Banners de Divulgação</h2></div>
+    <p class="sec-sub">Artes profissionais prontas, no azul neon NETPLAY TV, para baixar e postar no status, nos stories e nos grupos. Toque em <b style="color:#fff">Ver</b> para ampliar ou em <b style="color:#fff">Baixar</b> para salvar no aparelho. Novas artes entram aqui — dúvidas, entre em contato com o seu Master.</p>
+    <div class="gal-tools">
+      <input class="gal-search" id="galSearch" type="search" placeholder="Buscar banner… ex.: natal, séries, cinema, jogos" aria-label="Buscar banner">
+      <div class="gal-chips" id="galChips">
+        <button type="button" class="gal-chip on" data-gal-cat="">Todos</button>
+        <button type="button" class="gal-chip" data-gal-cat="natal">Natal</button>
+        <button type="button" class="gal-chip" data-gal-cat="series">Séries</button>
+        <button type="button" class="gal-chip" data-gal-cat="cinema">Cinema</button>
+        <button type="button" class="gal-chip" data-gal-cat="jogos">Jogos</button>
+      </div>
+    </div>
+    <div class="gal-grid" id="galGrid">
+      <article class="gal-card" data-cat="natal entretenimento" data-title="entretenimento de outro nível — natal">
+        <button type="button" class="gal-thumb" data-gal-ver="/banners/entretenimento-natal.jpg" data-gal-title="Entretenimento de Outro Nível — Natal" data-gal-file="entretenimento-natal.jpg" aria-label="Ver Entretenimento de Outro Nível — Natal"><img src="/banners/entretenimento-natal.jpg" alt="Entretenimento de Outro Nível — Natal" loading="lazy"></button>
+        <div class="gal-info"><h3>Entretenimento de Outro Nível — Natal</h3><span class="gal-meta">Natal · JPG · 1600 × 1600 · 0,46 MB</span>
+          <div class="gal-actions"><button type="button" class="btn sm ghost" data-gal-ver="/banners/entretenimento-natal.jpg" data-gal-title="Entretenimento de Outro Nível — Natal" data-gal-file="entretenimento-natal.jpg">Ver</button><a class="btn sm" href="/banners/entretenimento-natal.jpg?download=1" download>Baixar</a></div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="series séries" data-title="séries inesquecíveis">
+        <button type="button" class="gal-thumb" data-gal-ver="/banners/series-inesqueciveis.jpg" data-gal-title="Séries Inesquecíveis" data-gal-file="series-inesqueciveis.jpg" aria-label="Ver Séries Inesquecíveis"><img src="/banners/series-inesqueciveis.jpg" alt="Séries Inesquecíveis" loading="lazy"></button>
+        <div class="gal-info"><h3>Séries Inesquecíveis</h3><span class="gal-meta">Séries · JPG · 1600 × 1600 · 0,51 MB</span>
+          <div class="gal-actions"><button type="button" class="btn sm ghost" data-gal-ver="/banners/series-inesqueciveis.jpg" data-gal-title="Séries Inesquecíveis" data-gal-file="series-inesqueciveis.jpg">Ver</button><a class="btn sm" href="/banners/series-inesqueciveis.jpg?download=1" download>Baixar</a></div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="cinema filmes" data-title="seu momento cinema">
+        <button type="button" class="gal-thumb" data-gal-ver="/banners/seu-momento-cinema.jpg" data-gal-title="Seu Momento Cinema" data-gal-file="seu-momento-cinema.jpg" aria-label="Ver Seu Momento Cinema"><img src="/banners/seu-momento-cinema.jpg" alt="Seu Momento Cinema" loading="lazy"></button>
+        <div class="gal-info"><h3>Seu Momento Cinema</h3><span class="gal-meta">Cinema · JPG · 1600 × 1600 · 0,46 MB</span>
+          <div class="gal-actions"><button type="button" class="btn sm ghost" data-gal-ver="/banners/seu-momento-cinema.jpg" data-gal-title="Seu Momento Cinema" data-gal-file="seu-momento-cinema.jpg">Ver</button><a class="btn sm" href="/banners/seu-momento-cinema.jpg?download=1" download>Baixar</a></div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="jogos futebol tabela" data-title="tabela de jogos — modelo">
+        <button type="button" class="gal-thumb" data-gal-ver="/banners/tabela-de-jogos-modelo.jpg" data-gal-title="Tabela de Jogos — Modelo" data-gal-file="tabela-de-jogos-modelo.jpg" aria-label="Ver Tabela de Jogos — Modelo"><img src="/banners/tabela-de-jogos-modelo.jpg" alt="Tabela de Jogos — Modelo" loading="lazy"></button>
+        <div class="gal-info"><h3>Tabela de Jogos — Modelo</h3><span class="gal-meta">Jogos · JPG · 1600 × 1600 · 0,43 MB · modelo</span>
+          <div class="gal-actions"><button type="button" class="btn sm ghost" data-gal-ver="/banners/tabela-de-jogos-modelo.jpg" data-gal-title="Tabela de Jogos — Modelo" data-gal-file="tabela-de-jogos-modelo.jpg">Ver</button><a class="btn sm" href="/banners/tabela-de-jogos-modelo.jpg?download=1" download>Baixar</a></div>
+        </div>
+      </article>
+      <p class="gal-empty hidden" id="galEmpty">Nenhum banner encontrado com essa busca.</p>
+    </div>
+    <div class="gal-light" id="galLight" role="dialog" aria-modal="true" aria-label="Prévia do banner">
+      <figure><img id="galLightImg" alt="Prévia do banner"><figcaption id="galLightTitle"></figcaption>
+        <div class="gal-actions"><a class="btn sm" id="galLightDown" href="#" download>Baixar banner</a><button type="button" class="btn sm ghost" id="galLightClose">Fechar</button></div>
+      </figure>
+    </div>
   </section>
 
   <!-- SUPORTE / FAQ -->
@@ -706,7 +782,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
         <div class="field"><label for="bAccent">Cor do destaque</label>
           <select id="bAccent">
             <option value="#ef2b2b">Vermelho</option>
-            <option value="#22c8ff">Azul neon</option>
+            <option value="#22c8ff" selected>Azul neon (padrão)</option>
             <option value="#a855f7">Roxo</option>
             <option value="#f5c542">Dourado</option>
             <option value="#22c55e">Verde</option>
@@ -716,13 +792,13 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           </select>
         </div>
         <div class="field"><label for="bAccentCustom">Ou escolha qualquer cor — combine com a cor da sua logo</label>
-          <input type="color" class="color-input" id="bAccentCustom" value="#ef2b2b">
-          <p class="logo-hint">Toque na cor para abrir a paleta completa e escolher <b>exatamente a cor da sua marca</b>. Para voltar às cores prontas, é só trocar a “Cor do destaque” acima.</p>
+          <input type="color" class="color-input" id="bAccentCustom" value="#22c8ff">
+          <p class="logo-hint">Toque na cor para abrir a paleta completa e escolher <b>exatamente a cor da sua marca</b>. Para voltar às cores prontas, é só trocar a “Cor do destaque” acima. A cor escolhida fica salva neste aparelho.</p>
         </div>
         <div class="field"><label for="bBg">Fundo do banner</label>
           <select id="bBg">
             <option value="fundo1">Fundo 1 (Padrão Cinema)</option>
-            <option value="fundo2">Fundo 2 (Cinema Azul Neon)</option>
+            <option value="fundo2" selected>Fundo 2 (Cinema Azul Neon — padrão)</option>
             <option value="roxo">Fundo 3 (Roxo Premium)</option>
             <option value="preto">Fundo 4 (Preto Premium)</option>
           </select>
@@ -832,7 +908,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <select id="jAccent">
             <option value="#22c55e">Verde</option>
             <option value="#ef2b2b">Vermelho</option>
-            <option value="#22c8ff">Azul neon</option>
+            <option value="#22c8ff" selected>Azul neon (padrão)</option>
             <option value="#f5c542">Dourado</option>
             <option value="#a855f7">Roxo</option>
             <option value="#ec4899">Rosa</option>
@@ -841,7 +917,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           </select>
         </div>
         <div class="field"><label for="jAccentCustom">Ou escolha qualquer cor — combine com a cor da sua logo</label>
-          <input type="color" class="color-input" id="jAccentCustom" value="#22c55e">
+          <input type="color" class="color-input" id="jAccentCustom" value="#22c8ff">
           <p class="logo-hint">Toque na cor para abrir a paleta completa e escolher <b>exatamente a cor da sua marca</b>: ela muda o título, o ✕, o horário e o nome da empresa no banner. Para voltar às cores prontas, é só trocar a “Cor do destaque do banner” acima.</p>
         </div>
         <div class="field"><label for="jBg">🎨 Cor de fundo do banner</label>
@@ -933,7 +1009,7 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           <select id="pAccent">
             <option value="#f5c542">Dourado</option>
             <option value="#22c55e">Verde</option>
-            <option value="#22c8ff">Azul neon</option>
+            <option value="#22c8ff" selected>Azul neon (padrão)</option>
             <option value="#ef2b2b">Vermelho</option>
             <option value="#a855f7">Roxo</option>
             <option value="#ec4899">Rosa</option>
@@ -942,8 +1018,8 @@ Chama no WhatsApp e peça seu *teste grátis* para assistir hoje mesmo!</div>
           </select>
         </div>
         <div class="field"><label for="pAccentCustom">Ou escolha qualquer cor — combine com a cor da sua logo</label>
-          <input type="color" class="color-input" id="pAccentCustom" value="#f5c542">
-          <p class="logo-hint">Toque na cor para abrir a paleta completa e escolher <b>exatamente a cor da sua marca</b>. Para voltar às cores prontas, é só trocar a “Cor do destaque” acima.</p>
+          <input type="color" class="color-input" id="pAccentCustom" value="#22c8ff">
+          <p class="logo-hint">Toque na cor para abrir a paleta completa e escolher <b>exatamente a cor da sua marca</b>. Para voltar às cores prontas, é só trocar a “Cor do destaque” acima. A cor escolhida fica salva neste aparelho.</p>
         </div>
         <div class="field"><label for="pBg">🎨 Cor de fundo do banner</label>
           <select id="pBg">
@@ -2717,7 +2793,7 @@ document.addEventListener('visibilitychange',function(){
 });
 
 /* ---------- paginas separadas (roteador por hash) ---------- */
-var PAGE_TITLES={home:'Guia do Revendedor NETPLAY TV',apps:'Ajuda com Apps — NETPLAY TV',links:'Suporte e seu Master — NETPLAY TV',materiais:'Material de Divulgação — NETPLAY TV',suporte:'Suporte Rápido — NETPLAY TV',banner:'Gerador de Banner — NETPLAY TV',jogos:'Jogos do Dia — NETPLAY TV','banner-planos':'Banner de Planos — NETPLAY TV',velocidade:'Teste de Velocidade — NETPLAY TV'};
+var PAGE_TITLES={home:'Guia do Revendedor NETPLAY TV',apps:'Ajuda com Apps — NETPLAY TV',links:'Suporte e seu Master — NETPLAY TV',materiais:'Material de Divulgação — NETPLAY TV','banners-divulgacao':'Banners de Divulgação — NETPLAY TV',suporte:'Suporte Rápido — NETPLAY TV',banner:'Gerador de Banner — NETPLAY TV',jogos:'Jogos do Dia — NETPLAY TV','banner-planos':'Banner de Planos — NETPLAY TV',velocidade:'Teste de Velocidade — NETPLAY TV'};
 var ROUTE_ALIAS={material:'materiais',gerador:'banner',inicio:'home'};
 function currentRoute(){
   var h=(location.hash||'').replace(/^#\/?/,'').split(/[?#]/)[0].trim().toLowerCase();
@@ -2738,6 +2814,84 @@ function showPage(){
 }
 window.addEventListener('hashchange',showPage);
 showPage();
+/* ---------- Banners de Divulgação: busca, categorias e prévia ---------- */
+(function(){
+  var grid=$id('galGrid'); if(!grid)return;
+  var search=$id('galSearch'),chips=$id('galChips'),empty=$id('galEmpty'),cat='';
+  function filtrar(){
+    var q=(search.value||'').trim().toLowerCase(),vis=0;
+    grid.querySelectorAll('.gal-card').forEach(function(c){
+      var ok=(!cat||c.getAttribute('data-cat').indexOf(cat)>-1)&&
+             (!q||c.getAttribute('data-title').indexOf(q)>-1||c.getAttribute('data-cat').indexOf(q)>-1);
+      c.classList.toggle('hidden',!ok); if(ok)vis++;
+    });
+    empty.classList.toggle('hidden',vis>0);
+  }
+  search.addEventListener('input',filtrar);
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('[data-gal-cat]'); if(!b)return;
+    cat=b.getAttribute('data-gal-cat');
+    chips.querySelectorAll('.gal-chip').forEach(function(x){x.classList.toggle('on',x===b);});
+    filtrar();
+  });
+  var light=$id('galLight'),limg=$id('galLightImg'),ltitle=$id('galLightTitle'),ldown=$id('galLightDown');
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-gal-ver]'); if(!b)return;
+    limg.src=b.getAttribute('data-gal-ver');
+    ltitle.textContent=b.getAttribute('data-gal-title');
+    ldown.href='/banners/'+b.getAttribute('data-gal-file')+'?download=1';
+    light.classList.add('open');
+  });
+  function fechar(){light.classList.remove('open');limg.removeAttribute('src');}
+  $id('galLightClose').addEventListener('click',fechar);
+  light.addEventListener('click',function(e){if(e.target===light)fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+})();
+
+/* ---------- cores dos geradores salvas neste aparelho ---------- */
+(function(){
+  var KEY='netplay_cores_banner_v1';
+  var pares=[['bAccent','bAccentCustom'],['jAccent','jAccentCustom'],['pAccent','pAccentCustom'],
+             ['jBg','jBgCustom'],['pBg','pBgCustom']];
+  function ler(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
+  function estado(){
+    var st={};
+    pares.forEach(function(p){
+      var sel=$id(p[0]),cus=$id(p[1]);
+      if(sel&&cus)st[p[0]]={v:sel.value,c:cus.value,on:st[p[0]]&&st[p[0]].on};
+    });
+    var bb=$id('bBg'),bc=$id('bBgColor'),bcu=$id('bBgCustom');
+    if(bb)st.bBg={v:bb.value,cor:bc?bc.value:'',c:bcu?bcu.value:'',on:!!(bc&&bc.value==='custom')};
+    return st;
+  }
+  function salvar(){try{localStorage.setItem(KEY,JSON.stringify(estado()));}catch(e){}}
+  function disparar(el,tipo){if(el)el.dispatchEvent(new Event(tipo,{bubbles:true}));}
+  /* restaura o que o revendedor escolheu (padrão: azul neon) */
+  var st=ler();
+  pares.forEach(function(p){
+    var sel=$id(p[0]),cus=$id(p[1]),v=st[p[0]];
+    if(!sel||!cus||!v)return;
+    if(v.v&&[].some.call(sel.options,function(o){return o.value===v.v;})){sel.value=v.v;disparar(sel,'change');}
+    if(v.c)cus.value=v.c;
+    if(v.on)disparar(cus,'input');
+  });
+  if(st.bBg){
+    var bb=$id('bBg'),bc=$id('bBgColor'),bcu=$id('bBgCustom');
+    if(bb&&st.bBg.v&&[].some.call(bb.options,function(o){return o.value===st.bBg.v;})){bb.value=st.bBg.v;disparar(bb,'change');}
+    if(bcu&&st.bBg.c)bcu.value=st.bBg.c;
+    if(bc&&typeof st.bBg.cor==='string'){bc.value=st.bBg.cor;disparar(bc,'change');}
+    if(st.bBg.on&&bcu)disparar(bcu,'input');
+  }
+  /* salva a cada troca, lembrando se a cor personalizada está ativa */
+  pares.forEach(function(p){
+    var sel=$id(p[0]),cus=$id(p[1]);
+    if(sel)sel.addEventListener('change',function(){var s2=ler();s2[p[0]]={v:sel.value,c:cus?cus.value:'',on:false};try{localStorage.setItem(KEY,JSON.stringify(s2));}catch(e){}});
+    if(cus)cus.addEventListener('input',function(){var s2=ler();s2[p[0]]={v:sel?sel.value:'',c:cus.value,on:true};try{localStorage.setItem(KEY,JSON.stringify(s2));}catch(e){}});
+  });
+  ['bBg','bBgColor'].forEach(function(id){var el=$id(id);if(el)el.addEventListener('change',salvar);});
+  var bcu2=$id('bBgCustom'); if(bcu2)bcu2.addEventListener('input',salvar);
+})();
+
 </script>
 </body>
 </html>
