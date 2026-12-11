@@ -242,8 +242,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;text-al
 .jprev{--acc:#22c8ff;position:relative;background-color:#04122e;border-radius:18px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--line);color:#fff;text-align:left}
 .jprev.fmt-square{aspect-ratio:1/1}
 .jprev-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,4,.35),transparent 35%,transparent 60%,rgba(2,6,4,.55))}
-#jPrev .jprev-shade{background:transparent}
+#jPrev .jprev-shade{background:linear-gradient(180deg,rgba(1,8,28,.55),transparent 36%,transparent 55%,rgba(1,8,28,.62))}
+#jPrev .jprev-head{background:transparent;border:0;padding:0;box-shadow:none}
 #jPrev .jprev-match{background:transparent;border:0;box-shadow:none}
+#jPrev .jleague{display:inline-block;background:rgba(2,16,44,.82);border:1px solid rgba(245,197,66,.65);border-radius:999px;padding:1.6cqw 4.4cqw}
+#jPrev .jprev-time{display:inline-block;background:rgba(2,20,54,.85);border:1px solid rgba(56,189,248,.7);border-radius:999px;padding:2.2cqw 6cqw}
+#jPrev .jprev-time .jurg{color:#fff}
+#jPrev .jprev-watch{background:rgba(14,90,40,.88);border-color:rgba(74,222,128,.65);color:#fff}
+#jPrev .jprev-watch b{color:#fff}
+#jPrev .jprev-cta{background:transparent;border:0;padding:0;box-shadow:none}
+#jPrev .jday,#jPrev .jtname,#jPrev .jprev-time,#jPrev .jcompany{text-shadow:0 3px 14px rgba(0,0,0,.65)}
 .jprev-in{position:relative;display:flex;flex-direction:column;height:100%;padding:6cqw;gap:3.2cqw}
 .jprev-logo{position:absolute;top:3.2cqw;left:3.4cqw;width:21cqw;height:auto;max-height:15cqw;object-fit:contain;z-index:3;filter:drop-shadow(0 3px 10px rgba(0,0,0,.55))}
 .jprev-head{margin-top:17cqw;text-align:center}
@@ -2009,6 +2017,13 @@ function fetchJsonFresh(url){
 function watchForLeague(league,country){
   var l=(' '+(league||'').toLowerCase()+' ');
   var pais=(''+(country||'')).toLowerCase();
+  if(l.indexOf('supercopa')>-1&&(l.indexOf('sub-20')>-1||l.indexOf('sub 20')>-1||l.indexOf('sub-17')>-1||l.indexOf('sub 17')>-1))return 'sportv';
+  if(l.indexOf('supercopa')>-1&&!(pais==='brasil'||pais==='brazil'||l.indexOf('brasil')>-1))return '';
+  if(/u17|u18|u20|u21|u23|premier league 2|primavera/.test(l))return '';
+  if(l.indexOf('frauen-bundesliga')>-1)return 'DAZN';
+  if(l.indexOf('2. bundesliga')>-1||l.indexOf('bundesliga 2')>-1||l.indexOf('3. liga')>-1)return '';
+  if((l.indexOf('série c')>-1||l.indexOf('serie c')>-1||l.indexOf('série d')>-1||l.indexOf('serie d')>-1)&&!(pais==='brasil'||pais==='brazil'||l.indexOf('brasil')>-1||l.indexOf('brazilian')>-1))return '';
+  if(l.indexOf('northern premier')>-1||l.indexOf('southern league')>-1||l.indexOf('isthmian')>-1)return '';
   /* Nome de liga repetido em varios paises nao herda canal de outro pais:
      Premier League de Botsuana/Egito nao e a inglesa (Iza, 2026-12-10). */
   if(l.indexOf('premier league')>-1){
@@ -2045,7 +2060,7 @@ function watchForLeague(league,country){
   if(l.indexOf('copa africana')>-1||l.indexOf('africa cup')>-1)return 'BandSports e Canal GOAT';
   if(l.indexOf('copa da ásia')>-1||l.indexOf('asian cup')>-1)return 'ESPN e Disney+';
   if(l.indexOf('olimp')>-1)return 'Globo, sportv, Globoplay e CazéTV';
-  if(l.indexOf('sub-20')>-1||l.indexOf('sub 20')>-1||l.indexOf('copinha')>-1)return 'Globo, sportv e CazéTV';
+  if(l.indexOf('copinha')>-1)return 'Globo, sportv e CazéTV';
   if(l.indexOf('ásia')>-1||l.indexOf('asia')>-1)return 'Disney+';
   if(l.indexOf('campeões')>-1||l.indexOf('champions league')>-1)return 'SBT, TNT e HBO Max';
   if(l.indexOf('libertadores')>-1)return 'Globo, ESPN, Disney+ e Paramount+';
@@ -2058,8 +2073,8 @@ function watchForLeague(league,country){
   if(l.indexOf('carioca')>-1)return 'Band, sportv e Premiere';
   if(l.indexOf('la liga')>-1)return 'ESPN e Disney+';
   if(l.indexOf('italiano')>-1)return 'ESPN e Disney+';
-  if(l.indexOf('bundesliga')>-1)return 'sportv, RedeTV! e CazéTV';
-  if(l.indexOf('ligue 1')>-1||l.indexOf('francês')>-1||l.indexOf('frances')>-1)return 'CazéTV';
+  if(l.indexOf('bundesliga')>-1)return 'CazéTV, sportv e OneFootball';
+  if(l.indexOf('ligue 1')>-1||l.indexOf('francês')>-1||l.indexOf('frances')>-1)return 'CazéTV e Disney+';
   if(l.indexOf('português')>-1||l.indexOf('portugues')>-1)return 'ESPN e Disney+';
   if(l.indexOf('holandês')>-1||l.indexOf('holandes')>-1||l.indexOf('eredivisie')>-1)return 'Disney+';
   if(l.indexOf('league one')>-1)return 'ESPN 4 e Disney+';
@@ -2383,6 +2398,9 @@ function updateJogosPreview(){
 }
 /* ----- desenho do banner de jogos (canvas) ----- */
 function jrr(x,y,w,h,r){jCtx.beginPath();jCtx.roundRect(x,y,w,h,r);}
+function jPanel(x,y,w,h,acc){jCtx.save();jCtx.shadowColor='rgba(0,0,0,.38)';jCtx.shadowBlur=26;jCtx.shadowOffsetY=8;jCtx.fillStyle='rgba(2,12,36,.52)';jrr(x,y,w,h,34);jCtx.fill();jCtx.shadowBlur=0;jCtx.shadowOffsetY=0;jCtx.strokeStyle=hexA(acc,.55);jCtx.lineWidth=2.5;jrr(x,y,w,h,34);jCtx.stroke();jCtx.restore();}
+function jVeil(W,H){var g=jCtx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(1,8,28,.55)');g.addColorStop(.36,'rgba(1,8,28,0)');g.addColorStop(.55,'rgba(1,8,28,0)');g.addColorStop(1,'rgba(1,8,28,.62)');jCtx.fillStyle=g;jCtx.fillRect(0,0,W,H);}
+function jPill(txt,cx,cy,fs,weight,fg,bg,stroke,padX,padY){jCtx.save();jCtx.font=weight+' '+fs+'px "Sora",sans-serif';var tw=jCtx.measureText(txt).width,w=tw+padX*2,h=fs+padY*2;jCtx.shadowColor='rgba(0,0,0,.4)';jCtx.shadowBlur=18;jCtx.shadowOffsetY=5;jCtx.fillStyle=bg;jrr(cx-w/2,cy-h/2,w,h,h/2);jCtx.fill();jCtx.shadowBlur=0;jCtx.shadowOffsetY=0;if(stroke){jCtx.strokeStyle=stroke;jCtx.lineWidth=2.5;jrr(cx-w/2,cy-h/2,w,h,h/2);jCtx.stroke();}jCtx.fillStyle=fg;jCtx.textAlign='center';jCtx.fillText(txt,cx,cy+fs*.36);jCtx.restore();}
 function jWrap(text,maxW){var words=(''+text).split(/\s+/),lines=[],line='';for(var i=0;i<words.length;i++){var t=line?line+' '+words[i]:words[i];if(jCtx.measureText(t).width>maxW&&line){lines.push(line);line=words[i];}else line=t;}if(line)lines.push(line);return lines;}
 function jFit(text,weight,startPx,minPx,maxW){var s=startPx;jCtx.font=weight+' '+s+'px "Sora","Manrope",sans-serif';while(jCtx.measureText(text).width>maxW&&s>minPx){s-=3;jCtx.font=weight+' '+s+'px "Sora","Manrope",sans-serif';}return s;}
 function drawBadge(img,cx,cy,size,initials,name){
@@ -2434,6 +2452,7 @@ function drawJogosTable(W,H,isStory,acc){
   jCtx.fillStyle=acc;jCtx.font='800 '+ts+'px "Sora",sans-serif';
   jCtx.shadowColor='rgba(0,0,0,.45)';jCtx.shadowBlur=16;jCtx.shadowOffsetY=4;
   var titleY=logoBottom+(isStory?96:78);
+  jVeil(W,H);
   jCtx.fillText(title,W/2,titleY);
   jCtx.shadowBlur=0;jCtx.shadowOffsetY=0;
   var maxR=isStory?7:5,rows=listGames.slice(0,maxR),n=Math.max(rows.length,1);
@@ -2504,6 +2523,7 @@ function drawJogosTable(W,H,isStory,acc){
   }
   var foot='HORÁRIOS DE BRASÍLIA • PROGRAMAÇÃO SUJEITA A ALTERAÇÕES';
   var ff=jFit(foot,'700',isStory?29:24,17,972);
+
   jCtx.fillStyle=acc;jCtx.font='700 '+ff+'px "Sora",sans-serif';jCtx.textAlign='center';
   jCtx.fillText(foot,W/2,H-(isStory?52:40));
   jCtx.textAlign='left';
@@ -2522,9 +2542,14 @@ function drawJogosCanvas(){
     jCtx.save();jCtx.shadowColor='rgba(0,0,0,.55)';jCtx.shadowBlur=18;jCtx.shadowOffsetY=4;
     jCtx.drawImage(logo,(W-tw)/2,isStory?34:24,tw,th);jCtx.restore();
   }
+  /* fundinho atrás das informações p/ ler sobre o estádio (Iza, 2026-12-11) */
+  var headY=isStory?410:232;
+  if(jogosMode==='single'){
+    var _watch=(selGame&&selGame.watch)?1:0;
+    jVeil(W,H);
+  }
   /* cabeçalho */
   jCtx.textAlign='center';jCtx.fillStyle='#fff';
-  var headY=isStory?410:232;
   var hs=jFit(jogosMode==='single'?'JOGO DO DIA':'JOGOS DO DIA','800',isStory?104:78,50,940);
   jCtx.font='800 '+hs+'px "Sora",sans-serif';
   var hA=jogosMode==='single'?'JOGO ':'JOGOS ',hB='DO DIA';
@@ -2542,7 +2567,7 @@ function drawJogosCanvas(){
     jCtx.fillStyle='#f5c542';
     var lg=(g?g.league:'Escolha um jogo').toUpperCase();
     var ls=jFit(lg,'700',isStory?42:33,24,900);
-    jCtx.font='700 '+ls+'px "Sora",sans-serif';jCtx.fillText(lg,W/2,contentTop+(isStory?30:22));
+    jPill(lg,W/2,contentTop+(isStory?16:12),ls,'700','#f5c542','rgba(2,16,44,.82)','rgba(245,197,66,.65)',isStory?44:34,isStory?16:12);
     /* escudos — menores no quadrado para horário e onde assistir caberem */
     var bSize=isStory?330:160,bCY=contentTop+(isStory?300:132);
     drawBadge(g?badgeImgs[badgeSrc(g.homeBadge,g.home)]:null,W/2-(isStory?265:225),bCY,bSize,teamInitials(g?g.home:''),g?g.home:'');
@@ -2563,26 +2588,19 @@ function drawJogosCanvas(){
     var tf=jFit(urg+tm,'800',isStory?118:84,40,960);
     jCtx.font='800 '+tf+'px "Sora",sans-serif';
     var wU=jCtx.measureText(urg).width,wT=jCtx.measureText(tm).width,sx=W/2-(wU+wT)/2;
-    jCtx.textAlign='left';
-    jCtx.fillStyle=acc;jCtx.fillText(urg,sx,timeY);
-    jCtx.fillStyle='#fff';jCtx.fillText(tm,sx+wU,timeY);
-    jCtx.textAlign='center';
+    jPill(urg+tm,W/2,timeY-tf*.36,tf,'800','#ffffff','rgba(2,20,54,.85)',hexA(acc,.7),isStory?64:48,isStory?26:20);
     /* onde assistir */
     if(g&&g.watch){
       if(isStory){
         jCtx.fillStyle='#7dd3fc';jCtx.font='700 30px "Sora",sans-serif';
         jCtx.fillText('O N D E   A S S I S T I R',W/2,timeY+76);
-        jCtx.fillStyle='#fff';
-        var wfs=jFit(g.watch,'700',42,22,940);
-        jCtx.font='700 '+wfs+'px "Sora",sans-serif';
-        jCtx.fillText(g.watch,W/2,timeY+130);
+        var wfs=jFit(g.watch,'700',42,22,860);
+        jPill(g.watch,W/2,timeY+114,wfs,'700','#ffffff','rgba(14,90,40,.88)','rgba(74,222,128,.65)',52,14);
       }else{
         jCtx.fillStyle='#7dd3fc';jCtx.font='800 21px "Sora",sans-serif';
         jCtx.fillText('O N D E   A S S I S T I R',W/2,timeY+50);
-        jCtx.fillStyle='#fff';
-        var wfs2=jFit(g.watch,'700',30,19,940);
-        jCtx.font='700 '+wfs2+'px "Sora",sans-serif';
-        jCtx.fillText(g.watch,W/2,timeY+90);
+        var wfs2=jFit(g.watch,'700',30,19,860);
+        jPill(g.watch,W/2,timeY+80,wfs2,'700','#ffffff','rgba(14,90,40,.88)','rgba(74,222,128,.65)',40,11);
       }
     }
   }else{
@@ -2622,6 +2640,7 @@ function drawJogosCanvas(){
   /* rodapé / CTA */
   var comp=(jCompanyEl.value||'Sua Empresa').toUpperCase();
   var waY=H-(isStory?150:110);
+
   jCtx.fillStyle='#fff';jCtx.font='700 '+(isStory?46:34)+'px "Sora",sans-serif';
   jCtx.fillText('Assista AO VIVO aqui na',W/2,waY-(isStory?150:70));
   var cs2=jFit(comp,'800',isStory?92:68,40,940);
