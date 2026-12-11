@@ -526,6 +526,13 @@ footer{border-top:1px solid rgba(96,150,255,.16)}
 .gal-light .gal-actions{justify-content:center}
 .gal-light .gal-actions .btn{flex:none;min-width:150px}
 @media(max-width:560px){.gal-grid{grid-template-columns:1fr 1fr;gap:11px}.gal-info{padding:11px}.gal-info h3{font-size:14px}.gal-actions{flex-direction:column}}
+
+/* PC x celular: no PC a prévia fica em cima, fixa ao lado; no celular continua embaixo */
+@media(min-width:761px){
+  .preview-box{position:sticky;top:74px;display:flex;flex-direction:column;gap:12px}
+  .preview-box>*{order:2}
+  .preview-box>.bprev-wrap,.preview-box>div:has(.jprev),.preview-box>div:has(.pprev){order:1}
+}
 </style>
 </head>
 <body>
