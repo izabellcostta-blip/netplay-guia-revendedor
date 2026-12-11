@@ -737,6 +737,10 @@ def jogos():
         (r"apple\s*tv", "Apple TV+"), (r"netflix", "Netflix"),
         (r"onefootball", "OneFootball"), (r"youtube", "YouTube"),
         (r"n\s*sports|nsports", "N Sports"), (r"xsports", "XSports"),
+        (r"sportynet", "SportyNet"), (r"cnn\s*esportes", "CNN Esportes"),
+        (r"jovem\s*pan", "Jovem Pan Esportes"), (r"rom[aá]rio\s*tv", "Romário TV"),
+        (r"canal\s*gol", "Canal GOL Brasil"), (r"link\s*alviverde", "Link Alviverde"),
+        (r"itatiaia", "Itatiaia Esporte"), (r"german\s*football", "German Football"),
         (r"tv\s*brasil", "TV Brasil"), (r"cultura", "TV Cultura"),
         (r"dazn", "DAZN"), (r"nosso\s*futebol", "Nosso Futebol"),
         (r"\btve\b", "TVE"), (r"fcf\s*tv", "FCF TV"),
@@ -821,14 +825,14 @@ def jogos():
         ("libertadores", "Globo, ESPN, Disney+ e Paramount+"),
         ("sul-americana", "SBT, ESPN, Disney+ e Paramount+"),
         ("sudamericana", "SBT, ESPN, Disney+ e Paramount+"),
-        ("premier league", "ESPN e Disney+"), ("la liga", "ESPN e Disney+"),
+        ("premier league", "ESPN e Disney+"), ("la liga", "ESPN, Disney+ e CazéTV"),
         ("serie a", "ESPN e Disney+"), ("italiano", "ESPN e Disney+"),
-        ("bundesliga", "CazéTV, sportv e OneFootball"),
-        ("ligue 1", "CazéTV e Disney+"), ("português", "ESPN e Disney+"),
+        ("bundesliga", "sportv, SportyNet e OneFootball"),
+        ("ligue 1", "CazéTV, Disney+ e CNN Esportes"), ("português", "ESPN e Disney+"),
         ("holandês", "Disney+"), ("eredivisie", "Disney+"),
         ("argentino", "ESPN e Disney+"), ("mexicano", "Disney+"),
-        ("saudi", "Canal GOAT e BandSports"), ("arábia", "Canal GOAT e BandSports"),
-        ("arabia", "Canal GOAT e BandSports"), ("mls", "Apple TV+"),
+        ("saudi", "Canal GOAT, BandSports e XSports"), ("arábia", "Canal GOAT, BandSports e XSports"),
+        ("arabia", "Canal GOAT, BandSports e XSports"), ("mls", "Apple TV+"),
         ("nba", "ESPN, Disney+ e Prime Video"),
         ("intercontinental", "Globo, sportv, Globoplay, ge TV e CazéTV"),
         ("mundial de clubes", "Globo, sportv, Globoplay, ge TV e CazéTV"),
@@ -858,8 +862,10 @@ def jogos():
             return ""
         if "frauen" in l or "feminino" in l and "bundesliga" in l:
             return "DAZN" if "bundesliga" in l else ""
-        if "2. bundesliga" in l or "3. liga" in l:
-            return ""
+        if "2. bundesliga" in l:
+            return "OneFootball, Jovem Pan Esportes e Romário TV"
+        if "3. liga" in l:
+            return "OneFootball e German Football"
         if ("série c" in l or "serie c" in l or "série d" in l or "serie d" in l) \
                 and not (p in ("brasil", "brazil") or "brasil" in l or "brazilian" in l):
             return ""
@@ -875,7 +881,7 @@ def jogos():
         # mesclagem com outra fonte que confirme o país completa depois.
         if "premier league" in l:
             if "saudi" in l or "arábia" in p or "arabia" in p:
-                return "Canal GOAT e BandSports" if "women" not in l else ""
+                return "Canal GOAT, BandSports e XSports" if "women" not in l else ""
             if "women" in l:
                 return ""
             if "english" in l or p in ("inglaterra", "england"):
@@ -968,8 +974,7 @@ def jogos():
         if quando is not None:
             item["hora"] = quando.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         _liga_low = (item.get("liga") or "").lower()
-        if "2. bundesliga" in _liga_low or (
-                any(k in _liga_low for k in ("u17", "u18", "u20", "u21", "u23",
+        if (any(k in _liga_low for k in ("u17", "u18", "u20", "u21", "u23",
                                              "premier league 2", "primavera"))
                 and "supercopa" not in _liga_low):
             item["onde_assistir"] = ""  # canal da fonte é de outro país/categoria
@@ -989,9 +994,8 @@ def jogos():
             outro = parse_hora(atual.get("hora"))
             if quando and outro and abs((quando - outro).total_seconds()) > 3 * 3600:
                 continue
-            if "2. bundesliga" not in (atual.get("liga") or "").lower():
-                atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
-                                                      item.get("onde_assistir") or "")
+            atual["onde_assistir"] = junta_canais(atual.get("onde_assistir") or "",
+                                                  item.get("onde_assistir") or "")
             # Escudo completa de outra fonte, do lado certo do time mesmo
             # quando a fonte inverteu mando de campo.
             invertido = (mesmo_time(atual["casa"], item["fora"])
