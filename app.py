@@ -165,6 +165,31 @@ def fetch_json(url, tentativas=2, timeout=12):
 def index():
     return render_template("index.html")
 
+# ===== Banners de Divulgação (artes prontas azul neon, sem número/preço) =====
+# Servidas pelo próprio app, atrás do login (a rota não é pública nem
+# /static/, então o exigir_login protege). Lista fechada de arquivos.
+BANNERS_DIVULGACAO = {
+    "entretenimento-natal.jpg": "netplay-entretenimento-natal.jpg",
+    "series-inesqueciveis.jpg": "netplay-series-inesqueciveis.jpg",
+    "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
+    "tabela-de-jogos-modelo.jpg": "netplay-tabela-de-jogos-modelo.jpg",
+}
+
+@app.route("/banners/<nome>")
+def banner_divulgacao(nome):
+    download_name = BANNERS_DIVULGACAO.get(nome)
+    if not download_name:
+        abort(404)
+    path = os.path.join(os.path.dirname(__file__), "static", "banners", nome)
+    if not os.path.isfile(path):
+        abort(404)
+    baixar = request.args.get("download") == "1"
+    resp = send_file(path, mimetype="image/jpeg", as_attachment=baixar,
+                     download_name=download_name, max_age=86400)
+    resp.headers["Cache-Control"] = "private, max-age=86400"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
 @app.route("/netplay-tv.apk")
 def download_apk():
     path=os.path.join(os.path.dirname(__file__),"netplay-tv.apk")
