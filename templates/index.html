@@ -2021,13 +2021,14 @@ function watchForLeague(league,country){
   if(l.indexOf('supercopa')>-1&&!(pais==='brasil'||pais==='brazil'||l.indexOf('brasil')>-1))return '';
   if(/u17|u18|u20|u21|u23|premier league 2|primavera/.test(l))return '';
   if(l.indexOf('frauen-bundesliga')>-1)return 'DAZN';
-  if(l.indexOf('2. bundesliga')>-1||l.indexOf('bundesliga 2')>-1||l.indexOf('3. liga')>-1)return '';
+  if(l.indexOf('2. bundesliga')>-1||l.indexOf('bundesliga 2')>-1)return 'OneFootball, Jovem Pan Esportes e Romário TV';
+  if(l.indexOf('3. liga')>-1)return 'OneFootball e German Football';
   if((l.indexOf('série c')>-1||l.indexOf('serie c')>-1||l.indexOf('série d')>-1||l.indexOf('serie d')>-1)&&!(pais==='brasil'||pais==='brazil'||l.indexOf('brasil')>-1||l.indexOf('brazilian')>-1))return '';
   if(l.indexOf('northern premier')>-1||l.indexOf('southern league')>-1||l.indexOf('isthmian')>-1)return '';
   /* Nome de liga repetido em varios paises nao herda canal de outro pais:
      Premier League de Botsuana/Egito nao e a inglesa (Iza, 2026-12-10). */
   if(l.indexOf('premier league')>-1){
-    if(l.indexOf('saudi')>-1||pais.indexOf('arábia')>-1||pais.indexOf('arabia')>-1)return l.indexOf('women')>-1?'':'Canal GOAT e BandSports';
+    if(l.indexOf('saudi')>-1||pais.indexOf('arábia')>-1||pais.indexOf('arabia')>-1)return l.indexOf('women')>-1?'':'Canal GOAT, BandSports e XSports';
     if(l.indexOf('women')>-1)return '';
     return (l.indexOf('english premier league')>-1||pais==='inglaterra'||pais==='england')?'ESPN e Disney+':'';
   }
@@ -2071,10 +2072,10 @@ function watchForLeague(league,country){
   if(l.indexOf('brasileirão')>-1||l.indexOf('brasileirao')>-1)return 'Globo, Premiere, sportv e Prime Video';
   if(l.indexOf('paulista')>-1||l.indexOf('paulistão')>-1)return 'Record, CazéTV e HBO Max';
   if(l.indexOf('carioca')>-1)return 'Band, sportv e Premiere';
-  if(l.indexOf('la liga')>-1)return 'ESPN e Disney+';
+  if(l.indexOf('la liga')>-1)return 'ESPN, Disney+ e CazéTV';
   if(l.indexOf('italiano')>-1)return 'ESPN e Disney+';
-  if(l.indexOf('bundesliga')>-1)return 'CazéTV, sportv e OneFootball';
-  if(l.indexOf('ligue 1')>-1||l.indexOf('francês')>-1||l.indexOf('frances')>-1)return 'CazéTV e Disney+';
+  if(l.indexOf('bundesliga')>-1)return 'sportv, SportyNet e OneFootball';
+  if(l.indexOf('ligue 1')>-1||l.indexOf('francês')>-1||l.indexOf('frances')>-1)return 'CazéTV, Disney+ e CNN Esportes';
   if(l.indexOf('português')>-1||l.indexOf('portugues')>-1)return 'ESPN e Disney+';
   if(l.indexOf('holandês')>-1||l.indexOf('holandes')>-1||l.indexOf('eredivisie')>-1)return 'Disney+';
   if(l.indexOf('league one')>-1)return 'ESPN 4 e Disney+';
@@ -2085,7 +2086,7 @@ function watchForLeague(league,country){
   if(l.indexOf('mexicano')>-1)return 'Disney+';
   if(l.indexOf('chileno')>-1||l.indexOf('colombiano')>-1||l.indexOf('peruano')>-1)return 'Disney+';
   if(l.indexOf('sul-africano')>-1||l.indexOf('indiano')>-1)return 'Disney+';
-  if(l.indexOf('saudi')>-1||l.indexOf('arábia')>-1||l.indexOf('arabia')>-1)return l.indexOf('women')>-1?'':'Canal GOAT e BandSports';
+  if(l.indexOf('saudi')>-1||l.indexOf('arábia')>-1||l.indexOf('arabia')>-1)return l.indexOf('women')>-1?'':'Canal GOAT, BandSports e XSports';
   if(l.indexOf('japonês')>-1||l.indexOf('japones')>-1||l.indexOf('japão')>-1)return 'Disney+';
   if(l.indexOf(' mls ')>-1)return 'Apple TV';
   if(l.indexOf('feminino')>-1||l.indexOf('liga f')>-1||l.indexOf('women')>-1)return '';
