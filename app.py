@@ -231,9 +231,7 @@ def download_apk():
 
 @app.route("/netplay-tv-pc.exe")
 def download_pc_exe():
-    path=os.path.join(os.path.dirname(__file__),"netplay-tv-pc.exe")
-    if not os.path.isfile(path): abort(404)
-    return send_file(path,mimetype="application/vnd.microsoft.portable-executable",as_attachment=True,download_name="NetPlayTV-Setup.exe")
+    return redirect("https://github.com/izabellcostta-blip/netplay-guia-revendedor/releases/download/pc-v1/NetPlayTV-Setup.exe")
 
 @app.route("/health")
 def health():
