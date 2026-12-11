@@ -173,6 +173,8 @@ BANNERS_DIVULGACAO = {
     "series-inesqueciveis.jpg": "netplay-series-inesqueciveis.jpg",
     "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
     "tabela-de-jogos-modelo.jpg": "netplay-tabela-de-jogos-modelo.jpg",
+    "em-um-so-lugar-streamings.jpg": "netplay-em-um-so-lugar-streamings.jpg",
+    "todos-os-streamings.jpg": "netplay-todos-os-streamings.jpg",
 }
 
 @app.route("/banners/<nome>")
