@@ -196,16 +196,25 @@ def banner_divulgacao(nome):
     resp.headers["X-Content-Type-Options"] = "nosniff"
     return resp
 
-@app.route("/fundo-banner.jpg")
-def fundo_banner():
+def _servir_fundo_banner(nome):
     # Fundo oficial dos geradores, atrás do login (exigir_login protege).
-    path = os.path.join(os.path.dirname(__file__), "static", "fundo-banner.jpg")
+    path = os.path.join(os.path.dirname(__file__), "static", nome)
     if not os.path.isfile(path):
         abort(404)
     resp = send_file(path, mimetype="image/jpeg", max_age=86400)
     resp.headers["Cache-Control"] = "private, max-age=86400"
     resp.headers["X-Content-Type-Options"] = "nosniff"
     return resp
+
+@app.route("/fundo-banner.jpg")
+def fundo_banner():
+    # Quadrado 1:1
+    return _servir_fundo_banner("fundo-banner.jpg")
+
+@app.route("/fundo-banner-story.jpg")
+def fundo_banner_story():
+    # Story 9:16 aprovado por Iza em 2026-12-10 23:28
+    return _servir_fundo_banner("fundo-banner-story.jpg")
 
 @app.route("/netplay-tv.apk")
 def download_apk():
