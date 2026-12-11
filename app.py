@@ -229,6 +229,12 @@ def download_apk():
     if not os.path.isfile(path): abort(404)
     return send_file(path,mimetype="application/vnd.android.package-archive",as_attachment=True,download_name="netplay-tv.apk")
 
+@app.route("/netplay-tv-pc.exe")
+def download_pc_exe():
+    path=os.path.join(os.path.dirname(__file__),"netplay-tv-pc.exe")
+    if not os.path.isfile(path): abort(404)
+    return send_file(path,mimetype="application/vnd.microsoft.portable-executable",as_attachment=True,download_name="NetPlayTV-Setup.exe")
+
 @app.route("/health")
 def health():
     return {"ok": True, "app": "NETPLAY TV BR - Guia do Revendedor"}
