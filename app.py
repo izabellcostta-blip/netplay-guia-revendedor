@@ -172,9 +172,12 @@ BANNERS_DIVULGACAO = {
     "entretenimento-natal.jpg": "netplay-entretenimento-natal.jpg",
     "series-inesqueciveis.jpg": "netplay-series-inesqueciveis.jpg",
     "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
-    "tabela-de-jogos-modelo.jpg": "netplay-tabela-de-jogos-modelo.jpg",
     "em-um-so-lugar-streamings.jpg": "netplay-em-um-so-lugar-streamings.jpg",
     "todos-os-streamings.jpg": "netplay-todos-os-streamings.jpg",
+    "natal-melhor-presente.jpg": "netplay-natal-melhor-presente.jpg",
+    "poderoso-servidor.jpg": "netplay-poderoso-servidor.jpg",
+    "faca-sua-escolha.jpg": "netplay-faca-sua-escolha.jpg",
+    "mais-telas.jpg": "netplay-mais-telas.jpg",
 }
 
 @app.route("/banners/<nome>")
@@ -188,6 +191,17 @@ def banner_divulgacao(nome):
     baixar = request.args.get("download") == "1"
     resp = send_file(path, mimetype="image/jpeg", as_attachment=baixar,
                      download_name=download_name, max_age=86400)
+    resp.headers["Cache-Control"] = "private, max-age=86400"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+@app.route("/fundo-banner.jpg")
+def fundo_banner():
+    # Fundo oficial dos geradores, atrás do login (exigir_login protege).
+    path = os.path.join(os.path.dirname(__file__), "static", "fundo-banner.jpg")
+    if not os.path.isfile(path):
+        abort(404)
+    resp = send_file(path, mimetype="image/jpeg", max_age=86400)
     resp.headers["Cache-Control"] = "private, max-age=86400"
     resp.headers["X-Content-Type-Options"] = "nosniff"
     return resp
