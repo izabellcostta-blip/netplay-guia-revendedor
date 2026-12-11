@@ -1346,9 +1346,9 @@ function hexA(hex,al){
   return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+al+')';
 }
 function customBgColors(hex){return {a:shadeHex(hex,.8),b:shadeHex(hex,.22),glow:hex};}
-var fundoBannerImg=new Image();fundoBannerImg.src='/fundo-banner.jpg';
+var fundoBannerImg=new Image();fundoBannerImg.src='/fundo-banner.jpg?v=2';
 function bgCss(c,acc,useImg){
-  if(useImg){var gg=acc||c.glow;return 'radial-gradient(90% 60% at 50% 0%,'+hexA(gg,.16)+' 0%,rgba(0,0,0,0) 55%),linear-gradient(rgba(2,8,24,.18),rgba(2,8,24,.30)),url(/fundo-banner.jpg) center/cover no-repeat';}
+  if(useImg){var gg=acc||c.glow;return 'radial-gradient(90% 60% at 50% 0%,'+hexA(gg,.16)+' 0%,rgba(0,0,0,0) 55%),url(/fundo-banner.jpg?v=2) center/cover no-repeat';}
   /* Prévia: fundo azul neon cinematográfico da arte "Seu Momento Cinema"
      (Iza, 2026-12-10 23:03): azul-marinho profundo, glow volumétrico nas
      laterais, feixes de luz neon diagonais, névoa embaixo e profundidade.
