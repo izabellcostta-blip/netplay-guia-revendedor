@@ -384,6 +384,79 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
+# Lançamentos recentes conferidos manualmente (2026-12-12): entram na
+# frente de /api/lancamentos e são encontráveis em /api/buscar pelo
+# título em português, com capa e sinopse em português. Só fonte de
+# dados; atualizar esta lista na rotina diária das 7h.
+_LANCAMENTOS_RECENTES = {
+    "filme": [
+        {"titulo": "Bolão da Firma", "ano": "2026",
+         "capa": "https://br.web.img2.acsta.net/r_1280_720/img/22/9c/229c30e85bba0afaaa2d3821c770229b.jpg",
+         "fundo": "https://br.web.img2.acsta.net/r_1280_720/img/22/9c/229c30e85bba0afaaa2d3821c770229b.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Seis colegas de uma empresa de colchões, cansados do chefe autoritário, fazem juntos um bolão da loteria e acertam todos os números. A alegria dura pouco: o bilhete premiado some dentro da firma e começa uma confusão cheia de desconfiança e humor.",
+         "lancamento": "2026-12-11", "aliases": ["bolao da firma"]},
+        {"titulo": "Dia Ruim", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt37593192/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37593192/img",
+         "imdb_id": "tt37593192", "tipo": "movie",
+         "sinopse": "Joy, uma mãe solo, só quer cumprir a promessa de assistir ao jogo de futebol da filha. Mas o dia desanda de vez: carro guinchado, confusão numa consulta médica e até suspeita de assalto a banco por causa de 30 dólares.",
+         "lancamento": "2026-12-11", "aliases": ["bad day", "dia ruim"]},
+        {"titulo": "Em Ondas", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt27672817/img",
+         "fundo": "https://images.metahub.space/background/medium/tt27672817/img",
+         "imdb_id": "tt27672817", "tipo": "movie",
+         "sinopse": "Animação baseada em história real: AJ, um jovem tímido que ama desenhar e andar de skate, se apaixona por Kristen, surfista apaixonada pelo mar. Entre ondas, amigos e memórias, os dois vivem um amor que muda suas vidas para sempre.",
+         "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
+    ],
+    "serie": [
+        {"titulo": "O Espetáculo Vai Começar", "ano": "2026",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
+         "imdb_id": "tt35685457", "tipo": "series",
+         "sinopse": "Amigos de origem humilde agarram a chance de brilhar no mundo do entretenimento coreano dos anos 1970, lutando para transformar esforço e talento em sucesso.",
+         "lancamento": "2026-12-11", "aliases": ["tantara", "o espetaculo vai comecar"]},
+        {"titulo": "Rauls", "ano": "2026",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/656/1640328.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/656/1640328.jpg",
+         "imdb_id": "tt52075430", "tipo": "series",
+         "sinopse": "Cansado de viver sem dinheiro e afundado nas dívidas da família, Gabriel se deixa seduzir pelos amigos golpistas, que aplicam golpes online e vivem no luxo.",
+         "lancamento": "2026-12-09", "aliases": ["rauls"]},
+    ],
+    "novela": [
+        {"titulo": "Ganhei um Amor de Natal", "ano": "2026",
+         "capa": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d6/Ganhei_um_Amor_de_Natal.jpeg/500px-Ganhei_um_Amor_de_Natal.jpeg",
+         "fundo": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d6/Ganhei_um_Amor_de_Natal.jpeg/500px-Ganhei_um_Amor_de_Natal.jpeg",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "Beatriz, executiva workaholic, descobre a traição do noivo às vésperas do Natal e se refugia na pousada da avó. No clima natalino, ela repensa a própria vida e descobre que o amor pode aparecer quando menos se espera.",
+         "lancamento": "2026-12-01", "aliases": ["ganhei um amor de natal"]},
+    ],
+}
+
+def _norm_titulo(txt):
+    import unicodedata
+    t = unicodedata.normalize("NFD", txt or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+def _recentes_do_tipo(tipo):
+    chave = {"série": "serie", "series": "serie", "tv": "serie",
+             "novelas": "novela"}.get(tipo, tipo)
+    return [dict(it) for it in _LANCAMENTOS_RECENTES.get(chave, [])]
+
+def _recentes_busca(tipo, q):
+    qn = _norm_titulo(q)
+    if not qn:
+        return []
+    out = []
+    for it in _recentes_do_tipo(tipo):
+        nomes = [_norm_titulo(it["titulo"])] + [_norm_titulo(a) for a in it.get("aliases", [])]
+        if any(qn in n or n in qn for n in nomes):
+            out.append(it)
+    return out
+
+def _sem_aliases(itens):
+    return [{k: v for k, v in it.items() if k != "aliases"} for it in itens]
+
 @app.route("/api/buscar")
 def buscar():
     """Busca mundial de filme/série/novela: capa, ano e sinopse.
@@ -413,6 +486,16 @@ def buscar():
         resultados = _mescla_conteudo(complemento, principal, q)
     else:
         resultados = _mescla_conteudo(principal, complemento, q)
+    # Lançamentos recentes manuais na frente (título PT, capa e
+    # sinopse em português), sem duplicar o mesmo título/IMDb.
+    recentes = _recentes_busca(tipo, q)
+    if recentes:
+        chaves = {(_norm_titulo(it["titulo"]), it["ano"]) for it in recentes}
+        ids = {it["imdb_id"] for it in recentes if it["imdb_id"]}
+        resultados = _sem_aliases(recentes) + [
+            it for it in resultados
+            if (_norm_titulo(it["titulo"]), it["ano"]) not in chaves
+            and it.get("imdb_id") not in ids]
     resp = jsonify({"resultados": resultados[:20], "fonte": "cinemeta+tvmaze" if complemento else "cinemeta"})
     resp.headers["Cache-Control"] = "no-store"
     return resp
@@ -424,6 +507,17 @@ def detalhes():
     titulo = (request.args.get("titulo") or "").strip()
     if not imdb_id and not titulo:
         return jsonify({})
+    # Lançamento recente manual: devolve capa/sinopse PT já conferidas.
+    tipo_req = (request.args.get("tipo") or "").lower()
+    for chave_tipo in (tipo_req, "filme", "serie", "novela"):
+        for it in _recentes_do_tipo(chave_tipo):
+            if (imdb_id and it["imdb_id"] == imdb_id) or \
+               (titulo and _norm_titulo(titulo) in
+                    [_norm_titulo(it["titulo"])] +
+                    [_norm_titulo(a) for a in it.get("aliases", [])]):
+                return jsonify({"titulo": it["titulo"], "ano": it["ano"],
+                                "capa": it["capa"], "fundo": it["fundo"],
+                                "sinopse": it["sinopse"], "generos": []})
     meta = {}
     if imdb_id:
         try:
@@ -633,8 +727,17 @@ def lancamentos():
     chave = "serie" if tipo == "série" else tipo
     hoje = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=-3))).date()
+    recentes = _sem_aliases(_recentes_do_tipo(chave))
+    def _com_recentes(grade):
+        chaves = {(_norm_titulo(it["titulo"]), it["ano"]) for it in recentes}
+        ids = {it["imdb_id"] for it in recentes if it["imdb_id"]}
+        resto = [it for it in grade
+                 if (_norm_titulo(it["titulo"]), it["ano"]) not in chaves
+                 and it.get("imdb_id") not in ids]
+        return (recentes + resto)[:10]
     try:
         grade, fonte = _grade_top10(chave, hoje)
+        grade = _com_recentes(grade)
         _top10_cache_salvar(chave, {"data": hoje.isoformat(),
                                     "resultados": grade, "fonte": fonte})
         resp = jsonify({"resultados": grade, "fonte": fonte,
@@ -642,12 +745,12 @@ def lancamentos():
     except Exception:
         cache = _top10_cache_ler(chave)
         if cache and cache.get("resultados"):
-            resp = jsonify({"resultados": cache["resultados"][:10],
+            resp = jsonify({"resultados": _com_recentes(cache["resultados"]),
                             "fonte": (cache.get("fonte") or "cache") + "+cache",
                             "data": cache.get("data") or "",
                             "atualizado": cache.get("data") == hoje.isoformat()})
         elif _TOP10_SEMENTE.get(chave):
-            resp = jsonify({"resultados": _TOP10_SEMENTE[chave][:10],
+            resp = jsonify({"resultados": _com_recentes(_TOP10_SEMENTE[chave]),
                             "fonte": "semente", "data": "",
                             "atualizado": False})
         else:
