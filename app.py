@@ -748,6 +748,7 @@ def jogos():
         (r"canal\s*gol", "Canal GOL Brasil"), (r"link\s*alviverde", "Link Alviverde"),
         (r"itatiaia", "Itatiaia Esporte"), (r"german\s*football", "German Football"),
         (r"tv\s*brasil", "TV Brasil"), (r"cultura", "TV Cultura"),
+        (r"93\s*sports", "93 Sports"),
         (r"dazn", "DAZN"), (r"nosso\s*futebol", "Nosso Futebol"),
         (r"\btve\b", "TVE"), (r"fcf\s*tv", "FCF TV"),
         (r"verdes\s*mares", "TV Verdes Mares"), (r"anhanguera", "TV Anhanguera"),
@@ -805,6 +806,8 @@ def jogos():
 
     onde_map = [
         # Feminino brasileiro primeiro, antes de qualquer regra genérica.
+        ("copinha feminina", "TV Brasil, Record News e CazéTV"),
+        ("copinha f", "TV Brasil, Record News e CazéTV"),
         ("paulistão feminino", "sportv, Record News, HBO Max e CazéTV"),
         ("paulista feminino", "sportv, Record News, HBO Max e CazéTV"),
         ("paulistão f", "sportv, Record News, HBO Max e CazéTV"),
@@ -836,7 +839,8 @@ def jogos():
         ("bundesliga", "sportv, SportyNet e OneFootball"),
         ("ligue 1", "CazéTV, Disney+ e CNN Esportes"), ("português", "ESPN e Disney+"),
         ("holandês", "Disney+"), ("eredivisie", "Disney+"),
-        ("argentino", "ESPN e Disney+"), ("mexicano", "Disney+"),
+        ("argentino", "ESPN e Disney+"), ("argentine lpf", "ESPN e Disney+"),
+        ("liga profesional argentina", "ESPN e Disney+"), ("mexicano", "Disney+"),
         ("saudi", "Canal GOAT, BandSports e XSports"), ("arábia", "Canal GOAT, BandSports e XSports"),
         ("arabia", "Canal GOAT, BandSports e XSports"), ("mls", "Apple TV+"),
         ("nba", "ESPN, Disney+ e Prime Video"),
@@ -956,11 +960,13 @@ def jogos():
     def eh_feminino(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("casa") or "",
                                    item.get("fora") or ""]))
-        return bool(re.search(r"women|feminino|femenil|paulistao f\b|liga f\b|womens|ncaaw", txt))
+        return bool(re.search(r"women|feminino|feminina|femenil|paulistao f\b|liga f\b|womens|ncaaw", txt))
     _top = ["brasil", "brazil", "brasileir", "copa do brasil", "libertadores",
+            "intercontinental", "mundial de clubes",
             "sul-americana", "sudamericana", "feminino", "paulistao", "paulista",
             "carioca", "mineiro", "gaucho", "baiano", "pernambucano", "cearense",
-            "goiano", "paranaense", "catarinense", "europa league", "liga europa",
+            "goiano", "paranaense", "catarinense", "sergipano", "copinha",
+            "taca dos campeoes da america", "europa league", "liga europa",
             "conference", "champions league", "premier league", "la liga",
             "serie a", "bundesliga", "ligue 1", "primeira liga", "mls",
             "copa do mundo", "world cup", "selecao brasileira"]
@@ -1147,24 +1153,37 @@ def jogos():
             "onde_assistir": e.get("strTVStation") or "", "status": "",
         })
 
-    # Finais de base da CBF confirmadas (Iza, 2026-12-11): as fontes
-    # internacionais não listam a Supercopa Sub-20/Sub-17, então sem
-    # isto o Vasco nem aparecia para gerar banner. Tabela oficial CBF,
-    # transmissão sportv. Se uma fonte passar a listar, a deduplicação
-    # mescla e mantém um jogo só.
-    _finais_cbf = [
+    # Jogos brasileiros confirmados que as fontes internacionais não
+    # listam (ponto cego): finais de base da CBF (Iza, 2026-12-11 —
+    # sem isto o Vasco nem aparecia para gerar banner; tabela oficial
+    # CBF, transmissão sportv) e, na conferência de 2026-12-12, a
+    # final da Copinha Feminina (FPF: TV Brasil, Record News e
+    # CazéTV), a final do Sergipano Feminino (93 Sports no YouTube)
+    # e Cruzeiro x Flamengo Master (BandSports). Canal só o
+    # confirmado de cada competição. Se uma fonte passar a listar,
+    # a deduplicação mescla e mantém um jogo só.
+    _jogos_confirmados_br = [
         ("2026-12-11", "Vasco da Gama", "Atlético Mineiro",
-         "Supercopa do Brasil Sub-20", "2026-12-11T23:00:00Z"),
+         "Supercopa do Brasil Sub-20", "2026-12-11T23:00:00Z", "sportv"),
+        ("2026-12-12", "Falcon", "Juventude de Estância",
+         "Campeonato Sergipano Feminino", "2026-12-12T18:00:00Z",
+         "93 Sports e YouTube"),
+        ("2026-12-12", "Ferroviária", "Fluminense",
+         "Copinha Feminina", "2026-12-12T20:00:00Z",
+         "TV Brasil, Record News e CazéTV"),
+        ("2026-12-12", "Cruzeiro", "Flamengo",
+         "Taça dos Campeões da América Master", "2026-12-12T20:00:00Z",
+         "BandSports"),
         ("2026-12-15", "Corinthians", "Athletico Paranaense",
-         "Supercopa do Brasil Sub-17", "2026-12-15T23:00:00Z"),
+         "Supercopa do Brasil Sub-17", "2026-12-15T23:00:00Z", "sportv"),
     ]
-    for _dia_f, _casa_f, _fora_f, _liga_f, _hora_f in _finais_cbf:
+    for _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f in _jogos_confirmados_br:
         if _dia_f == dia:
             add_evento({
                 "casa": _casa_f, "fora": _fora_f, "liga": _liga_f,
                 "pais": "Brasil", "hora": _hora_f, "data": dia,
                 "escudo_casa": "", "escudo_fora": "",
-                "onde_assistir": "sportv", "status": "",
+                "onde_assistir": _canal_f, "status": "",
             })
 
     # Cascata de escudo (Iza, 2026-12-10): todo time com logo, nunca
