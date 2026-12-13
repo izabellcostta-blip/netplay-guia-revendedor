@@ -384,12 +384,24 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-12): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-13): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Em Nome de Outro", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt38973703/img",
+         "fundo": "https://images.metahub.space/background/medium/tt38973703/img",
+         "imdb_id": "tt38973703", "tipo": "movie",
+         "sinopse": "Na manhã da véspera de Natal, um homem entra numa delegacia e confessa ter matado duas pessoas, talvez três. A confissão se liga a um caso que parecia encerrado e a um crime impossível, abrindo um jogo de manipulação cheio de reviravoltas.",
+         "lancamento": "2026-12-11", "aliases": ["proxies", "en nombre de otro", "em nome de outro"]},
+        {"titulo": "Da Magia à Sedução 2", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt32588798/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32588798/img",
+         "imdb_id": "tt32588798", "tipo": "movie",
+         "sinopse": "Sally e Gillian Owens estão de volta. As irmãs bruxas precisam enfrentar a antiga maldição que ameaça a família, agora com uma nova geração envolvida nos segredos e feitiços das Owens.",
+         "lancamento": "2026-12-11", "aliases": ["practical magic 2", "da magia a seducao 2"]},
         {"titulo": "Bolão da Firma", "ano": "2026",
          "capa": "https://br.web.img2.acsta.net/r_1280_720/img/22/9c/229c30e85bba0afaaa2d3821c770229b.jpg",
          "fundo": "https://br.web.img2.acsta.net/r_1280_720/img/22/9c/229c30e85bba0afaaa2d3821c770229b.jpg",
@@ -410,6 +422,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Garfield", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt40476444/img",
+         "fundo": "https://images.metahub.space/background/medium/tt40476444/img",
+         "imdb_id": "tt40476444", "tipo": "series",
+         "sinopse": "O gato laranja mais preguiçoso e sarcástico dos quadrinhos está de volta em nova série animada. Garfield e Jon Arbuckle vivem agora na cidade grande, cercados de velhos conhecidos, novos personagens e muita lasanha.",
+         "lancamento": "2026-12-11", "aliases": ["garfield"]},
         {"titulo": "O Espetáculo Vai Começar", "ano": "2026",
          "capa": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
          "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
@@ -975,6 +993,13 @@ def jogos():
             return ""
         if "frauen" in l or "feminino" in l and "bundesliga" in l:
             return "DAZN" if "bundesliga" in l else ""
+        # Estadual feminino não herda canal do estadual masculino
+        # (ex.: Gaúcho Feminino não é Globo/sportv/Premiere do Gauchão
+        # masculino); só os femininos com canal próprio no mapa abaixo.
+        if ("feminino" in l or "feminina" in l) and not any(
+                k in l for k in ("paulista", "paulistão", "copinha",
+                                 "libertadores", "brasileir")):
+            return ""
         if "2. bundesliga" in l:
             return "OneFootball, Jovem Pan Esportes e Romário TV"
         if "3. liga" in l:
@@ -1277,6 +1302,9 @@ def jogos():
         ("2026-12-12", "Cruzeiro", "Flamengo",
          "Taça dos Campeões da América Master", "2026-12-12T20:00:00Z",
          "BandSports"),
+        ("2026-12-13", "Grêmio", "Internacional",
+         "Campeonato Gaúcho Feminino", "2026-12-13T13:00:00Z",
+         "YouTube"),
         ("2026-12-15", "Corinthians", "Athletico Paranaense",
          "Supercopa do Brasil Sub-17", "2026-12-15T23:00:00Z", "sportv"),
     ]
