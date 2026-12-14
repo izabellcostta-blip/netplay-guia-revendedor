@@ -384,12 +384,36 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-13): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-14): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Eu & Você na Toscana", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt36352591/img",
+         "fundo": "https://images.metahub.space/background/medium/tt36352591/img",
+         "imdb_id": "tt36352591", "tipo": "movie",
+         "sinopse": "Romance com Halle Bailey e Regé-Jean Page: uma jovem viaja para a Toscana e, entre vinhedos, família e encontros inesperados, descobre um amor que muda os planos da viagem e da vida dela.",
+         "lancamento": "2026-12-13", "aliases": ["you me & tuscany", "eu e voce na toscana", "eu & voce na toscana"]},
+        {"titulo": "Código Preto", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt30988739/img",
+         "fundo": "https://images.metahub.space/background/medium/tt30988739/img",
+         "imdb_id": "tt30988739", "tipo": "movie",
+         "sinopse": "Thriller de espionagem de Steven Soderbergh com Michael Fassbender e Cate Blanchett: um agente de inteligência precisa investigar um vazamento perigoso e descobre que a principal suspeita pode estar dentro da própria casa.",
+         "lancamento": "2026-12-13", "aliases": ["black bag", "codigo preto"]},
+        {"titulo": "Dia D", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt15047880/img",
+         "fundo": "https://images.metahub.space/background/medium/tt15047880/img",
+         "imdb_id": "tt15047880", "tipo": "movie",
+         "sinopse": "Ficção científica de Steven Spielberg com Emily Blunt: um evento inexplicável transmitido ao vivo pela TV mergulha o mundo numa crise global, enquanto segredos militares vêm à tona.",
+         "lancamento": "2026-12-12", "aliases": ["disclosure day", "dia d"]},
+        {"titulo": "O Convite", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt14173636/img",
+         "fundo": "https://images.metahub.space/background/medium/tt14173636/img",
+         "imdb_id": "tt14173636", "tipo": "movie",
+         "sinopse": "Comédia dirigida e estrelada por Olivia Wilde: um convite inesperado coloca um casal diante de situações constrangedoras e decisões que testam o relacionamento dos dois.",
+         "lancamento": "2026-12-12", "aliases": ["the invite", "o convite"]},
         {"titulo": "Em Nome de Outro", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt38973703/img",
          "fundo": "https://images.metahub.space/background/medium/tt38973703/img",
@@ -422,6 +446,18 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "CoComelon Lane", "ano": "2023",
+         "capa": "https://images.metahub.space/poster/small/tt15040002/img",
+         "fundo": "https://images.metahub.space/background/medium/tt15040002/img",
+         "imdb_id": "tt15040002", "tipo": "series",
+         "sinopse": "Nova temporada: JJ e os amigos vivem aventuras cheias de imaginação, aprendendo sobre sentimentos, amizade e os marcos da infância com músicas e histórias para os pequenos.",
+         "lancamento": "2026-12-14", "aliases": ["cocomelon lane"]},
+        {"titulo": "Cidade de Deus: A Luta Não Para", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt27535062/img",
+         "fundo": "https://images.metahub.space/background/medium/tt27535062/img",
+         "imdb_id": "tt27535062", "tipo": "series",
+         "sinopse": "Episódio final da 2ª temporada: duas décadas depois do filme, Buscapé e os moradores da Cidade de Deus seguem enfrentando a violência, o poder e as escolhas que marcam a comunidade.",
+         "lancamento": "2026-12-13", "aliases": ["city of god the fight rages on", "cidade de deus a luta nao para", "cidade de deus"]},
         {"titulo": "Garfield", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt40476444/img",
          "fundo": "https://images.metahub.space/background/medium/tt40476444/img",
@@ -442,6 +478,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-09", "aliases": ["rauls"]},
     ],
     "novela": [
+        {"titulo": "Yabani: Coração Selvagem", "ano": "2023",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/475/1188224.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/475/1188224.jpg",
+         "imdb_id": "tt28334633", "tipo": "series",
+         "sinopse": "2ª temporada da novela turca: sequestrado ainda criança e criado nas ruas, Ali volta para a família rica 17 anos depois como Yaman e precisa se reinventar entre dois mundos. As melhores novelas você acompanha aqui na Netplay TV.",
+         "lancamento": "2026-12-14", "aliases": ["yabani", "yabani coracao selvagem"]},
         {"titulo": "Ganhei um Amor de Natal", "ano": "2026",
          "capa": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d6/Ganhei_um_Amor_de_Natal.jpeg/500px-Ganhei_um_Amor_de_Natal.jpeg",
          "fundo": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d6/Ganhei_um_Amor_de_Natal.jpeg/500px-Ganhei_um_Amor_de_Natal.jpeg",
@@ -1088,7 +1130,7 @@ def jogos():
     def eh_feminino(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("casa") or "",
                                    item.get("fora") or ""]))
-        return bool(re.search(r"women|feminino|feminina|femenil|paulistao f\b|liga f\b|womens|ncaaw", txt))
+        return bool(re.search(r"women|feminino|feminina|femenil|frauen|paulistao f\b|liga f\b|womens|ncaaw", txt))
     _top = ["brasil", "brazil", "brasileir", "copa do brasil", "libertadores",
             "intercontinental", "mundial de clubes",
             "sul-americana", "sudamericana", "feminino", "paulistao", "paulista",
@@ -1305,6 +1347,9 @@ def jogos():
         ("2026-12-13", "Grêmio", "Internacional",
          "Campeonato Gaúcho Feminino", "2026-12-13T13:00:00Z",
          "YouTube"),
+        ("2026-12-14", "Sport Recife", "CRB",
+         "Copa Maria Bonita Feminino", "2026-12-14T18:45:00Z",
+         "Globo, Canal GOL Brasil, Canal GOAT e YouTube"),
         ("2026-12-15", "Corinthians", "Athletico Paranaense",
          "Supercopa do Brasil Sub-17", "2026-12-15T23:00:00Z", "sportv"),
     ]
@@ -1316,6 +1361,20 @@ def jogos():
                 "escudo_casa": "", "escudo_fora": "",
                 "onde_assistir": _canal_f, "status": "",
             })
+
+
+    _canal_exato_dia = {
+        ("2026-12-14", "atalanta", "genoa"): "SportyNet e Disney+",
+        ("2026-12-14", "juventus", "monza"): "CazéTV e Disney+",
+        ("2026-12-14", "espanyol", "celta"): "CazéTV",
+        ("2026-12-14", "benfica", "braga"): "ESPN 4 e Disney+",
+        ("2026-12-14", "gaziantep", "besiktas"): "Disney+",
+        ("2026-12-14", "hull", "tottenham"): "ESPN e Disney+",
+    }
+    for item in eventos:
+        for (_d, _a, _b), _canal in _canal_exato_dia.items():
+            if _d == dia and _a in sem_acento(item["casa"]) and _b in sem_acento(item["fora"]):
+                item["onde_assistir"] = _canal
 
     # Cascata de escudo (Iza, 2026-12-10): todo time com logo, nunca
     # círculo vazio. O que as fontes do dia não trouxeram, busca no
