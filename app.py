@@ -384,12 +384,66 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-15): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-16): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Vingadores: Doutor Destino", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt21357150/img",
+         "fundo": "https://images.metahub.space/background/medium/tt21357150/img",
+         "imdb_id": "tt21357150", "tipo": "movie",
+         "sinopse": "Heróis de três universos entram em rota de colisão: Vingadores, wakandanos, Quarteto Fantástico e X-Men enfrentam Victor von Doom, o Doutor Destino, numa ameaça que pode extinguir realidades inteiras.",
+         "lancamento": "2026-12-16", "aliases": ["avengers doomsday", "vingadores doutor destino"]},
+        {"titulo": "Os Crentes", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/medium/tt51547785/img",
+         "fundo": "https://images.metahub.space/background/medium/tt51547785/img",
+         "imdb_id": "tt51547785", "tipo": "movie",
+         "sinopse": "Especial brasileiro de comédia: Rebeca e Beto acabam de se mudar e planejam uma noite romântica na casa nova, mas ele marca a primeira reunião da célula da igreja para a mesma noite, sem avisar. Começa a confusão.",
+         "lancamento": "2026-12-16", "aliases": ["the faithful gathering", "os crentes"]},
+        {"titulo": "Uma Pitada de Açúcar", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt38884617/img",
+         "fundo": "https://images.metahub.space/background/medium/tt38884617/img",
+         "imdb_id": "tt38884617", "tipo": "movie",
+         "sinopse": "Drama com Taraji P. Henson inspirado na história real de Lenore Lindsey: a dona de uma confeitaria em Chicago faz uma descoberta surpreendente sobre um cliente fiel e passa a curar antigas feridas e recuperar o tempo perdido.",
+         "lancamento": "2026-12-16", "aliases": ["give me some sugah", "uma pitada de acucar"]},
+        {"titulo": "Outro Fiasco de Férias", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt45862036/img",
+         "fundo": "https://images.metahub.space/background/medium/tt45862036/img",
+         "imdb_id": "tt45862036", "tipo": "movie",
+         "sinopse": "Comédia sul-africana: ao ver o novo parceiro da ex-mulher conquistando seus filhos, Joseph leva a esposa grávida num plano caótico para invadir as férias da família e atrapalhar tudo.",
+         "lancamento": "2026-12-16", "aliases": ["another disaster holiday", "outro fiasco de ferias"]},
+        {"titulo": "Confissões de um Xamã", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt44632295/img",
+         "fundo": "https://images.metahub.space/background/medium/tt44632295/img",
+         "imdb_id": "tt44632295", "tipo": "movie",
+         "sinopse": "Um xamã abre o coração e revela os segredos, os rituais e as contradições da própria vida, numa jornada de confissões que mistura espiritualidade, passado e redenção.",
+         "lancamento": "2026-12-16", "aliases": ["confessions of a shaman", "confissoes de um xama"]},
+        {"titulo": "Um Envolvimento Fatal: A História de Pamela Smart", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt51547873/img",
+         "fundo": "https://images.metahub.space/background/medium/tt51547873/img",
+         "imdb_id": "tt51547873", "tipo": "movie",
+         "sinopse": "Documentário sobre o caso Pamela Smart: o assassinato do marido, o envolvimento com um aluno e o julgamento que virou fenômeno de mídia nos Estados Unidos, revisitados com novos relatos.",
+         "lancamento": "2026-12-16", "aliases": ["a deadly affair the pamela smart story", "um envolvimento fatal", "pamela smart"]},
+        {"titulo": "A Estrela de Belém", "ano": "2017",
+         "capa": "https://images.metahub.space/poster/small/tt4587656/img",
+         "fundo": "https://images.metahub.space/background/medium/tt4587656/img",
+         "imdb_id": "tt4587656", "tipo": "movie",
+         "sinopse": "Animação natalina: o burrinho Bo foge do moinho e, ao lado da ovelha Ruth e da pomba Dave, segue a estrela e vira herói da primeira noite de Natal.",
+         "lancamento": "2026-12-16", "aliases": ["the star", "a estrela de belem"]},
+        {"titulo": "A Mansão Savage", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt31349852/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31349852/img",
+         "imdb_id": "tt31349852", "tipo": "movie",
+         "sinopse": "Comédia de época: uma família aristocrática endividada tenta manter as aparências na mansão dos Savage enquanto criados, visitas e segredos transformam a casa num caos.",
+         "lancamento": "2026-12-16", "aliases": ["savage house", "a mansao savage"]},
+        {"titulo": "Uma Sexta-Feira Mais Louca Ainda", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt31956415/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31956415/img",
+         "imdb_id": "tt31956415", "tipo": "movie",
+         "sinopse": "Tess e Anna estão de volta: anos depois da troca de corpos, mãe e filha enfrentam uma nova confusão de identidades, agora com uma nova geração da família no meio.",
+         "lancamento": "2026-12-16", "aliases": ["freakier friday", "uma sexta feira mais louca ainda"]},
         {"titulo": "Os Campeões", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt39385923/img",
          "fundo": "https://images.metahub.space/background/medium/tt39385923/img",
@@ -476,6 +530,48 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "O Ringue", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt28288478/img",
+         "fundo": "https://images.metahub.space/background/medium/tt28288478/img",
+         "imdb_id": "tt28288478", "tipo": "series",
+         "sinopse": "2ª temporada da série francesa de MMA: um jovem lutador tenta subir no mundo das lutas mistas entre treinos brutais, rivalidades e a pressão de provar seu valor no ringue.",
+         "lancamento": "2026-12-16", "aliases": ["the cage", "la cage", "o ringue"]},
+        {"titulo": "Beast Games", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt31812476/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31812476/img",
+         "imdb_id": "tt31812476", "tipo": "series",
+         "sinopse": "3ª temporada do reality do MrBeast: competidores de dezenas de países disputam desafios extremos e um prêmio milionário, com eliminações que mudam o jogo a cada episódio.",
+         "lancamento": "2026-12-16", "aliases": ["beast games"]},
+        {"titulo": "Maxton Hall: O Mundo Entre Nós", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt27792190/img",
+         "fundo": "https://images.metahub.space/background/medium/tt27792190/img",
+         "imdb_id": "tt27792190", "tipo": "series",
+         "sinopse": "3ª temporada, episódios 3 e 4: Ruby e James seguem entre o amor e os segredos da elite de Maxton Hall, onde cada escolha pode custar o futuro dos dois.",
+         "lancamento": "2026-12-16", "aliases": ["maxton hall", "maxton hall o mundo entre nos"]},
+        {"titulo": "Cozinhando com Bluey", "ano": "2018",
+         "capa": "https://images.metahub.space/poster/small/tt7678620/img",
+         "fundo": "https://images.metahub.space/background/medium/tt7678620/img",
+         "imdb_id": "tt7678620", "tipo": "series",
+         "sinopse": "Bluey e a família Heeler entram na cozinha em episódios curtos e divertidos, com receitas simples para fazer com as crianças e muita imaginação.",
+         "lancamento": "2026-12-16", "aliases": ["cooking with bluey", "cozinhando com bluey", "bluey"]},
+        {"titulo": "Menos é Demais", "ano": "2017",
+         "capa": "https://images.metahub.space/poster/small/tt6856332/img",
+         "fundo": "https://images.metahub.space/background/medium/tt6856332/img",
+         "imdb_id": "tt6856332", "tipo": "series",
+         "sinopse": "7ª temporada: a família Tanner-Fuller segue reunida na casa de São Francisco, entre filhos crescendo, romances e as confusões de três gerações sob o mesmo teto.",
+         "lancamento": "2026-12-16", "aliases": ["fuller house", "menos e demais"]},
+        {"titulo": "Aeroporto: Área Restrita", "ano": "2017",
+         "capa": "https://images.metahub.space/poster/small/tt7579466/img",
+         "fundo": "https://images.metahub.space/background/medium/tt7579466/img",
+         "imdb_id": "tt7579466", "tipo": "series",
+         "sinopse": "Final da 8ª temporada: agentes da Polícia Federal e da Receita Federal fiscalizam passageiros e cargas no maior aeroporto do Brasil, entre apreensões e histórias surpreendentes.",
+         "lancamento": "2026-12-16", "aliases": ["aeroporto area restrita"]},
+        {"titulo": "Os Simpsons", "ano": "1989",
+         "capa": "https://images.metahub.space/poster/small/tt0096697/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0096697/img",
+         "imdb_id": "tt0096697", "tipo": "series",
+         "sinopse": "38ª temporada: Homer, Marge, Bart, Lisa e Maggie voltam com novas histórias de Springfield, sátira e os convidados mais inesperados da TV.",
+         "lancamento": "2026-12-16", "aliases": ["the simpsons", "os simpsons"]},
         {"titulo": "Sunshine Girls", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt44230388/img",
          "fundo": "https://images.metahub.space/background/medium/tt44230388/img",
@@ -1096,6 +1192,9 @@ def jogos():
         ("pernambucano", "Globo e sportv"), ("cearense", "TV Verdes Mares, TV Ceará e FCF TV"),
         ("goiano", "TV Brasil Central e TV Anhanguera"),
         ("paranaense", "Record e N Sports"), ("catarinense", "NSC TV e sportv"),
+        ("women's champions league", "ESPN e Disney+"),
+        ("womens champions league", "ESPN e Disney+"),
+        ("champions league feminina", "ESPN e Disney+"),
         ("champions league", "SBT, TNT e HBO Max"),
         ("liga europa", "CazéTV"), ("europa league", "CazéTV"),
         ("conference league", "CazéTV"),
@@ -1239,18 +1338,25 @@ def jogos():
     def eh_feminino(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("casa") or "",
                                    item.get("fora") or ""]))
-        return bool(re.search(r"women|feminino|feminina|femenil|frauen|paulistao f\b|liga f\b|womens|ncaaw", txt))
+        return bool(re.search(r"women|feminino|feminina|femenil|frauen|paulistao f\b|liga f\b|womens|ncaaw|\bwsl\b|maria bonita", txt))
     _top = ["brasil", "brazil", "brasileir", "copa do brasil", "libertadores",
             "intercontinental", "mundial de clubes",
             "sul-americana", "sudamericana", "feminino", "paulistao", "paulista",
             "carioca", "mineiro", "gaucho", "baiano", "pernambucano", "cearense",
             "goiano", "paranaense", "catarinense", "sergipano", "copinha",
+            "maria bonita", "carabao", "copa del rey", "copa do rei",
+            "coppa italia", "copa da italia",
             "taca dos campeoes da america", "europa league", "liga europa",
-            "conference", "champions league", "premier league", "la liga",
+            "conference", "champions league", "la liga",
             "serie a", "bundesliga", "ligue 1", "primeira liga", "mls",
             "copa do mundo", "world cup", "selecao brasileira"]
     def eh_destaque(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("pais") or ""]))
+        # Premier League de outro país (Quênia, Egito, Jamaica) não é
+        # destaque: só a inglesa.
+        if "premier league" in txt and ("english" in txt or "inglaterra" in txt
+                                        or "england" in txt):
+            return True
         return any(k in txt for k in _top)
 
     eventos = []
@@ -1467,6 +1573,9 @@ def jogos():
         ("2026-12-15", "Sampaio Corrêa", "Piripiri",
          "Copa Maria Bonita Feminino", "2026-12-15T23:00:00Z",
          "TV FPF, Canal GOL Brasil e Canal GOAT"),
+        ("2026-12-16", "CRB", "Mixto-PB",
+         "Copa Maria Bonita Feminino", "2026-12-16T18:00:00Z",
+         "TV FPF, Canal GOL Brasil e Canal GOAT"),
     ]
     for _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f in _jogos_confirmados_br:
         if _dia_f == dia:
@@ -1499,6 +1608,38 @@ def jogos():
         ("2026-12-15", "barnsley", "milton keynes"): "",
         ("2026-12-15", "doncaster", "oxford"): "",
         ("2026-12-15", "peterborough", "notts"): "",
+        # 2026-12-16 conferido na agenda do dia (horário de Brasília):
+        # final Intercontinental 13h, Paulista Feminino 20h30,
+        # Champions Feminina ESPN/Disney+ (não SBT/TNT/HBO Max),
+        # copas nacionais europeias e Saudita jogo a jogo.
+        ("2026-12-16", "paris saint-germain", "mamelodi"): "Globo, sportv, Globoplay, ge TV e CazéTV",
+        ("2026-12-16", "palmeiras", "ferroviaria"): "sportv, Record News, HBO Max e CazéTV",
+        ("2026-12-16", "bayern", "barcelona"): "ESPN 2 e Disney+",
+        ("2026-12-16", "roma", "real madrid"): "ESPN 3 e Disney+",
+        ("2026-12-16", "leuven", "chelsea"): "Disney+ e YouTube da ESPN Brasil",
+        ("2026-12-16", "hb", "benfica"): "Disney+",
+        ("2026-12-16", "internazionale", "arsenal"): "Disney+",
+        ("2026-12-16", "manchester city", "austria"): "Disney+",
+        ("2026-12-16", "lyon", "hacken"): "Disney+",
+        ("2026-12-16", "lyon", "haecken"): "Disney+",
+        ("2026-12-16", "paris saint-germain", "juventus"): "Disney+",
+        ("2026-12-16", "servette", "paris"): "Disney+",
+        ("2026-12-16", "castellon", "albacete"): "Disney+",
+        ("2026-12-16", "girona", "alaves"): "Disney+",
+        ("2026-12-16", "reus", "real sociedad"): "Disney+",
+        ("2026-12-16", "arosa", "atletico"): "ESPN 4 e Disney+",
+        ("2026-12-16", "mirandes", "deportivo"): "Disney+",
+        ("2026-12-16", "sant andreu", "valencia"): "Disney+",
+        ("2026-12-16", "rayo majadahonda", "osasuna"): "Disney+",
+        ("2026-12-16", "crystal palace", "sunderland"): "Disney+",
+        ("2026-12-16", "liverpool", "bournemouth"): "ESPN e Disney+",
+        ("2026-12-16", "napoli", "fiorentina"): "SportyNet e YouTube",
+        ("2026-12-16", "sporting", "atletico"): "UOL Play e YouTube",
+        ("2026-12-16", "al shabab", "neom"): "Canal GOAT e OneFootball",
+        ("2026-12-16", "al fayha", "al nassr"): "sportv, XSports e Canal GOAT",
+        ("2026-12-16", "al fateh", "al kholood"): "",
+        ("2026-12-16", "kashima", "machida"): "Canal Zico 10 e YouTube",
+        ("2026-12-16", "atromitos", "aek"): "SportyNet e YouTube",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
@@ -1561,7 +1702,11 @@ def jogos():
                f"font-size='21' font-weight='700' letter-spacing='4' fill='{acento}'>FC</text></svg>")
         return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg, safe="")
     faltando = {}
-    for item in eventos:
+    # Destaques e jogos do Brasil primeiro na busca de escudo, para o
+    # limite de buscas não deixar jogo brasileiro com monograma.
+    for item in sorted(eventos, key=lambda i: (
+            0 if (i.get("pais") or "").lower() in ("brasil", "brazil") else 1,
+            0 if eh_destaque(i) else 1)):
         for lado in ("casa", "fora"):
             if not item.get("escudo_" + lado):
                 faltando[(item[lado], item.get("pais") or "")] = ""
