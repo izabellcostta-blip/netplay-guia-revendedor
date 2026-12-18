@@ -384,12 +384,144 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-17): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-18): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Ray Gunn", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt18270542/img",
+         "fundo": "https://images.metahub.space/background/medium/tt18270542/img",
+         "imdb_id": "tt18270542", "tipo": "movie",
+         "sinopse": "Animação de Brad Bird ambientada em Metropia, cidade retrofuturista onde humanos e alienígenas convivem. O detetive Raymond Gunn investiga um assassinato e descobre segredos ligados à estrela Venus Nova.",
+         "lancamento": "2026-12-18", "aliases": ["ray gunn"]},
+        {"titulo": "Resident Evil", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt35538033/img",
+         "fundo": "https://images.metahub.space/background/medium/tt35538033/img",
+         "imdb_id": "tt35538033", "tipo": "movie",
+         "sinopse": "No novo filme de Zach Cregger, Bryan trabalha entregando suprimentos médicos e tenta concluir uma entrega em Raccoon City justamente quando o surto viral começa a tomar conta da cidade.",
+         "lancamento": "2026-12-18", "aliases": ["resident evil"]},
+        {"titulo": "The Chosen: Os Três Reis", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt51000136/img",
+         "fundo": "https://images.metahub.space/background/medium/tt51000136/img",
+         "imdb_id": "tt51000136", "tipo": "movie",
+         "sinopse": "Especial de Natal que encerra a trilogia natalina de The Chosen: três reis do Oriente seguem a luz e a profecia até Belém para encontrar Maria, José e o menino Jesus, enfrentando a ameaça de Herodes pelo caminho.",
+         "lancamento": "2026-12-18", "aliases": ["the chosen the three kings", "the chosen os tres reis", "os tres reis"]},
+        {"titulo": "Felicidades", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt39379537/img",
+         "fundo": "https://images.metahub.space/background/medium/tt39379537/img",
+         "imdb_id": "tt39379537", "tipo": "movie",
+         "sinopse": "Comédia argentina: uma festa de aniversário pensada para salvar um casamento sai do controle quando convidados inesperados aparecem e um adivinho começa a revelar segredos de todo mundo.",
+         "lancamento": "2026-12-18", "aliases": ["crappy birthday to you", "felicidades"]},
+        {"titulo": "Três Horas Para Viver", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt31349844/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31349844/img",
+         "imdb_id": "tt31349844", "tipo": "movie",
+         "sinopse": "Hank Malone tem menos de três horas para transportar um fígado que pode salvar uma menina de 7 anos, enquanto criminosos interessados no órgão tentam interceptá-lo a qualquer custo.",
+         "lancamento": "2026-12-18", "aliases": ["runner", "tres horas para viver"]},
+        {"titulo": "Quando o Mundo Para", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt52718300/img",
+         "fundo": "https://images.metahub.space/background/medium/tt52718300/img",
+         "imdb_id": "tt52718300", "tipo": "movie",
+         "sinopse": "Documentário sobre a Copa do Mundo de 2026 e o impacto do torneio dentro e fora dos gramados, com grandes nomes do futebol e histórias de quem viveu o Mundial de perto.",
+         "lancamento": "2026-12-18", "aliases": ["when the world stands still", "quando o mundo para"]},
+        {"titulo": "Duas Estações, Dois Desconhecidos", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt37538491/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37538491/img",
+         "imdb_id": "tt37538491", "tipo": "movie",
+         "sinopse": "Drama japonês de Sho Miyake em duas estações: um encontro de verão à beira-mar e, no inverno, uma roteirista numa vila nevada conhece o dono de uma pousada. Conversas simples mudam o olhar dos dois sobre a própria vida.",
+         "lancamento": "2026-12-18", "aliases": ["two seasons two strangers", "duas estacoes dois desconhecidos"]},
+        {"titulo": "O Peso da Vitória", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt26697087/img",
+         "fundo": "https://images.metahub.space/background/medium/tt26697087/img",
+         "imdb_id": "tt26697087", "tipo": "movie",
+         "sinopse": "Um boxeador aposentado recebe a chance inesperada de lutar pelo título em Las Vegas, mas precisa perder cerca de 14 quilos em poucos dias. O processo extremo vira um drama físico e psicológico.",
+         "lancamento": "2026-12-18", "aliases": ["the cut", "o peso da vitoria"]},
+        {"titulo": "Kashpirovsky: Hipnose de uma Nação", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt33399671/img",
+         "fundo": "https://images.metahub.space/background/medium/tt33399671/img",
+         "imdb_id": "tt33399671", "tipo": "movie",
+         "sinopse": "Documentário sobre Anatoly Kashpirovsky, psiquiatra e hipnotizador que virou fenômeno de massa na TV soviética no fim dos anos 1980, reunindo multidões diante da tela.",
+         "lancamento": "2026-12-18", "aliases": ["kashpirovsky hipnose de uma nacao", "kashpirovsky"]},
+        {"titulo": "Sibyl", "ano": "2019",
+         "capa": "https://images.metahub.space/poster/small/tt9173264/img",
+         "fundo": "https://images.metahub.space/background/medium/tt9173264/img",
+         "imdb_id": "tt9173264", "tipo": "movie",
+         "sinopse": "Uma psicoterapeuta que quer voltar a escrever usa a vida turbulenta da paciente atriz Margot como inspiração para um romance, até a fronteira entre observação, ficção e realidade começar a desaparecer.",
+         "lancamento": "2026-12-18", "aliases": ["sibyl"]},
+        {"titulo": "Evangelion: 1.11 Você (Não) Está Sozinho", "ano": "2007",
+         "capa": "https://images.metahub.space/poster/small/tt0923811/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0923811/img",
+         "imdb_id": "tt0923811", "tipo": "movie",
+         "sinopse": "Shinji Ikari é chamado pelo pai para pilotar o EVA-01 contra os Anjos, criaturas que ameaçam a humanidade. Primeiro filme da tetralogia Rebuild de Evangelion.",
+         "lancamento": "2026-12-18", "aliases": ["evangelion 1.11", "evangelion voce nao esta sozinho", "you are not alone"]},
+        {"titulo": "Evangelion: 2.22 Você (Não) Pode Avançar", "ano": "2009",
+         "capa": "https://images.metahub.space/poster/small/tt0860906/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0860906/img",
+         "imdb_id": "tt0860906", "tipo": "movie",
+         "sinopse": "Novos pilotos, batalhas ainda maiores e escolhas que levam a história de Evangelion para rumos diferentes da série clássica. Segundo filme da tetralogia Rebuild.",
+         "lancamento": "2026-12-18", "aliases": ["evangelion 2.22", "evangelion voce nao pode avancar", "you can not advance"]},
+        {"titulo": "Evangelion: 3.33 Você (Não) Pode Refazer", "ano": "2012",
+         "capa": "https://images.metahub.space/poster/small/tt0860907/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0860907/img",
+         "imdb_id": "tt0860907", "tipo": "movie",
+         "sinopse": "Depois de um salto no tempo, Shinji desperta num mundo transformado pelas consequências do Terceiro Impacto e precisa encarar o que aconteceu com todos ao seu redor.",
+         "lancamento": "2026-12-18", "aliases": ["evangelion 3.33", "evangelion voce nao pode refazer", "you can not redo"]},
+        {"titulo": "Evangelion: 3.0+1.01 A Esperança", "ano": "2021",
+         "capa": "https://images.metahub.space/poster/small/tt2458948/img",
+         "fundo": "https://images.metahub.space/background/medium/tt2458948/img",
+         "imdb_id": "tt2458948", "tipo": "movie",
+         "sinopse": "Capítulo final da saga Rebuild: Shinji e os pilotos enfrentam a NERV e o plano da Instrumentalidade numa batalha decisiva pelo futuro da humanidade.",
+         "lancamento": "2026-12-18", "aliases": ["evangelion 3.0+1.01", "evangelion a esperanca", "thrice upon a time"]},
+        {"titulo": "Kung Fu Panda", "ano": "2008",
+         "capa": "https://images.metahub.space/poster/small/tt0441773/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0441773/img",
+         "imdb_id": "tt0441773", "tipo": "movie",
+         "sinopse": "Po, um panda atrapalhado e fã de kung fu, é escolhido como o lendário Dragão Guerreiro e precisa treinar às pressas para enfrentar o vilão Tai Lung.",
+         "lancamento": "2026-12-18", "aliases": ["kung fu panda"]},
+        {"titulo": "Kung Fu Panda 2", "ano": "2011",
+         "capa": "https://images.metahub.space/poster/small/tt1302011/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1302011/img",
+         "imdb_id": "tt1302011", "tipo": "movie",
+         "sinopse": "Po e os Cinco Furiosos enfrentam Lorde Shen, um pavão ambicioso com uma arma capaz de acabar com o kung fu, enquanto Po descobre a verdade sobre o próprio passado.",
+         "lancamento": "2026-12-18", "aliases": ["kung fu panda 2"]},
+        {"titulo": "Kung Fu Panda 3", "ano": "2016",
+         "capa": "https://images.metahub.space/poster/small/tt2267968/img",
+         "fundo": "https://images.metahub.space/background/medium/tt2267968/img",
+         "imdb_id": "tt2267968", "tipo": "movie",
+         "sinopse": "Po reencontra o pai biológico, conhece uma vila secreta de pandas e precisa treinar todo mundo para enfrentar Kai, um vilão poderoso vindo do mundo espiritual.",
+         "lancamento": "2026-12-18", "aliases": ["kung fu panda 3"]},
+        {"titulo": "No Quiero Volver a Casa", "ano": "2000",
+         "capa": "https://image.tmdb.org/t/p/original/xbaT7mKb2IFnfWU4aLEtafFeEVM.jpg",
+         "fundo": "https://image.tmdb.org/t/p/original/xbaT7mKb2IFnfWU4aLEtafFeEVM.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Em Buenos Aires, Susana tenta ajudar o namorado Rubén apresentando-o a um empresário que é seu cliente. O encontro aproxima duas famílias de origens muito diferentes, cujas vidas acabam marcadas por uma tragédia.",
+         "lancamento": "2026-12-18", "aliases": ["no quiero volver a casa", "i wont go back home", "nao quero voltar para casa"]},
+        {"titulo": "Malu Tatu", "ano": "2026",
+         "capa": "https://www.jwave.com.br/wp-content/uploads/2026/12/Malu-Tatu-2-608x900.jpg",
+         "fundo": "https://www.jwave.com.br/wp-content/uploads/2026/12/Malu-Tatu-2-608x900.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Animação brasileira: Malu, uma tatu-mulita que sonha ser construtora, desafia as regras para levar água à Toca dos Tatus durante a seca no Cerrado, enfrentando o caçador Tocaia pelo caminho.",
+         "lancamento": "2026-12-17", "aliases": ["malu tatu"]},
+        {"titulo": "8 Segundos: O Desafio", "ano": "2026",
+         "capa": "https://www.einerd.com/wp-content/uploads/2025/11/8-segundos-1.jpg",
+         "fundo": "https://www.einerd.com/wp-content/uploads/2025/11/8-segundos-1.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Helena, médica em Barretos e filha de fazendeiro, treina montaria escondida do pai para realizar o sonho de se tornar peoa e competir nas arenas de rodeio.",
+         "lancamento": "2026-12-17", "aliases": ["8 segundos o desafio", "8 segundos"]},
+        {"titulo": "Filhas da Noite", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt33428316/img",
+         "fundo": "https://images.metahub.space/background/medium/tt33428316/img",
+         "imdb_id": "tt33428316", "tipo": "movie",
+         "sinopse": "Documentário com seis artistas veteranas trans e travestis da noite pernambucana, que revisitam suas trajetórias, amores, desafios e décadas de resistência nos palcos.",
+         "lancamento": "2026-12-17", "aliases": ["filhas da noite"]},
+        {"titulo": "Intervenção", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt32881460/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32881460/img",
+         "imdb_id": "tt32881460", "tipo": "movie",
+         "sinopse": "Documentário que acompanha por quatro anos moradores de comunidades da zona oeste de São Paulo na luta por moradia e pelo direito de permanecer no próprio território.",
+         "lancamento": "2026-12-17", "aliases": ["intervencao"]},
         {"titulo": "Duna: Parte Três", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt31378509/img",
          "fundo": "https://images.metahub.space/background/medium/tt31378509/img",
@@ -554,6 +686,96 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Frisco King", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt37196475/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37196475/img",
+         "imdb_id": "tt37196475", "tipo": "series",
+         "sinopse": "Derivada de Tulsa King com Samuel L. Jackson: Russell Lee Washington Jr. recusa uma ordem de matar Dwight, vai para Frisco, no Texas, e tenta construir um novo império no subúrbio.",
+         "lancamento": "2026-12-18", "aliases": ["frisco king"]},
+        {"titulo": "Tulsa King", "ano": "2022",
+         "capa": "https://images.metahub.space/poster/small/tt16358384/img",
+         "fundo": "https://images.metahub.space/background/medium/tt16358384/img",
+         "imdb_id": "tt16358384", "tipo": "series",
+         "sinopse": "Episódio final da 4ª temporada: Dwight 'The General' Manfredi tenta consolidar seu poder em Tulsa enquanto rivais e a família mafiosa de Nova York apertam o cerco.",
+         "lancamento": "2026-12-18", "aliases": ["tulsa king"]},
+        {"titulo": "Nick Cannon: Pai de 12", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt43098190/img",
+         "fundo": "https://images.metahub.space/background/medium/tt43098190/img",
+         "imdb_id": "tt43098190", "tipo": "series",
+         "sinopse": "Reality sobre Nick Cannon, pai de 12 filhos com seis mães, equilibrando carreira, saúde e a rotina de uma família enorme sob os holofotes.",
+         "lancamento": "2026-12-18", "aliases": ["raising the cannons", "nick cannon pai de 12"]},
+        {"titulo": "Curtindo a Vida", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt38935871/img",
+         "fundo": "https://images.metahub.space/background/medium/tt38935871/img",
+         "imdb_id": "tt38935871", "tipo": "series",
+         "sinopse": "Animação adulta britânica: Des e Ray trabalham mal pagos com redes sociais na Ecofood, empresa 'verde' em Londres, entre romance de escritório, RH e ordens absurdas da matriz em Los Angeles.",
+         "lancamento": "2026-12-18", "aliases": ["living the dream", "curtindo a vida"]},
+        {"titulo": "Entre Terras", "ano": "2023",
+         "capa": "https://images.metahub.space/poster/small/tt21994560/img",
+         "fundo": "https://images.metahub.space/background/medium/tt21994560/img",
+         "imdb_id": "tt21994560", "tipo": "series",
+         "sinopse": "2ª temporada: duas décadas depois, María comanda as terras dos Cervantes e precisa proteger o patrimônio e o futuro dos filhos contra ganância, segredos e assassinatos.",
+         "lancamento": "2026-12-18", "aliases": ["entre tierras", "entre terras"]},
+        {"titulo": "O Maestro e o Mar", "ano": "2022",
+         "capa": "https://images.metahub.space/poster/small/tt16447750/img",
+         "fundo": "https://images.metahub.space/background/medium/tt16447750/img",
+         "imdb_id": "tt16447750", "tipo": "series",
+         "sinopse": "4ª e última temporada: o retorno a Paxos promete encerrar conflitos amorosos e familiares e as consequências do assassinato de Fanis.",
+         "lancamento": "2026-12-18", "aliases": ["maestro", "o maestro e o mar"]},
+        {"titulo": "O Segredo de Um Milhão de Dólares: México", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt51593681/img",
+         "fundo": "https://images.metahub.space/background/medium/tt51593681/img",
+         "imdb_id": "tt51593681", "tipo": "series",
+         "sinopse": "Doze celebridades entram num jogo em que uma delas recebe secretamente uma bolada e precisa esconder isso dos outros, que tentam descobrir quem está com o dinheiro.",
+         "lancamento": "2026-12-18", "aliases": ["o segredo de um milhao de dolares mexico", "million dollar secret mexico"]},
+        {"titulo": "Além da Sociedade", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt43659288/img",
+         "fundo": "https://images.metahub.space/background/medium/tt43659288/img",
+         "imdb_id": "tt43659288", "tipo": "series",
+         "sinopse": "Docussérie em três episódios: J.A. Bayona e o elenco de A Sociedade da Neve revisitam os Andes e os 50 anos após a tragédia, ao lado de sobreviventes e familiares.",
+         "lancamento": "2026-12-18", "aliases": ["beyond society", "alem da sociedade"]},
+        {"titulo": "O Megaverso de Chiranjeevi", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt50276390/img",
+         "fundo": "https://images.metahub.space/background/medium/tt50276390/img",
+         "imdb_id": "tt50276390", "tipo": "series",
+         "sinopse": "Talk-show indiano em que Chiranjeevi conversa com ícones de várias gerações do cinema e revisita manchetes e memórias com a ajuda de um assistente de IA.",
+         "lancamento": "2026-12-18", "aliases": ["o megaverso de chiranjeevi", "chiranjeevi megaverse"]},
+        {"titulo": "O Espetáculo Vai Começar", "ano": "2026",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
+         "imdb_id": "tt35685457", "tipo": "series",
+         "sinopse": "Parte 2, episódios 9 a 15: Min-ja e Dong-gu entram de vez no negócio musical coreano entre os anos 1960 e 1980, agenciam Min-hui e enfrentam ambição, sucesso e relações em transformação.",
+         "lancamento": "2026-12-18", "aliases": ["tantara", "o espetaculo vai comecar"]},
+        {"titulo": "TIMBERLAKE", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt52101992/img",
+         "fundo": "https://images.metahub.space/background/medium/tt52101992/img",
+         "imdb_id": "tt52101992", "tipo": "series",
+         "sinopse": "Episódio 3 da docussérie em quatro partes sobre a vida e a carreira de Justin Timberlake, do sucesso com o *NSYNC à fase solo, com arquivo inédito e depoimentos próximos.",
+         "lancamento": "2026-12-18", "aliases": ["timberlake"]},
+        {"titulo": "Awkwafina: A Cozinheira Improvável", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt38992068/img",
+         "fundo": "https://images.metahub.space/background/medium/tt38992068/img",
+         "imdb_id": "tt38992068", "tipo": "series",
+         "sinopse": "Episódio final da temporada: Awkwafina coloca à prova tudo o que aprendeu na jornada culinária para reerguer o restaurante chinês da família, na noite de abertura.",
+         "lancamento": "2026-12-18", "aliases": ["awkwafina the unlikely cook", "awkwafina a cozinheira improvavel"]},
+        {"titulo": "12 12 12", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt32375763/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32375763/img",
+         "imdb_id": "tt32375763", "tipo": "series",
+         "sinopse": "Episódio 7: suspense de assalto contado em três linhas do tempo — 12 meses de planejamento, 12 horas do roubo em Zurique e os 12 dias seguintes, com um agente do FBI no encalço do criminoso.",
+         "lancamento": "2026-12-18", "aliases": ["12 12 12"]},
+        {"titulo": "Nocturne", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt26598805/img",
+         "fundo": "https://images.metahub.space/background/medium/tt26598805/img",
+         "imdb_id": "tt26598805", "tipo": "series",
+         "sinopse": "Episódio 9: um ex-soldado vira detetive de homicídios e se muda para uma cidade pequena, onde a família e a comunidade entram na mira de uma ameaça sombria.",
+         "lancamento": "2026-12-18", "aliases": ["nocturne"]},
+        {"titulo": "Tokyo Revengers", "ano": "2021",
+         "capa": "https://images.metahub.space/poster/small/tt13196080/img",
+         "fundo": "https://images.metahub.space/background/medium/tt13196080/img",
+         "imdb_id": "tt13196080", "tipo": "series",
+         "sinopse": "Episódio 12 da 4ª temporada: Takemichi monta um novo time e ouve de Senju um segredo do passado que mudou Mikey e Sanzu, enquanto tenta salvar Hinata e mudar o destino da Tokyo Manji Gang.",
+         "lancamento": "2026-12-18", "aliases": ["tokyo revengers"]},
         {"titulo": "Terra Descansada", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt36634761/img",
          "fundo": "https://images.metahub.space/background/medium/tt36634761/img",
@@ -710,12 +932,6 @@ _LANCAMENTOS_RECENTES = {
          "imdb_id": "tt40476444", "tipo": "series",
          "sinopse": "O gato laranja mais preguiçoso e sarcástico dos quadrinhos está de volta em nova série animada. Garfield e Jon Arbuckle vivem agora na cidade grande, cercados de velhos conhecidos, novos personagens e muita lasanha.",
          "lancamento": "2026-12-11", "aliases": ["garfield"]},
-        {"titulo": "O Espetáculo Vai Começar", "ano": "2026",
-         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
-         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
-         "imdb_id": "tt35685457", "tipo": "series",
-         "sinopse": "Amigos de origem humilde agarram a chance de brilhar no mundo do entretenimento coreano dos anos 1970, lutando para transformar esforço e talento em sucesso.",
-         "lancamento": "2026-12-11", "aliases": ["tantara", "o espetaculo vai comecar"]},
         {"titulo": "Rauls", "ano": "2026",
          "capa": "https://static.tvmaze.com/uploads/images/original_untouched/656/1640328.jpg",
          "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/656/1640328.jpg",
@@ -788,6 +1004,10 @@ def _recentes_busca(tipo, q):
         nomes = [_norm_titulo(it["titulo"])] + [_norm_titulo(a) for a in it.get("aliases", [])]
         if any(qn in n or n in qn for n in nomes):
             out.append(it)
+    # Título exato primeiro (ex.: "Kung Fu Panda 2" não pode ficar
+    # atrás de "Kung Fu Panda" só porque um contém o outro).
+    out.sort(key=lambda it: 0 if qn in [_norm_titulo(it["titulo"])] +
+             [_norm_titulo(a) for a in it.get("aliases", [])] else 1)
     return out
 
 def _sem_aliases(itens):
@@ -1180,11 +1400,13 @@ def jogos():
         (r"\bband\b", "Band"), (r"espn\s*4", "ESPN 4"), (r"espn", "ESPN"),
         (r"globo", "Globo"),
         (r"apple\s*tv", "Apple TV+"), (r"netflix", "Netflix"),
-        (r"onefootball", "OneFootball"), (r"youtube", "YouTube"),
+        (r"onefootball", "OneFootball"),
+        (r"uol\s*play", "UOL Play"), (r"uol\s*esporte", "UOL Esporte"),
+        (r"canal\s*uol", "Canal UOL"), (r"youtube", "YouTube"),
         (r"n\s*sports|nsports", "N Sports"), (r"xsports", "XSports"),
         (r"sportynet", "SportyNet"), (r"cnn\s*esportes", "CNN Esportes"),
         (r"jovem\s*pan", "Jovem Pan Esportes"), (r"rom[aá]rio\s*tv", "Romário TV"),
-        (r"canal\s*gol", "Canal GOL Brasil"), (r"tv\s*fpf", "TV FPF"), (r"link\s*alviverde", "Link Alviverde"),
+        (r"canal\s*gol", "Canal GOL Brasil"), (r"tv\s*fpf|fpf\s*tv", "TV FPF"), (r"link\s*alviverde", "Link Alviverde"),
         (r"itatiaia", "Itatiaia Esporte"), (r"german\s*football", "German Football"),
         (r"tv\s*brasil", "TV Brasil"), (r"cultura", "TV Cultura"),
         (r"93\s*sports", "93 Sports"),
@@ -1308,6 +1530,10 @@ def jogos():
         # Supercopa de outro país não herda canal da brasileira.
         if "supercopa" in l and not (p in ("brasil", "brazil") or "brasil" in l or "brazil" in l):
             return ""
+        # Champions de outro continente não herda o canal da europeia
+        # (CAF Champions League não é SBT/TNT/HBO Max).
+        if "champions league" in l and any(k in l for k in ("caf", "afc", "asia", "ásia", "africa", "áfrica")):
+            return ""
         # Categorias de base/reserva não herdam canal do profissional.
         if any(k in l for k in ("u17", "u18", "u20", "u21", "u23", "sub-17", "sub-20",
                                 "premier league 2", "primavera", "academy", "youth")):
@@ -1376,7 +1602,10 @@ def jogos():
               ("alemanha", "germany"), ("inglaterra", "england"), ("hearts", "heart"),
               ("copenhage", "copenhagen"), ("kuopian palloseura", "kups"),
               ("freiburgo", "freiburg"), ("munique", "munich"), ("londres", "london"), ("al-hazm", "al hazem"), ("hazm", "hazem"),
-              ("qadisiyah", "qadsiah"), ("ittifaq", "ettifaq")]
+              ("qadisiyah", "qadsiah"), ("ittifaq", "ettifaq"),
+              ("esperance sportive", "es"), ("atletico petroleos", "petro"),
+              ("johor darul ta'zim", "johor darul tazim"),
+              ("sabah football club", "sabah"), ("sabah fa", "sabah")]
     def tokens_time(nome):
         txt = sem_acento(nome)
         for de, para in _alias:
@@ -1410,7 +1639,7 @@ def jogos():
     def eh_feminino(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("casa") or "",
                                    item.get("fora") or ""]))
-        return bool(re.search(r"women|feminino|feminina|femenil|frauen|paulistao f\b|liga f\b|womens|ncaaw|\bwsl\b|maria bonita", txt))
+        return bool(re.search(r"women|feminino|feminina|femenil|frauen|paulistao f\b|liga f\b|womens|ncaaw|\bwsl\b|maria bonita|copa de la reina|premiere ligue", txt))
     _top = ["brasil", "brazil", "brasileir", "copa do brasil", "libertadores",
             "intercontinental", "mundial de clubes",
             "sul-americana", "sudamericana", "feminino", "paulistao", "paulista",
@@ -1656,17 +1885,47 @@ def jogos():
          "TV FPF, Canal GOL Brasil e Canal GOAT"),
         ("2026-12-17", "Al Shamal", "Shabab Al Ahli",
          "Qatar Super Cup", "2026-12-17T16:00:00Z",
-         "UOL Play e YouTube"),
+         "UOL Play e YouTube", ""),
+        # 2026-12-18: Copa Maria Bonita (Sport Recife), Supercopa
+        # Catar-Emirados (UOL) e Campeonato Português Feminino, que
+        # as fontes internacionais não listaram. País só quando os
+        # dois times são do mesmo país, para a busca de escudo não
+        # rejeitar o visitante de confronto entre países.
+        ("2026-12-18", "Mixto-PB", "Sport Recife",
+         "Copa Maria Bonita Feminino", "2026-12-18T18:00:00Z",
+         "TV FPF, Canal GOL Brasil e Canal GOAT", "Brasil"),
+        ("2026-12-18", "Al Ain", "Al Sadd",
+         "Supercopa Catar-Emirados Árabes Unidos", "2026-12-18T16:00:00Z",
+         "UOL Play, UOL Esporte e YouTube", ""),
+        ("2026-12-18", "Torreense", "Porto",
+         "Campeonato Português Feminino", "2026-12-18T20:00:00Z",
+         "", "Portugal"),
     ]
-    for _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f in _jogos_confirmados_br:
+    for _jogo_f in _jogos_confirmados_br:
+        _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
+        _pais_f = _jogo_f[6] if len(_jogo_f) > 6 else "Brasil"
         if _dia_f == dia:
             add_evento({
                 "casa": _casa_f, "fora": _fora_f, "liga": _liga_f,
-                "pais": "Brasil", "hora": _hora_f, "data": dia,
+                "pais": _pais_f, "hora": _hora_f, "data": dia,
                 "escudo_casa": "", "escudo_fora": "",
                 "onde_assistir": _canal_f, "status": "",
             })
 
+    # Jogos que uma fonte lista na data errada (conferido na agenda
+    # do dia): ABC x Retrô é amistoso de 19/12, Almere City x
+    # Vitesse foi adiado para 19/12 pela KNVB e Querétaro x Puebla
+    # aparecia também às 09h de Brasília, quando o amistoso é um só.
+    _jogos_excluir_dia = {
+        ("2026-12-18", "abc", "retro", ""),
+        ("2026-12-18", "almere", "vitesse", ""),
+        ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
+    }
+    eventos = [item for item in eventos if not any(
+        _d == dia and _a in sem_acento(item["casa"])
+        and _b in sem_acento(item["fora"])
+        and (not _h or item.get("hora") == _h)
+        for (_d, _a, _b, _h) in _jogos_excluir_dia)]
 
     _canal_exato_dia = {
         ("2026-12-14", "atalanta", "genoa"): "SportyNet e Disney+",
@@ -1756,9 +2015,36 @@ def jogos():
         ("2026-12-17", "pafos", "heart"): "",
         ("2026-12-17", "red star", "trabzonspor"): "",
         ("2026-12-17", "craiova", "kbenhavn"): "",
+        # 2026-12-18 conferido na agenda do dia (horário de
+        # Brasília): Copa Maria Bonita 15h, Supercopa
+        # Catar-Emirados no UOL, Saudita jogo a jogo, Bundesliga
+        # com CazéTV/GOAT/XSports e CAF sem canal no Brasil.
+        ("2026-12-18", "sydney", "perth"): "YouTube",
+        ("2026-12-18", "khaleej", "diriyah"): "",
+        ("2026-12-18", "taawoun", "faisaly"): "BandSports",
+        ("2026-12-18", "al ain", "al sadd"): "UOL Play, UOL Esporte e YouTube",
+        ("2026-12-18", "pyramids", "hilal omdurman"): "",
+        ("2026-12-18", "kasimpasa", "fenerbahce"): "ESPN 4 e Disney+",
+        ("2026-12-18", "cottbus", "kiel"): "Jovem Pan Esportes e OneFootball",
+        ("2026-12-18", "nurnberg", "osnabruck"): "Romário TV e OneFootball",
+        ("2026-12-18", "mixto", "sport"): "TV FPF, Canal GOL Brasil e Canal GOAT",
+        ("2026-12-18", "viktoria colonia", "mannheim"): "OneFootball",
+        ("2026-12-18", "viktoria koln", "mannheim"): "OneFootball",
+        ("2026-12-18", "caxias", "camboriu"): "",
+        ("2026-12-18", "ypiranga", "concordia"): "",
+        ("2026-12-18", "jong psv", "eindhoven"): "Link Alviverde e YouTube",
+        ("2026-12-18", "esperance", "petro"): "",
+        ("2026-12-18", "es tunis", "petroleos"): "",
+        ("2026-12-18", "bayern", "werder"): "CazéTV, Canal GOAT, XSports, sportv e OneFootball",
+        ("2026-12-18", "verona", "cremonese"): "SportyNet e YouTube",
+        ("2026-12-18", "west bromwich", "sheffield"): "ESPN 4 e Disney+",
+        ("2026-12-18", "torreense", "porto"): "",
+        ("2026-12-18", "queretaro", "puebla"): "",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
+        # Querétaro x Puebla: amistoso único às 18h de Brasília.
+        ("2026-12-18", "queretaro", "puebla"): "2026-12-18T21:00:00Z",
     }
     for item in eventos:
         for (_d, _a, _b), _hora in _hora_exata_dia.items():
@@ -1817,6 +2103,17 @@ def jogos():
                f"<text x='120' y='196' text-anchor='middle' font-family='Arial,sans-serif' "
                f"font-size='21' font-weight='700' letter-spacing='4' fill='{acento}'>FC</text></svg>")
         return "data:image/svg+xml;charset=utf-8," + urllib.parse.quote(svg, safe="")
+    # Escudos reais conferidos de times que as fontes não trazem
+    # (Mixto-PB feminino, da Paraíba — não confundir com o Mixto-MT).
+    _escudo_exato_time = {
+        "mixto-pb": "https://cdn-img.staticzz.com/img/logos/equipas/236578_imgbank_1712575755.png",
+        "mixto pb": "https://cdn-img.staticzz.com/img/logos/equipas/236578_imgbank_1712575755.png",
+    }
+    for item in eventos:
+        for lado in ("casa", "fora"):
+            if not item.get("escudo_" + lado):
+                item["escudo_" + lado] = _escudo_exato_time.get(
+                    sem_acento(item[lado]).strip(), "")
     faltando = {}
     # Destaques e jogos do Brasil primeiro na busca de escudo, para o
     # limite de buscas não deixar jogo brasileiro com monograma.
