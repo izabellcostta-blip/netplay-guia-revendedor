@@ -384,12 +384,66 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-18): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-19): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Um Natal Quase Perfeito", "ano": "2016",
+         "capa": "https://images.metahub.space/poster/small/tt4649416/img",
+         "fundo": "https://images.metahub.space/background/medium/tt4649416/img",
+         "imdb_id": "tt4649416", "tipo": "movie",
+         "sinopse": "Comédia com Danny Glover e Gabrielle Union: um viúvo reúne os quatro filhos adultos em casa para o primeiro Natal sem a mãe, e a convivência forçada mistura luto, brigas antigas e muito humor.",
+         "lancamento": "2026-12-19", "aliases": ["almost christmas", "um natal quase perfeito"]},
+        {"titulo": "Operação Natal", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt14948432/img",
+         "fundo": "https://images.metahub.space/background/medium/tt14948432/img",
+         "imdb_id": "tt14948432", "tipo": "movie",
+         "sinopse": "Ação e comédia natalina com Dwayne Johnson e Chris Evans: o Papai Noel é sequestrado no Polo Norte e o comandante da segurança do Natal precisa se aliar a um caçador de recompensas para resgatá-lo e salvar a festa.",
+         "lancamento": "2026-12-19", "aliases": ["red one", "operacao natal"]},
+        {"titulo": "Ida Red", "ano": "2021",
+         "capa": "https://images.metahub.space/poster/small/tt11388416/img",
+         "fundo": "https://images.metahub.space/background/medium/tt11388416/img",
+         "imdb_id": "tt11388416", "tipo": "movie",
+         "sinopse": "Suspense policial: Ida, matriarca de uma família criminosa de Oklahoma, comanda os negócios de dentro da prisão mesmo com poucos meses de vida, enquanto o filho e o irmão planejam um último golpe.",
+         "lancamento": "2026-12-19", "aliases": ["ida red"]},
+        {"titulo": "Legado de Mentiras", "ano": "2020",
+         "capa": "https://images.metahub.space/poster/small/tt6834916/img",
+         "fundo": "https://images.metahub.space/background/medium/tt6834916/img",
+         "imdb_id": "tt6834916", "tipo": "movie",
+         "sinopse": "Um ex-espião britânico, marcado por uma missão que deu errado na Ucrânia, é chamado de volta à ação quando uma jornalista pede ajuda para expor segredos que podem custar a vida dos dois.",
+         "lancamento": "2026-12-19", "aliases": ["legacy of lies", "legado de mentiras"]},
+        {"titulo": "Armageddon", "ano": "1998",
+         "capa": "https://images.metahub.space/poster/small/tt0120591/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0120591/img",
+         "imdb_id": "tt0120591", "tipo": "movie",
+         "sinopse": "Clássico de ação: um asteroide do tamanho do Texas vem em rota de colisão com a Terra e uma equipe de perfuradores de petróleo é enviada ao espaço para destruí-lo antes do impacto.",
+         "lancamento": "2026-12-19", "aliases": ["armageddon", "armagedom"]},
+        {"titulo": "Cisne Negro", "ano": "2010",
+         "capa": "https://images.metahub.space/poster/small/tt0947798/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0947798/img",
+         "imdb_id": "tt0947798", "tipo": "movie",
+         "sinopse": "Thriller psicológico de Darren Aronofsky com Natalie Portman: uma bailarina perfeccionista conquista o papel principal de O Lago dos Cisnes e mergulha numa obsessão que mistura palco, rivalidade e delírio.",
+         "lancamento": "2026-12-19", "aliases": ["black swan", "cisne negro"]},
+        {"titulo": "Extermínio 2", "ano": "2007",
+         "capa": "https://images.metahub.space/poster/small/tt0463854/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0463854/img",
+         "imdb_id": "tt0463854", "tipo": "movie",
+         "sinopse": "28 semanas depois do surto do vírus da raiva, Londres começa a ser repovoada sob vigilância militar, até um reencontro familiar reacender a infecção e espalhar o caos de novo.",
+         "lancamento": "2026-12-19", "aliases": ["28 weeks later", "28 semanas depois", "exterminio 2"]},
+        {"titulo": "Âmbar: O Valor de Lembrar", "ano": "2026",
+         "capa": "https://curitibanize.com.br/media/2026/12/cinema-ambar-o-valor-de-lembrar.webp",
+         "fundo": "https://curitibanize.com.br/media/2026/12/cinema-ambar-o-valor-de-lembrar.webp",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Documentário brasileiro de Nicolas Koyama: durante a produção de um documentário, a equipe investiga como fotos e vídeos moldam as lembranças e se tornam suportes da memória afetiva e da identidade.",
+         "lancamento": "2026-12-19", "aliases": ["ambar o valor de lembrar", "ambar"]},
+        {"titulo": "Numa Tarde como Essa", "ano": "2026",
+         "capa": "https://curitibanize.com.br/media/2026/12/cinema-numa-tarde-como-essa.webp",
+         "fundo": "https://curitibanize.com.br/media/2026/12/cinema-numa-tarde-como-essa.webp",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Curta brasileiro de drama, romance e comédia: num fim de tarde, uma mulher recebe uma visita inesperada que desencadeia uma série de acontecimentos e muda o rumo do dia.",
+         "lancamento": "2026-12-18", "aliases": ["numa tarde como essa"]},
         {"titulo": "Ray Gunn", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt18270542/img",
          "fundo": "https://images.metahub.space/background/medium/tt18270542/img",
@@ -686,6 +740,30 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Só Acontece na Flórida", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt33745056/img",
+         "fundo": "https://images.metahub.space/background/medium/tt33745056/img",
+         "imdb_id": "tt33745056", "tipo": "series",
+         "sinopse": "Episódio 3 da 3ª temporada: histórias reais e absurdas da Flórida reconstituídas por atores e comediantes, com casos que vão de kitesurfe em furacão a travessia do Atlântico numa roda de hamster.",
+         "lancamento": "2026-12-19", "aliases": ["it's florida, man", "its florida man", "so acontece na florida"]},
+        {"titulo": "Sorry for Your Loss", "ano": "2018",
+         "capa": "https://images.metahub.space/poster/small/tt8000638/img",
+         "fundo": "https://images.metahub.space/background/medium/tt8000638/img",
+         "imdb_id": "tt8000638", "tipo": "series",
+         "sinopse": "Temporadas 1 e 2 com Elizabeth Olsen: Leigh Shaw tenta reconstruir a vida depois da morte repentina do marido, entre o luto, a família e segredos que ela nem imaginava.",
+         "lancamento": "2026-12-19", "aliases": ["sorry for your loss", "sinto muito pela sua perda"]},
+        {"titulo": "Chibiverse", "ano": "2022",
+         "capa": "https://images.metahub.space/poster/small/tt21248600/img",
+         "fundo": "https://images.metahub.space/background/medium/tt21248600/img",
+         "imdb_id": "tt21248600", "tipo": "series",
+         "sinopse": "5ª temporada da animação infantil da Disney: personagens queridos das séries do canal aparecem em versão chibi, pequenininhos e fofos, em histórias curtas e divertidas.",
+         "lancamento": "2026-12-19", "aliases": ["chibiverse"]},
+        {"titulo": "Chibi Tiny Tales", "ano": "2020",
+         "capa": "https://images.metahub.space/poster/small/tt21204640/img",
+         "fundo": "https://images.metahub.space/background/medium/tt21204640/img",
+         "imdb_id": "tt21204640", "tipo": "series",
+         "sinopse": "Novos episódios da 8ª temporada: curtas animados com os personagens da Disney em versão chibi, em aventuras rapidinhas e sem falas, perfeitas para a criançada.",
+         "lancamento": "2026-12-19", "aliases": ["chibi tiny tales"]},
         {"titulo": "Frisco King", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt37196475/img",
          "fundo": "https://images.metahub.space/background/medium/tt37196475/img",
@@ -1538,6 +1616,9 @@ def jogos():
         if any(k in l for k in ("u17", "u18", "u20", "u21", "u23", "sub-17", "sub-20",
                                 "premier league 2", "primavera", "academy", "youth")):
             return ""
+        # Eredivisie feminina holandesa não herda o Disney+ da masculina.
+        if "eredivisie" in l and any(k in l for k in ("vrouwen", "women", "femin")):
+            return ""
         if "frauen" in l or "feminino" in l and "bundesliga" in l:
             return "DAZN" if "bundesliga" in l else ""
         # Estadual feminino não herda canal do estadual masculino
@@ -1605,13 +1686,16 @@ def jogos():
               ("qadisiyah", "qadsiah"), ("ittifaq", "ettifaq"),
               ("esperance sportive", "es"), ("atletico petroleos", "petro"),
               ("johor darul ta'zim", "johor darul tazim"),
-              ("sabah football club", "sabah"), ("sabah fa", "sabah")]
+              ("sabah football club", "sabah"), ("sabah fa", "sabah"),
+              ("psg", "paris saint germain"), ("st-p", "saint pierre"),
+              ("under 18", "u18"), ("under 20", "u20"), ("under 21", "u21")]
     def tokens_time(nome):
         txt = sem_acento(nome)
         for de, para in _alias:
             txt = txt.replace(de, para)
         toks = {t for t in re.split(r"[^a-z0-9]+", txt) if t and t not in _lixo}
         toks.discard("u17"); toks.discard("sub17"); toks.discard("sub")
+        toks -= {"u18", "u20", "u21", "u23", "academy", "under"}
         if "st" in toks:
             toks.discard("st"); toks.add("sint")
         return toks
@@ -1650,14 +1734,39 @@ def jogos():
             "taca dos campeoes da america", "europa league", "liga europa",
             "conference", "champions league", "la liga",
             "serie a", "bundesliga", "ligue 1", "primeira liga", "mls",
-            "copa do mundo", "world cup", "selecao brasileira"]
+            "copa do mundo", "world cup", "selecao brasileira",
+            "espanhol", "championship", "women's super league",
+            "coupe de france", "trofeo de campeones", "turkish super lig",
+            "belgian pro league", "greek super league", "eredivisie",
+            "copa de la reina", "premiere ligue", "frauen-bundesliga",
+            "super cup"]
     def eh_destaque(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("pais") or ""]))
+        # Base/reserva não é destaque do profissional (U18 inglês
+        # não fica na frente da Premier League de verdade).
+        if any(k in txt for k in ("u17", "u18", "u20", "u21", "u23",
+                                  "premier league 2", "primavera", "academy")) \
+                and not any(k in txt for k in ("supercopa", "copinha", "maria bonita")):
+            return False
+        # Liga homônima de outro país/divisão menor não é destaque:
+        # Northern Premier League, Championship escocês/norte-irlandês,
+        # Ligue 1 argelina/beninense e Série A de outro país ficam fora.
+        if any(k in txt for k in ("northern premier", "southern league",
+                                  "isthmian", "vrouwen eredivisie")):
+            return False
+        if "championship" in txt and "efl" not in txt:
+            return False
+        if "ligue 1" in txt and not any(k in txt for k in ("franca", "france", "french")):
+            return False
+        if "serie a" in txt and not any(k in txt for k in ("italia", "italy", "italian")):
+            return False
+        if "bundesliga" in txt and not any(k in txt for k in ("alemanha", "germany", "german")):
+            return False
         # Premier League de outro país (Quênia, Egito, Jamaica) não é
         # destaque: só a inglesa.
-        if "premier league" in txt and ("english" in txt or "inglaterra" in txt
-                                        or "england" in txt):
-            return True
+        if "premier league" in txt:
+            return ("english premier league" in txt
+                    or ("inglaterra" in txt or "england" in txt))
         return any(k in txt for k in _top)
 
     eventos = []
@@ -1900,6 +2009,16 @@ def jogos():
         ("2026-12-18", "Torreense", "Porto",
          "Campeonato Português Feminino", "2026-12-18T20:00:00Z",
          "", "Portugal"),
+        # 2026-12-19: Copa Maria Bonita (Vitória x Sampaio Corrêa
+        # 15h e Juventude-SE x Ceará 20h), que as fontes
+        # internacionais não listaram. ABC x Retrô foi amistoso de
+        # portões fechados em 18/12, não entra hoje.
+        ("2026-12-19", "Vitória", "Sampaio Corrêa",
+         "Copa Maria Bonita Feminino", "2026-12-19T18:00:00Z",
+         "TV FPF, Canal GOL Brasil e Canal GOAT", "Brasil"),
+        ("2026-12-19", "Juventude-SE", "Ceará",
+         "Copa Maria Bonita Feminino", "2026-12-19T23:00:00Z",
+         "TV FPF, Canal GOL Brasil e Canal GOAT", "Brasil"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2040,11 +2159,50 @@ def jogos():
         ("2026-12-18", "west bromwich", "sheffield"): "ESPN 4 e Disney+",
         ("2026-12-18", "torreense", "porto"): "",
         ("2026-12-18", "queretaro", "puebla"): "",
+        # 2026-12-19 conferido na agenda do dia (horário de
+        # Brasília): Copa Maria Bonita 15h/20h, LaLiga na CazéTV,
+        # Bundesliga jogo a jogo, Supercopa Saudita na Band e
+        # final do Troféu dos Campeões às 19h30 na ESPN 4.
+        ("2026-12-19", "kashima", "tokyo verdy"): "Canal Zico 10 e YouTube",
+        ("2026-12-19", "karlsruher", "dresden"): "OneFootball",
+        ("2026-12-19", "st. pauli", "hertha"): "Romário TV e OneFootball",
+        ("2026-12-19", "wolfsburg", "bielefeld"): "Jovem Pan Esportes e OneFootball",
+        ("2026-12-19", "birmingham", "west ham"): "ESPN 4 e Disney+",
+        ("2026-12-19", "aston villa", "london city"): "XSports e Canal GOAT",
+        ("2026-12-19", "brighton", "chelsea"): "YouTube",
+        ("2026-12-19", "sevilla", "racing"): "CazéTV",
+        ("2026-12-19", "sassuolo", "parma"): "Disney+",
+        ("2026-12-19", "augsburg", "paderborn"): "OneFootball",
+        ("2026-12-19", "leverkusen", "frankfurt"): "sportv, SportyNet e OneFootball",
+        ("2026-12-19", "mainz", "colonia"): "OneFootball",
+        ("2026-12-19", "elversberg", "hamburg"): "Canal GOAT e OneFootball",
+        ("2026-12-19", "leeds", "fulham"): "ESPN 4 e Disney+",
+        ("2026-12-19", "manchester city", "hull"): "CazéTV e Disney+",
+        ("2026-12-19", "valencia", "espanyol"): "CazéTV",
+        ("2026-12-19", "qadisiyah", "ahli"): "Band, BandSports e Canal GOAT",
+        ("2026-12-19", "galatasaray", "alanyaspor"): "ESPN 2 e Disney+",
+        ("2026-12-19", "milan", "como"): "CazéTV e Disney+",
+        ("2026-12-19", "osasuna", "villareal"): "SportyNet e YouTube",
+        ("2026-12-19", "osasuna", "villarreal"): "SportyNet e YouTube",
+        ("2026-12-19", "leipzig", "dortmund"): "XSports, SportyNet e Romário TV",
+        ("2026-12-19", "asteras", "paok"): "SportyNet e YouTube",
+        ("2026-12-19", "argual", "real madrid"): "ESPN 4 e Disney+",
+        ("2026-12-19", "vitoria", "sampaio"): "TV FPF, Canal GOL Brasil e Canal GOAT",
+        ("2026-12-19", "bochum", "magdeburg"): "OneFootball",
+        ("2026-12-19", "charleroi", "genk"): "DAZN",
+        ("2026-12-19", "barcelona", "real sociedad"): "CazéTV",
+        ("2026-12-19", "milizac", "paris saint-germain"): "CazéTV e N Sports",
+        ("2026-12-19", "milizac", "psg"): "CazéTV e N Sports",
+        ("2026-12-19", "les ulis", "aumone"): "CazéTV e N Sports",
+        ("2026-12-19", "thaon", "quevilly"): "CazéTV e N Sports",
+        ("2026-12-19", "river plate", "belgrano"): "ESPN 4 e Disney+",
+        ("2026-12-19", "juventude-se", "ceara"): "TV FPF, Canal GOL Brasil e Canal GOAT",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
         # Querétaro x Puebla: amistoso único às 18h de Brasília.
         ("2026-12-18", "queretaro", "puebla"): "2026-12-18T21:00:00Z",
+        ("2026-12-19", "river plate", "belgrano"): "2026-12-19T22:30:00Z",
     }
     for item in eventos:
         for (_d, _a, _b), _hora in _hora_exata_dia.items():
