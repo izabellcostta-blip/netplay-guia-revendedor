@@ -384,12 +384,60 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-19): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-20): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Pai a Gente Só Tem Um 4", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt29871729/img",
+         "fundo": "https://images.metahub.space/background/medium/tt29871729/img",
+         "imdb_id": "tt29871729", "tipo": "movie",
+         "sinopse": "Comédia espanhola de Santiago Segura: no dia em que Sara faz 18 anos, ela anuncia o noivado e aceita o pedido na hora. Javier e Marisa tentam impedir o casamento enquanto a casa cheia vira uma confusão ainda maior.",
+         "lancamento": "2026-12-20", "aliases": ["padre no hay mas que uno 4", "pai a gente so tem um 4", "father there is only one 4"]},
+        {"titulo": "Você Acredita em Lobisomens?", "ano": "2026",
+         "capa": "https://curitibanize.com.br/media/2026/12/cinema-voce-acredita-em-lobisomens.webp",
+         "fundo": "https://curitibanize.com.br/media/2026/12/cinema-voce-acredita-em-lobisomens.webp",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Terror, comédia e documentário brasileiro de Gustavo Henrique Garcia: uma equipe de investigadores, entre curiosidade e ceticismo, tenta descobrir a verdade por trás das lendas de lobisomem que assombram a cidadezinha deles.",
+         "lancamento": "2026-12-20", "aliases": ["voce acredita em lobisomens"]},
+        {"titulo": "Coração Valente", "ano": "1995",
+         "capa": "https://images.metahub.space/poster/small/tt0112573/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0112573/img",
+         "imdb_id": "tt0112573", "tipo": "movie",
+         "sinopse": "Épico de Mel Gibson: depois de uma tragédia pessoal, William Wallace lidera a resistência escocesa contra a dominação inglesa e vira símbolo da luta pela liberdade da Escócia.",
+         "lancamento": "2026-12-20", "aliases": ["braveheart", "coracao valente"]},
+        {"titulo": "Sociedade dos Poetas Mortos", "ano": "1989",
+         "capa": "https://images.metahub.space/poster/small/tt0097165/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0097165/img",
+         "imdb_id": "tt0097165", "tipo": "movie",
+         "sinopse": "Drama com Robin Williams: um professor de literatura inspira os alunos de uma escola rígida e tradicional a pensar por conta própria, aproveitar o dia e enxergar a vida de outro jeito.",
+         "lancamento": "2026-12-20", "aliases": ["dead poets society", "sociedade dos poetas mortos", "o clube dos poetas mortos"]},
+        {"titulo": "Alvin e os Esquilos", "ano": "2007",
+         "capa": "https://images.metahub.space/poster/small/tt0952640/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0952640/img",
+         "imdb_id": "tt0952640", "tipo": "movie",
+         "sinopse": "Três esquilos cantores, Alvin, Simon e Theodore, entram na vida de um compositor em crise e viram uma sensação musical, com muita bagunça pelo caminho.",
+         "lancamento": "2026-12-19", "aliases": ["alvin and the chipmunks", "alvin e os esquilos"]},
+        {"titulo": "Alvin e os Esquilos 2", "ano": "2009",
+         "capa": "https://images.metahub.space/poster/small/tt1231580/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1231580/img",
+         "imdb_id": "tt1231580", "tipo": "movie",
+         "sinopse": "Alvin, Simon e Theodore vão para a escola, tentam se enturmar e conhecem as Esquiletes, trio rival que promete roubar a cena.",
+         "lancamento": "2026-12-19", "aliases": ["alvin and the chipmunks the squeakquel", "alvin e os esquilos 2"]},
+        {"titulo": "Alvin e os Esquilos 3", "ano": "2011",
+         "capa": "https://images.metahub.space/poster/small/tt1615918/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1615918/img",
+         "imdb_id": "tt1615918", "tipo": "movie",
+         "sinopse": "Um cruzeiro de férias termina em naufrágio e os esquilos, as Esquiletes e Dave precisam sobreviver numa ilha aparentemente deserta.",
+         "lancamento": "2026-12-19", "aliases": ["alvin and the chipmunks chipwrecked", "alvin e os esquilos 3"]},
+        {"titulo": "Alvin e os Esquilos: Na Estrada", "ano": "2015",
+         "capa": "https://images.metahub.space/poster/small/tt2974918/img",
+         "fundo": "https://images.metahub.space/background/medium/tt2974918/img",
+         "imdb_id": "tt2974918", "tipo": "movie",
+         "sinopse": "Os esquilos atravessam o país numa viagem cheia de confusão para impedir um pedido de casamento que, para eles, pode separar a família.",
+         "lancamento": "2026-12-19", "aliases": ["alvin and the chipmunks the road chip", "alvin e os esquilos na estrada"]},
         {"titulo": "Um Natal Quase Perfeito", "ano": "2016",
          "capa": "https://images.metahub.space/poster/small/tt4649416/img",
          "fundo": "https://images.metahub.space/background/medium/tt4649416/img",
@@ -740,6 +788,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "A Idade Dourada", "ano": "2022",
+         "capa": "https://images.metahub.space/poster/small/tt4406178/img",
+         "fundo": "https://images.metahub.space/background/medium/tt4406178/img",
+         "imdb_id": "tt4406178", "tipo": "series",
+         "sinopse": "Episódio final da 4ª temporada: Marian parte secretamente para a Filadélfia e a ausência repentina dela provoca uma série de acontecimentos que afetam as famílias van Rhijn e Russell na alta sociedade de Nova York.",
+         "lancamento": "2026-12-20", "aliases": ["the gilded age", "a idade dourada"]},
         {"titulo": "Só Acontece na Flórida", "ano": "2024",
          "capa": "https://images.metahub.space/poster/small/tt33745056/img",
          "fundo": "https://images.metahub.space/background/medium/tt33745056/img",
@@ -1739,7 +1793,8 @@ def jogos():
             "coupe de france", "trofeo de campeones", "turkish super lig",
             "belgian pro league", "greek super league", "eredivisie",
             "copa de la reina", "premiere ligue", "frauen-bundesliga",
-            "super cup"]
+            "super cup", "spfl premiership", "portugues", "despedida",
+            "supercopa"]
     def eh_destaque(item):
         txt = sem_acento(" ".join([item.get("liga") or "", item.get("pais") or ""]))
         # Base/reserva não é destaque do profissional (U18 inglês
@@ -1788,6 +1843,12 @@ def jogos():
         item["onde_assistir"] = junta_canais(item.get("onde_assistir") or "",
                                              mapa_canais(item.get("liga"), item.get("pais")))
         for atual in eventos:
+            # Feminino e masculino do mesmo clube, no mesmo horário,
+            # são jogos diferentes (ex.: Liverpool x Crystal Palace
+            # feminino e Sunderland x Crystal Palace masculino, 11h
+            # de 20/12/2026): nunca fundir os dois.
+            if eh_feminino(atual) != eh_feminino(item):
+                continue
             par_igual = ((mesmo_time(atual["casa"], item["casa"]) and mesmo_time(atual["fora"], item["fora"]))
                          or (mesmo_time(atual["casa"], item["fora"]) and mesmo_time(atual["fora"], item["casa"])))
             if not par_igual:
@@ -2019,6 +2080,15 @@ def jogos():
         ("2026-12-19", "Juventude-SE", "Ceará",
          "Copa Maria Bonita Feminino", "2026-12-19T23:00:00Z",
          "TV FPF, Canal GOL Brasil e Canal GOAT", "Brasil"),
+        ("2026-12-20", "Liverpool Women", "Crystal Palace Women",
+         "Women's Super League", "2026-12-20T14:00:00Z",
+         "YouTube", "Inglaterra"),
+        ("2026-12-20", "Al-Jazira", "Al-Gharafa",
+         "Supercopa Emirados Árabes-Catar", "2026-12-20T16:00:00Z",
+         "UOL Play", ""),
+        ("2026-12-20", "Boca Juniors", "Amigos de Tevez",
+         "Despedida de Carlos Tevez", "2026-12-20T22:00:00Z",
+         "ESPN e Disney+", "Argentina"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2197,6 +2267,57 @@ def jogos():
         ("2026-12-19", "thaon", "quevilly"): "CazéTV e N Sports",
         ("2026-12-19", "river plate", "belgrano"): "ESPN 4 e Disney+",
         ("2026-12-19", "juventude-se", "ceara"): "TV FPF, Canal GOL Brasil e Canal GOAT",
+        # 2026-12-20 conferido na agenda do dia (horário de
+        # Brasília): final do Paulistão Feminino 15h30 com Globo
+        # (SP), LaLiga só na CazéTV, Serie A SportyNet/Disney+,
+        # Bundesliga jogo a jogo, Supercopa Saudita na Band e
+        # despedida do Tevez 19h na ESPN/Disney+. Coupe de France
+        # sem canal brasileiro confirmado nas grades principais:
+        # fica sem canal inventado.
+        ("2026-12-20", "ferroviaria", "palmeiras"): "Globo (SP), sportv, Record News, HBO Max e CazéTV",
+        ("2026-12-20", "valencia", "real sociedad"): "YouTube",
+        ("2026-12-20", "fiorentina", "bolonha"): "SportyNet, YouTube e Disney+",
+        ("2026-12-20", "fiorentina", "bologna"): "SportyNet, YouTube e Disney+",
+        ("2026-12-20", "aberdeen", "celtic"): "Canal GOL Brasil",
+        ("2026-12-20", "manchester city", "everton"): "Canal GOAT e XSports",
+        ("2026-12-20", "charlton", "arsenal"): "YouTube",
+        ("2026-12-20", "heidenheim", "braunschweig"): "OneFootball",
+        ("2026-12-20", "hannover", "kaiserslautern"): "OneFootball",
+        ("2026-12-20", "darmstadt", "furth"): "OneFootball",
+        ("2026-12-20", "rayo", "malaga"): "CazéTV",
+        ("2026-12-20", "feyenoord", "twente"): "Disney+",
+        ("2026-12-20", "brighton", "ipswich"): "ESPN e Disney+",
+        ("2026-12-20", "nottingham", "everton"): "ESPN 4 e Disney+",
+        ("2026-12-20", "sunderland", "crystal palace"): "YouTube da ESPN Brasil e Disney+",
+        ("2026-12-20", "liverpool", "crystal palace"): "YouTube",
+        ("2026-12-20", "torino", "cagliari"): "Disney+",
+        ("2026-12-20", "venezia", "monza"): "Disney+",
+        ("2026-12-20", "west ham", "birmingham"): "YouTube",
+        ("2026-12-20", "freiburg", "stuttgart"): "SportyNet, Jovem Pan Esportes e OneFootball",
+        ("2026-12-20", "rangers", "heart"): "Canal GOL Brasil",
+        ("2026-12-20", "manchester united", "tottenham"): "YouTube",
+        ("2026-12-20", "hamburger", "bayern"): "DAZN",
+        ("2026-12-20", "celta", "atletico"): "CazéTV",
+        ("2026-12-20", "go ahead", "ajax"): "ESPN 3 e Disney+",
+        ("2026-12-20", "al nassr", "al kholood"): "Band, BandSports, sportv e Canal GOAT",
+        ("2026-12-20", "besiktas", "rizespor"): "ESPN 4 e Disney+",
+        ("2026-12-20", "jazira", "gharafa"): "UOL Play",
+        ("2026-12-20", "arsenal", "manchester united"): "ESPN e Disney+",
+        ("2026-12-20", "union berlin", "hoffenheim"): "Canal GOAT e OneFootball",
+        ("2026-12-20", "genoa", "udinese"): "YouTube da ESPN Brasil e Disney+",
+        ("2026-12-20", "alaves", "elche"): "CazéTV",
+        ("2026-12-20", "alaves", "atletico"): "",
+        ("2026-12-20", "getafe", "levante"): "CazéTV",
+        ("2026-12-20", "aris", "aek"): "SportyNet e YouTube",
+        ("2026-12-20", "schalke", "borussia"): "CazéTV e OneFootball",
+        ("2026-12-20", "psv", "zwolle"): "ESPN 3 e Disney+",
+        ("2026-12-20", "logrono", "barcelona"): "ESPN e Disney+",
+        ("2026-12-20", "atalanta", "napoli"): "SportyNet, YouTube e Disney+",
+        ("2026-12-20", "deportivo", "real madrid"): "CazéTV",
+        ("2026-12-20", "nacional", "moreirense"): "",
+        ("2026-12-20", "estrela", "maritimo"): "",
+        ("2026-12-20", "santa clara", "guimaraes"): "YouTube da ESPN Brasil e Disney+",
+        ("2026-12-20", "boca", "tevez"): "ESPN e Disney+",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
