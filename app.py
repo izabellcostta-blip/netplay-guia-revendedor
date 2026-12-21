@@ -384,12 +384,30 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-20): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-21): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Alien: Romulus", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt18412256/img",
+         "fundo": "https://images.metahub.space/background/medium/tt18412256/img",
+         "imdb_id": "tt18412256", "tipo": "movie",
+         "sinopse": "Um grupo de jovens colonizadores explora uma estação espacial abandonada em busca de uma saída do planeta onde vivem, mas encontra uma criatura mortal e precisa lutar para sobreviver. Ficção científica e terror de Fede Álvarez, com Cailee Spaeny.",
+         "lancamento": "2026-12-21", "aliases": ["alien romulus"]},
+        {"titulo": "Untold: A Virada dos Giants", "ano": "2026",
+         "capa": "https://cms.mobznews.com.br/wp-content/uploads/2026/12/untold-virada-dos-giants-netflix-capa.jpg",
+         "fundo": "https://cms.mobznews.com.br/wp-content/uploads/2026/12/untold-virada-dos-giants-netflix-capa.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Documentário esportivo sobre a maior zebra da história do Super Bowl: a vitória do New York Giants sobre o invicto New England Patriots no Super Bowl XLII, contada por quem viveu aquela final dos dois lados, como Eli Manning, Michael Strahan, Tom Brady e Tom Coughlin.",
+         "lancamento": "2026-12-21", "aliases": ["untold one giant upset", "untold a virada dos giants", "a virada dos giants"]},
+        {"titulo": "O Quarto Rei Mago", "ano": "2026",
+         "capa": "https://i.ytimg.com/vi/rd7RpcyW72A/maxresdefault.jpg",
+         "fundo": "https://i.ytimg.com/vi/rd7RpcyW72A/maxresdefault.jpg",
+         "imdb_id": "", "tipo": "movie",
+         "sinopse": "Animação brasileira de Natal: Artaban, o quarto rei mago, vende tudo o que tem e separa três joias para presentear o Menino Jesus, mas perde o encontro com os outros três e passa 33 anos em uma jornada de busca, ajudando quem encontra pelo caminho.",
+         "lancamento": "2026-12-20", "aliases": ["o quarto rei mago", "the fourth wise man"]},
         {"titulo": "Pai a Gente Só Tem Um 4", "ano": "2024",
          "capa": "https://images.metahub.space/poster/small/tt29871729/img",
          "fundo": "https://images.metahub.space/background/medium/tt29871729/img",
@@ -788,6 +806,36 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Galileo", "ano": "2007",
+         "capa": "https://images.metahub.space/poster/small/tt1118526/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1118526/img",
+         "imdb_id": "tt1118526", "tipo": "series",
+         "sinopse": "Série japonesa: Yukawa Manabu, físico genial e professor universitário conhecido como detetive Galileo, usa a ciência para desvendar mistérios que parecem impossíveis, ao lado da policial novata Utsumi Kaoru. Chegam as duas primeiras temporadas.",
+         "lancamento": "2026-12-21", "aliases": ["galileo", "detective galileo"]},
+        {"titulo": "Long Vacation", "ano": "1996",
+         "capa": "https://images.metahub.space/poster/small/tt0116910/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0116910/img",
+         "imdb_id": "tt0116910", "tipo": "series",
+         "sinopse": "Drama romântico japonês: Sena, pianista em busca do próprio caminho, e Minami, modelo deixada pelo noivo no dia do casamento, acabam dividindo o mesmo apartamento. Entre encontros, recomeços e música, os dois aprendem a reconstruir a vida.",
+         "lancamento": "2026-12-21", "aliases": ["long vacation"]},
+        {"titulo": "Yamato Nadeshiko", "ano": "2000",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/159/399544.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/159/399544.jpg",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "Romance japonês: Sakurako, que cresceu na pobreza e sonha casar com um homem rico para nunca mais passar necessidade, conhece Osuke, um acadêmico brilhante que largou os estudos para tocar a peixaria do pai. Ela se apaixona achando que ele é milionário.",
+         "lancamento": "2026-12-21", "aliases": ["yamato nadeshiko"]},
+        {"titulo": "Outdoor Boys", "ano": "2015",
+         "capa": "https://images.metahub.space/poster/small/tt24948828/img",
+         "fundo": "https://images.metahub.space/background/medium/tt24948828/img",
+         "imdb_id": "tt24948828", "tipo": "series",
+         "sinopse": "Série de aventura ao ar livre com acampamentos, pesca, construção de abrigos e desafios na natureza, em episódios para toda a família acompanhar a vida fora da cidade.",
+         "lancamento": "2026-12-21", "aliases": ["outdoor boys"]},
+        {"titulo": "Escola pra Cachorro", "ano": "2009",
+         "capa": "https://images.metahub.space/poster/small/tt1663737/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1663737/img",
+         "imdb_id": "tt1663737", "tipo": "series",
+         "sinopse": "Desenho animado para a criançada: uma turminha de cachorrinhos aprende, brinca e vive pequenas aventuras na escola feita especialmente para eles.",
+         "lancamento": "2026-12-21", "aliases": ["escola pra cachorro", "dog school"]},
         {"titulo": "A Idade Dourada", "ano": "2022",
          "capa": "https://images.metahub.space/poster/small/tt4406178/img",
          "fundo": "https://images.metahub.space/background/medium/tt4406178/img",
@@ -2089,6 +2137,12 @@ def jogos():
         ("2026-12-20", "Boca Juniors", "Amigos de Tevez",
          "Despedida de Carlos Tevez", "2026-12-20T22:00:00Z",
          "ESPN e Disney+", "Argentina"),
+        ("2026-12-21", "Sport Recife", "Sampaio Corrêa",
+         "Copa Maria Bonita Feminino", "2026-12-21T18:45:00Z",
+         "Globo (Nordeste), Globoplay, TV FPF, Canal GOAT e Canal GOL Brasil", "Brasil"),
+        ("2026-12-21", "Piripiri", "ABC/União",
+         "Copa Maria Bonita Feminino", "2026-12-21T23:30:00Z",
+         "TV FPF, Canal GOAT e Canal GOL Brasil", "Brasil"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2318,6 +2372,26 @@ def jogos():
         ("2026-12-20", "estrela", "maritimo"): "",
         ("2026-12-20", "santa clara", "guimaraes"): "YouTube da ESPN Brasil e Disney+",
         ("2026-12-20", "boca", "tevez"): "ESPN e Disney+",
+        # 2026-12-21 conferido na agenda do dia (horário de
+        # Brasília): semifinais da Copa Maria Bonita, LaLiga
+        # CazéTV/SportyNet (ESPN não tem mais LaLiga), Português
+        # ESPN 4, Premier League ESPN, Turco ESPN 3 e Saudita
+        # jogo a jogo. Mumbai City x Inter Kashi é 11h de
+        # Brasília (19h30 na Índia), não 08h30 da grade.
+        ("2026-12-21", "macarthur", "central coast"): "YouTube",
+        ("2026-12-21", "mumbai", "inter kashi"): "YouTube",
+        ("2026-12-21", "al riyadh", "al hilal"): "BandSports, Canal GOAT e OneFootball",
+        ("2026-12-21", "wolfsburg", "union berlin"): "DAZN",
+        ("2026-12-21", "trabzonspor", "kocaelispor"): "ESPN 3 e Disney+",
+        ("2026-12-21", "al ittihad", "al shabab"): "Canal GOAT, XSports e sportv2",
+        ("2026-12-21", "bristol", "nottingham"): "YouTube",
+        ("2026-12-21", "sport", "sampaio"): "Globo (Nordeste), Globoplay, TV FPF, Canal GOAT e Canal GOL Brasil",
+        ("2026-12-21", "rio ave", "benfica"): "ESPN 4 e Disney+",
+        ("2026-12-21", "celta", "eldense"): "DAZN",
+        ("2026-12-21", "athletic", "betis"): "CazéTV, SportyNet e YouTube",
+        ("2026-12-21", "chelsea", "aston villa"): "ESPN e Disney+",
+        ("2026-12-21", "famalicao", "porto"): "ESPN 4 e Disney+",
+        ("2026-12-21", "piripiri", "abc"): "TV FPF, Canal GOAT e Canal GOL Brasil",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
