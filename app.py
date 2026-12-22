@@ -384,12 +384,48 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-21): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-22): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Marcha das Onças", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt37042061/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37042061/img",
+         "imdb_id": "tt37042061", "tipo": "movie",
+         "sinopse": "Documentário brasileiro narrado por Fernanda Torres, dirigido por Lawrence Wahba: no Pantanal, na região do Encontro das Águas, uma família de onças-pintadas protege seu território há gerações. A matriarca Patrícia apresenta os netos Marcela e Rio, do nascimento à vida adulta, em cinco anos de filmagem.",
+         "lancamento": "2026-12-22", "aliases": ["marcha das oncas", "march of the jaguars"]},
+        {"titulo": "Protocolo de Extermínio", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt32268691/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32268691/img",
+         "imdb_id": "tt32268691", "tipo": "movie",
+         "sinopse": "Thriller de ação de Adam Wingard com Adria Arjona: Celeste, veterana do Exército e atiradora de elite, vive com a filha num parque de trailers no deserto até supersoldados geneticamente modificados escaparem de uma instalação secreta e colocarem as duas na mira. Com Dan Stevens, Rebecca Hall e Alex Pereira.",
+         "lancamento": "2026-12-22", "aliases": ["protocolo de exterminio", "onslaught"]},
+        {"titulo": "Oz Pearlman: Magic of the Mind", "ano": "2026",
+         "capa": "https://i.ytimg.com/vi/ck3tVfxhQSE/maxresdefault.jpg",
+         "fundo": "https://i.ytimg.com/vi/ck3tVfxhQSE/maxresdefault.jpg",
+         "imdb_id": "tt42003594", "tipo": "movie",
+         "sinopse": "Especial interativo do mentalista Oz Pearlman: no palco do Brooklyn Paramount, em Nova York, ele apresenta números de leitura de pensamento e ilusionismo com a plateia do teatro e também com quem assiste de casa, misturando magia e comédia.",
+         "lancamento": "2026-12-22", "aliases": ["oz pearlman magic of the mind", "oz pearlman", "magic of the mind"]},
+        {"titulo": "A Grande Aposta", "ano": "2015",
+         "capa": "https://images.metahub.space/poster/small/tt1596363/img",
+         "fundo": "https://images.metahub.space/background/medium/tt1596363/img",
+         "imdb_id": "tt1596363", "tipo": "movie",
+         "sinopse": "Drama de Adam McKay com Christian Bale, Steve Carell, Ryan Gosling e Brad Pitt: um grupo de investidores percebe a fragilidade do mercado imobiliário americano e aposta contra o sistema antes da crise financeira de 2008.",
+         "lancamento": "2026-12-22", "aliases": ["a grande aposta", "the big short"]},
+        {"titulo": "Um Dia, Um Gato", "ano": "1963",
+         "capa": "https://images.metahub.space/poster/small/tt0056844/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0056844/img",
+         "imdb_id": "tt0056844", "tipo": "movie",
+         "sinopse": "Clássico tchecoslovaco de Vojtěch Jasný, premiado em Cannes: um gato de óculos chega a uma cidadezinha e, quando tira o acessório, as pessoas mudam de cor e revelam sentimentos e intenções que tentavam esconder.",
+         "lancamento": "2026-12-22", "aliases": ["um dia um gato", "the cassandra cat", "when the cat comes", "az prijde kocour"]},
+        {"titulo": "The Beach Boys", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt31922530/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31922530/img",
+         "imdb_id": "tt31922530", "tipo": "movie",
+         "sinopse": "Documentário sobre os Beach Boys: a formação da banda californiana, as harmonias vocais que marcaram gerações e a trajetória do grupo, com entrevistas e imagens de arquivo.",
+         "lancamento": "2026-12-21", "aliases": ["the beach boys"]},
         {"titulo": "Alien: Romulus", "ano": "2024",
          "capa": "https://images.metahub.space/poster/small/tt18412256/img",
          "fundo": "https://images.metahub.space/background/medium/tt18412256/img",
@@ -806,6 +842,30 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "A Bordo: Rota de Risco", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt22299034/img",
+         "fundo": "https://images.metahub.space/background/medium/tt22299034/img",
+         "imdb_id": "tt22299034", "tipo": "series",
+         "sinopse": "Minissérie britânica de suspense em 6 episódios com Katherine Kelly: Jo Conran, comissária de bordo e mãe solo, é chantageada por uma organização criminosa e obrigada a transportar drogas nos voos para proteger o filho, preso na Bulgária por um assassinato que diz não ter cometido.",
+         "lancamento": "2026-12-22", "aliases": ["a bordo rota de risco", "a bordo", "in flight"]},
+        {"titulo": "Emergency Room 24 Hours", "ano": "1999",
+         "capa": "https://images.metahub.space/poster/small/tt0989779/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0989779/img",
+         "imdb_id": "tt0989779", "tipo": "series",
+         "sinopse": "Drama médico japonês: a rotina intensa de uma equipe de emergência hospitalar, entre casos urgentes, decisões em segundos e a vida de quem salva vidas todos os dias. Chegam as temporadas 1 a 5.",
+         "lancamento": "2026-12-21", "aliases": ["emergency room 24 hours"]},
+        {"titulo": "Hirugao", "ano": "2014",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/159/399048.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/159/399048.jpg",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "Drama japonês: duas donas de casa, presas a casamentos sem paixão, se envolvem em relacionamentos extraconjugais durante as tardes dos dias úteis, entre desejo, culpa e a busca por uma vida própria.",
+         "lancamento": "2026-12-21", "aliases": ["hirugao", "hirugao love affairs in the afternoon"]},
+        {"titulo": "The Confidence Man JP", "ano": "2018",
+         "capa": "https://images.metahub.space/poster/small/tt8258938/img",
+         "fundo": "https://images.metahub.space/background/medium/tt8258938/img",
+         "imdb_id": "tt8258938", "tipo": "series",
+         "sinopse": "Série japonesa de comédia e golpes: um trio de vigaristas monta planos elaborados, com disfarces e encenações, para tirar dinheiro de empresários e criminosos gananciosos.",
+         "lancamento": "2026-12-21", "aliases": ["the confidence man jp", "confidence man jp"]},
         {"titulo": "Galileo", "ano": "2007",
          "capa": "https://images.metahub.space/poster/small/tt1118526/img",
          "fundo": "https://images.metahub.space/background/medium/tt1118526/img",
@@ -1120,6 +1180,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-09", "aliases": ["rauls"]},
     ],
     "novela": [
+        {"titulo": "Deus Nos Acuda", "ano": "1992",
+         "capa": "https://images.metahub.space/poster/small/tt0202726/img",
+         "fundo": "https://images.metahub.space/background/medium/tt0202726/img",
+         "imdb_id": "tt0202726", "tipo": "series",
+         "sinopse": "Clássico de Silvio de Abreu que voltou completo, com os 178 capítulos: o anjo Celestina, vivido por Dercy Gonçalves, recebe a missão de tornar uma brasileira mais honesta e escolhe a golpista Maria Escandalosa, de Claudia Raia, que se apaixona por um milionário. As melhores novelas você acompanha aqui na Netplay TV.",
+         "lancamento": "2026-12-21", "aliases": ["deus nos acuda"]},
         {"titulo": "Carminha de Avenida Brasil", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt2303077/img",
          "fundo": "https://images.metahub.space/background/medium/tt2303077/img",
@@ -2143,6 +2209,15 @@ def jogos():
         ("2026-12-21", "Piripiri", "ABC/União",
          "Copa Maria Bonita Feminino", "2026-12-21T23:30:00Z",
          "TV FPF, Canal GOAT e Canal GOL Brasil", "Brasil"),
+        ("2026-12-22", "Confiança", "CRB Sub-20",
+         "Amistoso de pré-temporada", "2026-12-22T18:00:00Z",
+         "", "Brasil"),
+        ("2026-12-22", "União São João", "Lemense",
+         "Amistoso de pré-temporada", "2026-12-22T22:00:00Z",
+         "", "Brasil"),
+        ("2026-12-22", "Uberlândia", "URT",
+         "Amistoso de pré-temporada", "2026-12-22T23:00:00Z",
+         "", "Brasil"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2160,6 +2235,10 @@ def jogos():
     # Vitesse foi adiado para 19/12 pela KNVB e Querétaro x Puebla
     # aparecia também às 09h de Brasília, quando o amistoso é um só.
     _jogos_excluir_dia = {
+        ("2026-12-22", "orlando pirates", "polokwane", ""),
+        ("2026-12-22", "es tunis", "es zarzis", ""),
+        ("2026-12-22", "", "malatya ys", ""),
+        ("2026-12-22", "adana 01", "amedspor", ""),
         ("2026-12-18", "abc", "retro", ""),
         ("2026-12-18", "almere", "vitesse", ""),
         ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
@@ -2392,6 +2471,18 @@ def jogos():
         ("2026-12-21", "chelsea", "aston villa"): "ESPN e Disney+",
         ("2026-12-21", "famalicao", "porto"): "ESPN 4 e Disney+",
         ("2026-12-21", "piripiri", "abc"): "TV FPF, Canal GOAT e Canal GOL Brasil",
+        # 2026-12-22 conferido na agenda do dia (horário de
+        # Brasília): sem jogo oficial brasileiro (final da Copa
+        # Maria Bonita e Supercopa Saudita são 23/12); final da
+        # Supercopa Italiana no SportyNet, Português jogo a jogo,
+        # Índia e final do Mexicano Feminino no YouTube.
+        ("2026-12-22", "bengaluru", "punjab"): "YouTube da Indian Super League",
+        ("2026-12-22", "goa", "mohun"): "YouTube da Indian Super League",
+        ("2026-12-22", "braga", "academico"): "ESPN 4 e Disney+",
+        ("2026-12-22", "internazionale", "lazio"): "SportyNet e YouTube da SportyNet",
+        ("2026-12-22", "sporting", "estoril"): "ESPN e Disney+",
+        ("2026-12-22", "mansfield", "leyton"): "",
+        ("2026-12-22", "america", "monterrey"): "YouTube da Liga Femenil BBVA",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
