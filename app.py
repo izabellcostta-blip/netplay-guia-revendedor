@@ -384,12 +384,24 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-25): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-26): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "The King's Trust", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt37379455/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37379455/img",
+         "imdb_id": "tt37379455", "tipo": "movie",
+         "sinopse": "Documentário da Netflix com Idris Elba e o rei Charles III: os 50 anos da fundação The King's Trust, criada pelo rei em 1976 para apoiar jovens, contados também por quem foi ajudado por ela — incluindo o próprio Elba, que recebeu uma bolsa aos 16 anos.",
+         "lancamento": "2026-12-26", "aliases": ["the king s trust", "the trust", "the kings trust"]},
+        {"titulo": "Zona de Risco", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt19864802/img",
+         "fundo": "https://images.metahub.space/background/medium/tt19864802/img",
+         "imdb_id": "tt19864802", "tipo": "movie",
+         "sinopse": "Ação de William Eubank: após uma emboscada nas Filipinas, o oficial Kinney fica isolado em território hostil e depende das orientações de Reaper, piloto de drone, para sair vivo em 48 horas. Com Liam Hemsworth, Russell Crowe, Luke Hemsworth e Milo Ventimiglia.",
+         "lancamento": "2026-12-26", "aliases": ["zona de risco", "land of bad"]},
         {"titulo": "Missão Cruzada 2", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt38958590/img",
          "fundo": "https://images.metahub.space/background/medium/tt38958590/img",
@@ -998,6 +1010,42 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Animais Excêntricos", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt50930548/img",
+         "fundo": "https://images.metahub.space/background/medium/tt50930548/img",
+         "imdb_id": "tt50930548", "tipo": "series",
+         "sinopse": "Série documental da National Geographic em 3 episódios, narrada e produzida por Ryan Reynolds: os animais mais estranhos do planeta, da aranha vegetariana aos pinguins que escorregam nas pedras, filmados em cinco continentes.",
+         "lancamento": "2026-12-26", "aliases": ["animais excentricos", "animal oddballs"]},
+        {"titulo": "Joia Sagrada", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt41939482/img",
+         "fundo": "https://images.metahub.space/background/medium/tt41939482/img",
+         "imdb_id": "tt41939482", "tipo": "series",
+         "sinopse": "Episódio 7: drama histórico coreano com Ahn Bo-hyun e Claudia Kim — na Coreia do século XIII, uma expedição parte em busca de uma joia sagrada perdida, entre guerra, fé e ambição.",
+         "lancamento": "2026-12-26", "aliases": ["joia sagrada", "sacred jewel"]},
+        {"titulo": "A Dália Roxa", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt37140489/img",
+         "fundo": "https://images.metahub.space/background/medium/tt37140489/img",
+         "imdb_id": "tt37140489", "tipo": "series",
+         "sinopse": "Episódio 6: drama chinês com Alyssa Chia e Chen Jingke — uma empresária recém-divorciada, após traição e o colapso do negócio, se envolve com um ex-atleta endividado em meio a conflitos familiares.",
+         "lancamento": "2026-12-26", "aliases": ["a dalia roxa", "purple dahlia"]},
+        {"titulo": "Cook Like an Italian with Gabe Bertaccini", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt50741252/img",
+         "fundo": "https://images.metahub.space/background/medium/tt50741252/img",
+         "imdb_id": "tt50741252", "tipo": "series",
+         "sinopse": "Estreia da série culinária do Food Network: o chef Gabe Bertaccini ensina receitas italianas de verdade, com ingredientes simples, técnica e muita história de família à mesa.",
+         "lancamento": "2026-12-26", "aliases": ["cook like an italian", "cook like an italian with gabe bertaccini", "gabe bertaccini"]},
+        {"titulo": "Só Acontece na Flórida", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt33745056/img",
+         "fundo": "https://images.metahub.space/background/medium/tt33745056/img",
+         "imdb_id": "tt33745056", "tipo": "series",
+         "sinopse": "Episódio 4 da 3ª temporada: histórias reais e absurdas da Flórida reconstituídas por atores e comediantes, com casos que vão de kitesurfe em furacão a travessia do Atlântico numa roda de hamster.",
+         "lancamento": "2026-12-26", "aliases": ["it's florida, man", "its florida man", "so acontece na florida"]},
+        {"titulo": "Chibi Tiny Tales", "ano": "2020",
+         "capa": "https://images.metahub.space/poster/small/tt21204640/img",
+         "fundo": "https://images.metahub.space/background/medium/tt21204640/img",
+         "imdb_id": "tt21204640", "tipo": "series",
+         "sinopse": "Novo episódio da 8ª temporada: curtas animados com os personagens da Disney em versão chibi, em aventuras rapidinhas e sem falas, perfeitas para a criançada.",
+         "lancamento": "2026-12-26", "aliases": ["chibi tiny tales"]},
         {"titulo": "Harry Potter e a Pedra Filosofal", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt13918446/img",
          "fundo": "https://images.metahub.space/background/medium/tt13918446/img",
@@ -1178,12 +1226,6 @@ _LANCAMENTOS_RECENTES = {
          "imdb_id": "tt4406178", "tipo": "series",
          "sinopse": "Episódio final da 4ª temporada: Marian parte secretamente para a Filadélfia e a ausência repentina dela provoca uma série de acontecimentos que afetam as famílias van Rhijn e Russell na alta sociedade de Nova York.",
          "lancamento": "2026-12-20", "aliases": ["the gilded age", "a idade dourada"]},
-        {"titulo": "Só Acontece na Flórida", "ano": "2024",
-         "capa": "https://images.metahub.space/poster/small/tt33745056/img",
-         "fundo": "https://images.metahub.space/background/medium/tt33745056/img",
-         "imdb_id": "tt33745056", "tipo": "series",
-         "sinopse": "Episódio 3 da 3ª temporada: histórias reais e absurdas da Flórida reconstituídas por atores e comediantes, com casos que vão de kitesurfe em furacão a travessia do Atlântico numa roda de hamster.",
-         "lancamento": "2026-12-19", "aliases": ["it's florida, man", "its florida man", "so acontece na florida"]},
         {"titulo": "Sorry for Your Loss", "ano": "2018",
          "capa": "https://images.metahub.space/poster/small/tt8000638/img",
          "fundo": "https://images.metahub.space/background/medium/tt8000638/img",
@@ -1196,12 +1238,6 @@ _LANCAMENTOS_RECENTES = {
          "imdb_id": "tt21248600", "tipo": "series",
          "sinopse": "5ª temporada da animação infantil da Disney: personagens queridos das séries do canal aparecem em versão chibi, pequenininhos e fofos, em histórias curtas e divertidas.",
          "lancamento": "2026-12-19", "aliases": ["chibiverse"]},
-        {"titulo": "Chibi Tiny Tales", "ano": "2020",
-         "capa": "https://images.metahub.space/poster/small/tt21204640/img",
-         "fundo": "https://images.metahub.space/background/medium/tt21204640/img",
-         "imdb_id": "tt21204640", "tipo": "series",
-         "sinopse": "Novos episódios da 8ª temporada: curtas animados com os personagens da Disney em versão chibi, em aventuras rapidinhas e sem falas, perfeitas para a criançada.",
-         "lancamento": "2026-12-19", "aliases": ["chibi tiny tales"]},
         {"titulo": "Tulsa King", "ano": "2022",
          "capa": "https://images.metahub.space/poster/small/tt16358384/img",
          "fundo": "https://images.metahub.space/background/medium/tt16358384/img",
@@ -2185,8 +2221,12 @@ def jogos():
                 # Fontes traduzem nomes (Freiburgo/Freiburg, Espanha/Spain):
                 # mesmo horário + um dos times igual = mesma partida.
                 outro_tmp = parse_hora(atual.get("hora"))
-                um_igual = (mesmo_time(atual["casa"], item["casa"]) or mesmo_time(atual["fora"], item["fora"])
-                            or mesmo_time(atual["casa"], item["fora"]) or mesmo_time(atual["fora"], item["casa"]))
+                # Só mesmo lado: Dundee x St. Mirren e Falkirk x
+                # Dundee United (26/12, mesmo horário) são jogos
+                # diferentes, embora "Dundee" seja subconjunto de
+                # "Dundee United" no lado oposto.
+                um_igual = (mesmo_time(atual["casa"], item["casa"])
+                            or mesmo_time(atual["fora"], item["fora"]))
                 if not (quando and outro_tmp and abs((quando - outro_tmp).total_seconds()) <= 300 and um_igual):
                     continue
             outro = parse_hora(atual.get("hora"))
@@ -2453,6 +2493,16 @@ def jogos():
         ("2026-12-23", "Potiguar de Mossoró", "Sousa",
          "Amistoso de pré-temporada", "2026-12-23T21:00:00Z",
          "", "Brasil"),
+        # 2026-12-26: Boxing Day sem jogo brasileiro; Falkirk x
+        # Dundee United (Escocês, 12h) e Melbourne City x Sydney
+        # FC (Australiano Feminino, 01h15 no Canal GOL Brasil)
+        # não vieram das fontes internacionais.
+        ("2026-12-26", "Falkirk", "Dundee United",
+         "SPFL Premiership", "2026-12-26T15:00:00Z",
+         "", "Escócia"),
+        ("2026-12-26", "Melbourne City Women", "Sydney FC Women",
+         "A-League Women", "2026-12-26T04:15:00Z",
+         "Canal GOL Brasil", "Austrália"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2488,6 +2538,14 @@ def jogos():
         # Ironi Modiin x Hapoel Ramat Gan aparecia duplicado
         # abreviado (Ironi Modi'in x H Ramat Gan, mesmo horário).
         ("2026-12-25", "ironi modi", "h ramat gan", ""),
+        # 2026-12-26: duplicados abreviados (Folkestone x
+        # Dover, King's Lynn x Spalding, US Ben Guerdane x
+        # Espérance de Tunis e Union Touarga x Renaissance
+        # Zemamra apareciam duas vezes no mesmo horário).
+        ("2026-12-26", "folkenstone", "dover afc", ""),
+        ("2026-12-26", "king's lynn town", "spalding utd", ""),
+        ("2026-12-26", "usbg", "esperance", ""),
+        ("2026-12-26", "uts", "rca zemamra", ""),
         ("2026-12-18", "abc", "retro", ""),
         ("2026-12-18", "almere", "vitesse", ""),
         ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
@@ -2752,6 +2810,43 @@ def jogos():
         # confirmado ficam sem canal (sem inventar).
         ("2026-12-24", "teuta", "egnatia"): "DAZN",
         ("2026-12-24", "dinamo", "tirana"): "DAZN",
+        # 2026-12-26 (Boxing Day, agenda brasileira):
+        ("2026-12-26", "aston villa", "leeds"): "ESPN e Disney+",
+        ("2026-12-26", "everton", "sunderland"): "YouTube da ESPN Brasil e Disney+ Premium",
+        ("2026-12-26", "fulham", "brighton"): "ESPN e Disney+",
+        ("2026-12-26", "ipswich", "brentford"): "ESPN 4 e Disney+",
+        ("2026-12-26", "tottenham", "bournemouth"): "Disney+ Premium",
+        ("2026-12-26", "hull", "liverpool"): "ESPN e Disney+",
+        ("2026-12-26", "newcastle", "manchester city"): "ESPN e Disney+",
+        ("2026-12-26", "sheffield united", "middlesbrough"): "ESPN 4 e Disney+",
+        ("2026-12-26", "blackburn", "birmingham"): "ESPN 2 e Disney+",
+        ("2026-12-26", "peterborough", "wycombe"): "Disney+ Premium",
+        ("2026-12-26", "club brugge", "charleroi"): "DAZN",
+        ("2026-12-26", "celtic", "motherwell"): "YouTube do Canal GOL Brasil",
+        ("2026-12-26", "kilmarnock", "rangers"): "YouTube do Canal GOL Brasil",
+        ("2026-12-26", "western sydney", "newcastle jets"): "YouTube da A-Leagues",
+        ("2026-12-26", "trefelin", "briton ferry"): "YouTube do Sgorio",
+        ("2026-12-26", "bolton", "burnley"): "",
+        ("2026-12-26", "cardiff", "millwall"): "",
+        ("2026-12-26", "charlton", "southampton"): "",
+        ("2026-12-26", "lincoln", "west bromwich"): "",
+        ("2026-12-26", "portsmouth", "watford"): "",
+        ("2026-12-26", "preston", "derby"): "",
+        ("2026-12-26", "queens park", "bristol"): "",
+        ("2026-12-26", "stoke", "wrexham"): "",
+        ("2026-12-26", "west ham", "norwich"): "",
+        ("2026-12-26", "wolverhampton", "swansea"): "",
+        ("2026-12-26", "bradford", "stockport"): "",
+        ("2026-12-26", "burton", "sheffield wednesday"): "",
+        ("2026-12-26", "doncaster", "wigan"): "",
+        ("2026-12-26", "huddersfield", "blackpool"): "",
+        ("2026-12-26", "leicester", "wimbledon"): "",
+        ("2026-12-26", "luton", "bromley"): "",
+        ("2026-12-26", "mansfield", "barnsley"): "",
+        ("2026-12-26", "milton keynes", "leyton"): "",
+        ("2026-12-26", "notts", "cambridge"): "",
+        ("2026-12-26", "oxford", "plymouth"): "",
+        ("2026-12-26", "stevenage", "reading"): "",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
