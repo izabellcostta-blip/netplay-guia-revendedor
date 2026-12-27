@@ -384,12 +384,30 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-26): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-27): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Os Rivais de Amziah King", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt27706593/img",
+         "fundo": "https://images.metahub.space/background/medium/tt27706593/img",
+         "imdb_id": "tt27706593", "tipo": "movie",
+         "sinopse": "Drama de Andrew Patterson com Matthew McConaughey: Amziah King, músico de bluegrass e apicultor no interior de Oklahoma, tenta reconstruir o vínculo com a filha adotiva que voltou de surpresa, enquanto rivais do negócio de mel ameaçam destruir tudo o que ele construiu. Com Kurt Russell e Angelina LookingGlass.",
+         "lancamento": "2026-12-27", "aliases": ["os rivais de amziah king", "the rivals of amziah king"]},
+        {"titulo": "A Mulher no Jardim", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt31314296/img",
+         "fundo": "https://images.metahub.space/background/medium/tt31314296/img",
+         "imdb_id": "tt31314296", "tipo": "movie",
+         "sinopse": "Terror psicológico de Jaume Collet-Serra: Ramona, mãe devastada pelo luto, vê uma mulher misteriosa de preto surgir no jardim de casa e se aproximar cada vez mais, colocando ela e os filhos em perigo. Com Danielle Deadwyler e Okwui Okpokwasili.",
+         "lancamento": "2026-12-27", "aliases": ["a mulher no jardim", "the woman in the yard"]},
+        {"titulo": "Miya Biwi Raazi Ki Karange Paaji", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt34356372/img",
+         "fundo": "https://images.metahub.space/background/medium/tt34356372/img",
+         "imdb_id": "tt34356372", "tipo": "movie",
+         "sinopse": "Comédia romântica punjabi de Harry Mehta: um casal recém-casado vive se desentendendo, e o bem-humorado Paaji entra em cena para tentar reconciliar os dois entre confusões de família. Com Yuvraaj Hans e Shehnaz Sehar.",
+         "lancamento": "2026-12-27", "aliases": ["miya biwi raazi ki karange paaji"]},
         {"titulo": "The King's Trust", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt37379455/img",
          "fundo": "https://images.metahub.space/background/medium/tt37379455/img",
@@ -1010,6 +1028,30 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Os Assassinatos de Åre", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt23664162/img",
+         "fundo": "https://images.metahub.space/background/medium/tt23664162/img",
+         "imdb_id": "tt23664162", "tipo": "series",
+         "sinopse": "2ª temporada completa, com 6 episódios: um ano depois da primeira temporada, com o Natal se aproximando na estação de esqui sueca de Åre, a policial Hanna Ahlander e Daniel Lindskog encaram dois novos casos. Com Carla Sehn e Kardo Razzazi, dos livros de Viveca Sten.",
+         "lancamento": "2026-12-27", "aliases": ["os assassinatos de are", "the are murders", "aremorden"]},
+        {"titulo": "Blue Box", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt32639706/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32639706/img",
+         "imdb_id": "tt32639706", "tipo": "series",
+         "sinopse": "Episódio 12 da 2ª temporada, o final da temporada: Taiki decide o torneio de calouros de badminton e a história avança para o Dia dos Namorados, com Chinatsu e Ayame preparando chocolates pensando em alguém especial.",
+         "lancamento": "2026-12-27", "aliases": ["blue box", "ao no hako"]},
+        {"titulo": "Spirit Circle", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt50591156/img",
+         "fundo": "https://images.metahub.space/background/medium/tt50591156/img",
+         "imdb_id": "tt50591156", "tipo": "series",
+         "sinopse": "Estreia do anime, com os episódios 1 a 7 de uma vez: Fuuta Okeya, garoto comum de 14 anos que enxerga espíritos, descobre que o espírito que o acompanha guarda segredos de suas vidas passadas.",
+         "lancamento": "2026-12-27", "aliases": ["spirit circle"]},
+        {"titulo": "Ludwig", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt27846061/img",
+         "fundo": "https://images.metahub.space/background/medium/tt27846061/img",
+         "imdb_id": "tt27846061", "tipo": "series",
+         "sinopse": "Especial de Natal: John Ludwig Taylor, o criador de quebra-cabeças que se passa pelo irmão detetive, investiga um assassinato num hotel natalino isolado pela neve em Yorkshire, com David Suchet entre os suspeitos. Com David Mitchell.",
+         "lancamento": "2026-12-27", "aliases": ["ludwig"]},
         {"titulo": "Animais Excêntricos", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt50930548/img",
          "fundo": "https://images.metahub.space/background/medium/tt50930548/img",
@@ -1020,14 +1062,14 @@ _LANCAMENTOS_RECENTES = {
          "capa": "https://images.metahub.space/poster/small/tt41939482/img",
          "fundo": "https://images.metahub.space/background/medium/tt41939482/img",
          "imdb_id": "tt41939482", "tipo": "series",
-         "sinopse": "Episódio 7: drama histórico coreano com Ahn Bo-hyun e Claudia Kim — na Coreia do século XIII, uma expedição parte em busca de uma joia sagrada perdida, entre guerra, fé e ambição.",
-         "lancamento": "2026-12-26", "aliases": ["joia sagrada", "sacred jewel"]},
+         "sinopse": "Episódio 8: drama histórico coreano com Ahn Bo-hyun e Claudia Kim — na Coreia do século XIII, uma expedição parte em busca de uma joia sagrada perdida, entre guerra, fé e ambição.",
+         "lancamento": "2026-12-27", "aliases": ["joia sagrada", "sacred jewel"]},
         {"titulo": "A Dália Roxa", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt37140489/img",
          "fundo": "https://images.metahub.space/background/medium/tt37140489/img",
          "imdb_id": "tt37140489", "tipo": "series",
-         "sinopse": "Episódio 6: drama chinês com Alyssa Chia e Chen Jingke — uma empresária recém-divorciada, após traição e o colapso do negócio, se envolve com um ex-atleta endividado em meio a conflitos familiares.",
-         "lancamento": "2026-12-26", "aliases": ["a dalia roxa", "purple dahlia"]},
+         "sinopse": "Episódio 7: drama chinês com Alyssa Chia e Chen Jingke — uma empresária recém-divorciada, após traição e o colapso do negócio, se envolve com um ex-atleta endividado em meio a conflitos familiares.",
+         "lancamento": "2026-12-27", "aliases": ["a dalia roxa", "purple dahlia"]},
         {"titulo": "Cook Like an Italian with Gabe Bertaccini", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt50741252/img",
          "fundo": "https://images.metahub.space/background/medium/tt50741252/img",
@@ -2503,6 +2545,26 @@ def jogos():
         ("2026-12-26", "Melbourne City Women", "Sydney FC Women",
          "A-League Women", "2026-12-26T04:15:00Z",
          "Canal GOL Brasil", "Austrália"),
+        # 2026-12-27: no Brasil, Jogo dos Artistas 16h e Jogo das
+        # Estrelas de Zico 18h no Pacaembu (sportv e ge TV) e a
+        # final da Supercopa Maranhense IAPE x Olímpia/Araioses
+        # às 16h no Nhozinho Santos, sem transmissão em vídeo
+        # confirmada; feminino marroquino 12h na DAZN.
+        ("2026-12-27", "Jogo dos Artistas", "Amigos de Zico",
+         "Amistoso festivo", "2026-12-27T19:00:00Z",
+         "sportv e ge TV", "Brasil"),
+        ("2026-12-27", "Amigos de Zico", "Estrelas do Futebol",
+         "Jogo das Estrelas", "2026-12-27T21:00:00Z",
+         "sportv e ge TV", "Brasil"),
+        ("2026-12-27", "IAPE", "Olímpia/Araioses",
+         "Supercopa Maranhense", "2026-12-27T19:00:00Z",
+         "", "Brasil"),
+        ("2026-12-27", "Sporting Casablanca Women", "US Sidi Slimane Women",
+         "Campeonato Marroquino Feminino", "2026-12-27T15:00:00Z",
+         "DAZN", "Marrocos"),
+        ("2026-12-27", "Hilal Témara Women", "Raja Ait Iazza Women",
+         "Campeonato Marroquino Feminino", "2026-12-27T15:00:00Z",
+         "DAZN", "Marrocos"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2546,6 +2608,11 @@ def jogos():
         ("2026-12-26", "king's lynn town", "spalding utd", ""),
         ("2026-12-26", "usbg", "esperance", ""),
         ("2026-12-26", "uts", "rca zemamra", ""),
+        # 2026-12-27: Arábia Saudita x Catar foi cancelado e
+        # ESZ x ES Sahel é o mesmo ES Zarzis x Étoile du Sahel
+        # abreviado, no mesmo horário.
+        ("2026-12-27", "saudi arabia", "qatar", ""),
+        ("2026-12-27", "esz", "es sahel", ""),
         ("2026-12-18", "abc", "retro", ""),
         ("2026-12-18", "almere", "vitesse", ""),
         ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
@@ -2847,6 +2914,33 @@ def jogos():
         ("2026-12-26", "notts", "cambridge"): "",
         ("2026-12-26", "oxford", "plymouth"): "",
         ("2026-12-26", "stevenage", "reading"): "",
+        # 2026-12-27 (agenda brasileira): Premier League jogo a
+        # jogo (Palace x Arsenal é CazéTV e Disney+, não ESPN),
+        # Português no YouTube da ESPN Brasil, Belga só
+        # Anderlecht e Gent na DAZN, Escocês no Canal GOL Brasil,
+        # Champions Asiática ESPN 4, Série B italiana só
+        # Modena x Palermo no SportyNet, Supercopa da Albânia
+        # DAZN e Australiano (masculino e feminino) no Canal
+        # GOL Brasil; os demais sem canal confirmado ficam sem.
+        ("2026-12-27", "coventry", "chelsea"): "ESPN e Disney+",
+        ("2026-12-27", "conventry", "chelsea"): "ESPN e Disney+",
+        ("2026-12-27", "manchester united", "nottingham"): "ESPN e Disney+",
+        ("2026-12-27", "crystal palace", "arsenal"): "CazéTV e Disney+",
+        ("2026-12-27", "santa clara", "estrela"): "YouTube da ESPN Brasil e Disney+",
+        ("2026-12-27", "heart", "hibernian"): "YouTube do Canal GOL Brasil",
+        ("2026-12-27", "anderlecht", "sint-truidense"): "DAZN",
+        ("2026-12-27", "gent", "antwerp"): "DAZN",
+        ("2026-12-27", "genk", "lommel"): "",
+        ("2026-12-27", "mechelen", "zulte"): "",
+        ("2026-12-27", "al nassr", "al wasl"): "ESPN 4 e Disney+",
+        ("2026-12-27", "modena", "palermo"): "SportyNet e YouTube da SportyNet",
+        ("2026-12-27", "egnatia", "dinamo"): "DAZN",
+        ("2026-12-27", "melbourne city", "sydney"): "YouTube do Canal GOL Brasil",
+        ("2026-12-27", "melbourne city", "auckland"): "YouTube do Canal GOL Brasil",
+        ("2026-12-27", "adelaide united fc", "central coast"): "YouTube do Canal GOL Brasil",
+        ("2026-12-27", "iape", "olimpia"): "",
+        ("2026-12-27", "sporting casablanca", "sidi slimane"): "DAZN",
+        ("2026-12-27", "hilal temara", "raja ait"): "DAZN",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
@@ -2859,9 +2953,18 @@ def jogos():
             if _d == dia and _a in sem_acento(item["casa"]) and _b in sem_acento(item["fora"]):
                 item["hora"] = _hora
     for item in eventos:
+        if item["casa"].startswith("Conventry"):
+            item["casa"] = item["casa"].replace("Conventry", "Coventry", 1)
+        if item["fora"].startswith("Conventry"):
+            item["fora"] = item["fora"].replace("Conventry", "Coventry", 1)
         for (_d, _a, _b), _canal in _canal_exato_dia.items():
             if _d == dia and _a in sem_acento(item["casa"]) and _b in sem_acento(item["fora"]):
                 item["onde_assistir"] = _canal
+        # Adelaide x Central Coast feminino é no YouTube da
+        # A-Leagues; o masculino, no Canal GOL Brasil.
+        if dia == "2026-12-27" and "adelaide" in sem_acento(item["casa"]) \
+                and "women" in (item.get("liga") or "").lower():
+            item["onde_assistir"] = "YouTube da A-Leagues"
 
     # Cascata de escudo (Iza, 2026-12-10): todo time com logo, nunca
     # círculo vazio. O que as fontes do dia não trouxeram, busca no
