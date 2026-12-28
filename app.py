@@ -384,12 +384,30 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-27): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-28): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "Mortal Kombat II", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt17490712/img",
+         "fundo": "https://images.metahub.space/background/medium/tt17490712/img",
+         "imdb_id": "tt17490712", "tipo": "movie",
+         "sinopse": "Ação de Simon McQuoid: os campeões da Terra voltam ao torneio Mortal Kombat, agora com Johnny Cage, vivido por Karl Urban, ao lado de Liu Kang, Sonya, Jax e Kitana contra as forças de Shao Kahn. Com Adeline Rudolph, Jessica McNamee, Josh Lawson e Hiroyuki Sanada.",
+         "lancamento": "2026-12-28", "aliases": ["mortal kombat ii", "mortal kombat 2"]},
+        {"titulo": "Meu Encontro com Golfinhos", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt52718868/img",
+         "fundo": "https://images.metahub.space/background/medium/tt52718868/img",
+         "imdb_id": "tt52718868", "tipo": "movie",
+         "sinopse": "Documentário da Netflix: por mais de 15 anos, a bióloga marinha Angela Ziltener mergulhou com golfinhos selvagens no Mar Vermelho, no Egito, registrando a inteligência, a comunicação e os laços de família desses animais — e as ameaças do turismo e da pesca.",
+         "lancamento": "2026-12-28", "aliases": ["meu encontro com golfinhos", "dolphins my close encounters", "dolphins my close encounter"]},
+        {"titulo": "Zoe, Minha Amiga Morta", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt22022784/img",
+         "fundo": "https://images.metahub.space/background/medium/tt22022784/img",
+         "imdb_id": "tt22022784", "tipo": "movie",
+         "sinopse": "Drama com Sonequa Martin-Green e Ed Harris: Merit, veterana do Afeganistão, volta para casa tentando se reconectar com o pai afastado, enquanto a melhor amiga Zoe, morta em combate, continua aparecendo para ela com conselhos nada convencionais.",
+         "lancamento": "2026-12-28", "aliases": ["zoe minha amiga morta", "my dead friend zoe"]},
         {"titulo": "Os Rivais de Amziah King", "ano": "2025",
          "capa": "https://images.metahub.space/poster/small/tt27706593/img",
          "fundo": "https://images.metahub.space/background/medium/tt27706593/img",
@@ -1028,6 +1046,36 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "One Night in Idaho: Catching a Killer", "ano": "2025",
+         "capa": "https://images.metahub.space/poster/small/tt32810392/img",
+         "fundo": "https://images.metahub.space/background/medium/tt32810392/img",
+         "imdb_id": "tt32810392", "tipo": "series",
+         "sinopse": "2ª temporada, com 3 episódios: a série documental volta ao assassinato de quatro estudantes da Universidade de Idaho, em 2022, agora pelo olhar dos investigadores da cidade pequena que caçaram o culpado, com imagens de câmeras corporais e entrevistas.",
+         "lancamento": "2026-12-28", "aliases": ["one night in idaho", "one night in idaho catching a killer"]},
+        {"titulo": "Making Magic: Bastidores de Harry Potter", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt13918446/img",
+         "fundo": "https://images.metahub.space/background/medium/tt13918446/img",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "Estreia da docussérie de bastidores da nova série Harry Potter, com os episódios 1 e 2: o trabalho de elenco, cenários, figurinos e efeitos práticos que deu vida a Hogwarts, um episódio documental para cada episódio da temporada.",
+         "lancamento": "2026-12-28", "aliases": ["making magic", "making magic bastidores de harry potter", "behind the scenes of harry potter"]},
+        {"titulo": "CoComelon", "ano": "2018",
+         "capa": "https://images.metahub.space/poster/small/tt12427840/img",
+         "fundo": "https://images.metahub.space/background/medium/tt12427840/img",
+         "imdb_id": "tt12427840", "tipo": "series",
+         "sinopse": "16ª temporada: JJ e a família voltam com novas cantigas e histórias curtinhas para os pequenos aprenderem letras, números, sons dos animais e bons hábitos brincando.",
+         "lancamento": "2026-12-28", "aliases": ["cocomelon"]},
+        {"titulo": "Jesse James West", "ano": "2026",
+         "capa": "https://www.whats-on-netflix.com/wp-content/uploads/2026/12/fitness-youtuber-coming-to-netflix.jpg",
+         "fundo": "https://www.whats-on-netflix.com/wp-content/uploads/2026/12/fitness-youtuber-coming-to-netflix.jpg",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "Estreia na Netflix: o criador fitness Jesse James West explora o mundo da saúde, dos treinos e da cultura das academias com desafios malucos, disputas cara a cara e histórias de estilo de vida.",
+         "lancamento": "2026-12-28", "aliases": ["jesse james west"]},
+        {"titulo": "Psyren", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt39181351/img",
+         "fundo": "https://images.metahub.space/background/medium/tt39181351/img",
+         "imdb_id": "tt39181351", "tipo": "series",
+         "sinopse": "Episódio 10, o final da temporada do anime: Ageha e os outros participantes do jogo Psyren encaram a verdade sobre o mundo em ruínas para onde são levados e tentam voltar vivos para casa.",
+         "lancamento": "2026-12-28", "aliases": ["psyren"]},
         {"titulo": "Os Assassinatos de Åre", "ano": "2025",
          "capa": "https://images.metahub.space/poster/small/tt23664162/img",
          "fundo": "https://images.metahub.space/background/medium/tt23664162/img",
@@ -1474,6 +1522,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-09", "aliases": ["rauls"]},
     ],
     "novela": [
+        {"titulo": "Totalmente Demais", "ano": "2015",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/33/83984.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/33/83984.jpg",
+         "imdb_id": "tt5222314", "tipo": "series",
+         "sinopse": "De volta à TV no Globoplay Novelas, às 20h05: Eliza, jovem do interior que fugiu para o Rio, é descoberta pelo agente Arthur e entra num concurso de modelos que muda a vida dela. Com Marina Ruy Barbosa, Fábio Assunção, Felipe Simas e Juliana Paes. As melhores novelas você acompanha aqui na Netplay TV.",
+         "lancamento": "2026-12-28", "aliases": ["totalmente demais"]},
         {"titulo": "Deus Nos Acuda", "ano": "1992",
          "capa": "https://images.metahub.space/poster/small/tt0202726/img",
          "fundo": "https://images.metahub.space/background/medium/tt0202726/img",
@@ -2565,6 +2619,29 @@ def jogos():
         ("2026-12-27", "Hilal Témara Women", "Raja Ait Iazza Women",
          "Campeonato Marroquino Feminino", "2026-12-27T15:00:00Z",
          "DAZN", "Marrocos"),
+        # 2026-12-28: sem jogo brasileiro oficial. Feminino
+        # marroquino 11h, Mali 13h e Gâmbia 13h30, todos na DAZN,
+        # que as fontes internacionais não listaram. Pyramids x
+        # Zamalek foi antecipado para 27/12 e ZED x Smouha passou
+        # para 29/12, não entram hoje.
+        ("2026-12-28", "Union Touarga", "AS FAR Rabat",
+         "Campeonato Marroquino Feminino", "2026-12-28T14:00:00Z",
+         "DAZN", "Marrocos"),
+        ("2026-12-28", "Djoliba", "Bakaridjan",
+         "Campeonato do Mali", "2026-12-28T16:00:00Z",
+         "DAZN", "Mali"),
+        ("2026-12-28", "Stade Malien", "AS Kayes",
+         "Campeonato do Mali", "2026-12-28T16:00:00Z",
+         "DAZN", "Mali"),
+        ("2026-12-28", "Bombada", "Hawks",
+         "Campeonato da Gâmbia", "2026-12-28T16:30:00Z",
+         "DAZN", "Gâmbia"),
+        ("2026-12-28", "Colley Stars", "BST Galaxy",
+         "Campeonato da Gâmbia", "2026-12-28T16:30:00Z",
+         "DAZN", "Gâmbia"),
+        ("2026-12-28", "Hart Academy", "Dutch Lions",
+         "Campeonato da Gâmbia", "2026-12-28T16:30:00Z",
+         "DAZN", "Gâmbia"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2941,6 +3018,39 @@ def jogos():
         ("2026-12-27", "iape", "olimpia"): "",
         ("2026-12-27", "sporting casablanca", "sidi slimane"): "DAZN",
         ("2026-12-27", "hilal temara", "raja ait"): "DAZN",
+        # 2026-12-28 (agenda brasileira): Liga Portugal jogo a
+        # jogo (Gil Vicente x Arouca é só Disney+, sem ESPN),
+        # Australiano e Australiano Feminino no YouTube da
+        # A-Leagues, National League inglesa (5ª e 6ª divisões)
+        # na DAZN e Egípcio sem transmissão confirmada no Brasil.
+        ("2026-12-28", "maritimo", "braga"): "ESPN e Disney+",
+        ("2026-12-28", "gil vicente", "arouca"): "Disney+",
+        ("2026-12-28", "porto", "nacional"): "ESPN e Disney+",
+        ("2026-12-28", "western sydney", "canberra"): "YouTube da A-Leagues",
+        ("2026-12-28", "sydney", "macarthur"): "YouTube da A-Leagues",
+        ("2026-12-28", "altrincham", "barrow"): "DAZN",
+        ("2026-12-28", "afc fylde", "gateshead"): "DAZN",
+        ("2026-12-28", "carlisle", "hartlepool"): "DAZN",
+        ("2026-12-28", "halifax", "scunthorpe"): "DAZN",
+        ("2026-12-28", "hornchurch", "boreham"): "DAZN",
+        ("2026-12-28", "sutton", "southend"): "DAZN",
+        ("2026-12-28", "tamworth", "kidderminster"): "DAZN",
+        ("2026-12-28", "woking", "yeovil"): "DAZN",
+        ("2026-12-28", "worthing", "aldershot"): "DAZN",
+        ("2026-12-28", "merthyr", "brackley"): "DAZN",
+        ("2026-12-28", "southport", "chester"): "DAZN",
+        ("2026-12-28", "dagenham", "maidstone"): "DAZN",
+        ("2026-12-28", "weston", "truro"): "DAZN",
+        ("2026-12-28", "union touarga", "as far"): "DAZN",
+        ("2026-12-28", "djoliba", "bakaridjan"): "DAZN",
+        ("2026-12-28", "stade malien", "as kayes"): "DAZN",
+        ("2026-12-28", "bombada", "hawks"): "DAZN",
+        ("2026-12-28", "colley", "bst galaxy"): "DAZN",
+        ("2026-12-28", "hart academy", "dutch lions"): "DAZN",
+        ("2026-12-28", "al ahly", "al ittihad"): "",
+        ("2026-12-28", "mokawloon", "abo qair"): "",
+        ("2026-12-28", "el gouna", "ghazl"): "",
+        ("2026-12-28", "alqana", "petrojet"): "",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
