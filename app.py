@@ -384,12 +384,18 @@ def _mescla_conteudo(principal, complemento, q=""):
     out.sort(key=ordem)
     return out
 
-# Lançamentos recentes conferidos manualmente (2026-12-28): entram na
+# Lançamentos recentes conferidos manualmente (2026-12-29): entram na
 # frente de /api/lancamentos e são encontráveis em /api/buscar pelo
 # título em português, com capa e sinopse em português. Só fonte de
 # dados; atualizar esta lista na rotina diária das 7h.
 _LANCAMENTOS_RECENTES = {
     "filme": [
+        {"titulo": "A Origem do Medo", "ano": "2022",
+         "capa": "https://images.metahub.space/poster/small/tt7527682/img",
+         "fundo": "https://images.metahub.space/background/medium/tt7527682/img",
+         "imdb_id": "tt7527682", "tipo": "movie",
+         "sinopse": "Terror pré-histórico de Andrew Cumming: há 45 mil anos, um grupo de seis humanos chega a uma terra desconhecida em busca de um novo lar e, ao cair da noite, percebe que algo monstruoso está caçando o grupo. Com Safia Oakley-Green, Chuku Modu e Kit Young.",
+         "lancamento": "2026-12-29", "aliases": ["a origem do medo", "out of darkness", "the origin"]},
         {"titulo": "Mortal Kombat II", "ano": "2026",
          "capa": "https://images.metahub.space/poster/small/tt17490712/img",
          "fundo": "https://images.metahub.space/background/medium/tt17490712/img",
@@ -1046,6 +1052,30 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-11", "aliases": ["in waves", "em ondas"]},
     ],
     "serie": [
+        {"titulo": "Sob Influência: A Coreia das Drogas", "ano": "2026",
+         "capa": "https://images.metahub.space/poster/small/tt52775411/img",
+         "fundo": "https://images.metahub.space/background/medium/tt52775411/img",
+         "imdb_id": "tt52775411", "tipo": "series",
+         "sinopse": "Estreia da série documental da Netflix, em 7 episódios: três anos de investigação sobre como as drogas se espalharam pela Coreia do Sul, do tráfico por aplicativos de mensagem ao escândalo Burning Sun e ao alcance entre adolescentes e escolas, com relatos de quem usou, vendeu e investigou.",
+         "lancamento": "2026-12-29", "aliases": ["sob influencia a coreia das drogas", "high korea under the influence", "high korea"]},
+        {"titulo": "Fable", "ano": "2024",
+         "capa": "https://images.metahub.space/poster/small/tt28329410/img",
+         "fundo": "https://images.metahub.space/background/medium/tt28329410/img",
+         "imdb_id": "tt28329410", "tipo": "series",
+         "sinopse": "Anime com os 25 episódios da 1ª temporada: Akira Sato, matador lendário da yakuza capaz de eliminar um alvo em segundos, recebe a ordem de viver um ano como cidadão comum em Osaka, sem matar ninguém — e a vida normal se mostra bem mais difícil que o crime.",
+         "lancamento": "2026-12-29", "aliases": ["fable", "the fable"]},
+        {"titulo": "Only Murders in London", "ano": "2021",
+         "capa": "https://images.metahub.space/poster/small/tt11691774/img",
+         "fundo": "https://images.metahub.space/background/medium/tt11691774/img",
+         "imdb_id": "tt11691774", "tipo": "series",
+         "sinopse": "6ª temporada, episódio 6, 'London Bridges': Charles, Oliver e Mabel se separam pelas ruas de Londres atrás de pistas sobre a morte de Cinda Canning, e um suspeito que parecia culpado fica menos suspeito enquanto alguém bem mais próximo se mostra perigoso. Com Steve Martin, Martin Short e Selena Gomez.",
+         "lancamento": "2026-12-29", "aliases": ["only murders in london", "only murders in the building"]},
+        {"titulo": "Entre Fãs com Tiago Abravanel", "ano": "2026",
+         "capa": "https://farandula.co/wp-content/uploads/2026/11/EFS_107_03_V2-1024x576.jpg",
+         "fundo": "https://farandula.co/wp-content/uploads/2026/11/EFS_107_03_V2-1024x576.jpg",
+         "imdb_id": "", "tipo": "series",
+         "sinopse": "1ª temporada, episódio 6: Tiago Abravanel segue pelo Brasil conhecendo fãs que transformaram a paixão em modo de vida, entre coleções extraordinárias e comunidades, em histórias de afeto, identidade e pertencimento.",
+         "lancamento": "2026-12-29", "aliases": ["entre fas com tiago abravanel", "entre fas", "entre fans"]},
         {"titulo": "One Night in Idaho: Catching a Killer", "ano": "2025",
          "capa": "https://images.metahub.space/poster/small/tt32810392/img",
          "fundo": "https://images.metahub.space/background/medium/tt32810392/img",
@@ -1522,6 +1552,12 @@ _LANCAMENTOS_RECENTES = {
          "lancamento": "2026-12-09", "aliases": ["rauls"]},
     ],
     "novela": [
+        {"titulo": "Rosa e Otília em Guerreiros do Sol", "ano": "2026",
+         "capa": "https://static.tvmaze.com/uploads/images/original_untouched/577/1444508.jpg",
+         "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/577/1444508.jpg",
+         "imdb_id": "tt24019192", "tipo": "series",
+         "sinopse": "Novelinha vertical do Globoplay, com cenas reeditadas de Guerreiros do Sol: no sertão nordestino dos anos 1930, Rosa se apaixona pelo cangaceiro Josué, enquanto a irmã Otília aprende a ler e descobre novos caminhos ao lado de Jânia. Com Isadora Cruz, Alice Carvalho, Thomás Aquino e Alinne Moraes. As melhores novelas você acompanha aqui na Netplay TV.",
+         "lancamento": "2026-12-29", "aliases": ["rosa e otilia em guerreiros do sol", "rosa e otilia", "guerreiros do sol"]},
         {"titulo": "Totalmente Demais", "ano": "2015",
          "capa": "https://static.tvmaze.com/uploads/images/original_untouched/33/83984.jpg",
          "fundo": "https://static.tvmaze.com/uploads/images/original_untouched/33/83984.jpg",
@@ -2642,6 +2678,38 @@ def jogos():
         ("2026-12-28", "Hart Academy", "Dutch Lions",
          "Campeonato da Gâmbia", "2026-12-28T16:30:00Z",
          "DAZN", "Gâmbia"),
+        # 2026-12-29: no Brasil só o amistoso Londrina x
+        # Operário-MS, às 10h no VGD (já vem da fonte, sem
+        # transmissão confirmada). Faltaram Gâmbia 13h30,
+        # Trinidad e Tobago à noite (DAZN) e a 2ª divisão
+        # saudita de manhã, sem canal confirmado no Brasil.
+        ("2026-12-29", "Greater Tomorrow", "Fortune",
+         "Campeonato da Gâmbia", "2026-12-29T16:30:00Z",
+         "DAZN", "Gâmbia"),
+        ("2026-12-29", "Team Rhino", "Medina United",
+         "Campeonato da Gâmbia", "2026-12-29T16:30:00Z",
+         "DAZN", "Gâmbia"),
+        ("2026-12-29", "Falcons", "Real de Banjul",
+         "Campeonato da Gâmbia", "2026-12-29T16:30:00Z",
+         "", "Gâmbia"),
+        ("2026-12-29", "Caledonia AIA", "San Juan Jabloteh",
+         "Campeonato de Trinidad e Tobago", "2026-12-29T22:00:00Z",
+         "DAZN", "Trinidad e Tobago"),
+        ("2026-12-29", "Club Sando", "Queen's Park",
+         "Campeonato de Trinidad e Tobago", "2026-12-29T22:00:00Z",
+         "DAZN", "Trinidad e Tobago"),
+        ("2026-12-29", "Point Fortin", "Eagles FC",
+         "Campeonato de Trinidad e Tobago", "2026-12-30T00:00:00Z",
+         "DAZN", "Trinidad e Tobago"),
+        ("2026-12-29", "Al Bukayriyah", "Al Najma",
+         "Campeonato Saudita 2ª divisão", "2026-12-29T12:25:00Z",
+         "", "Arábia Saudita"),
+        ("2026-12-29", "Al Okhdood", "Al Orobah",
+         "Campeonato Saudita 2ª divisão", "2026-12-29T12:45:00Z",
+         "", "Arábia Saudita"),
+        ("2026-12-29", "Al Wehda", "Jeddah Club",
+         "Campeonato Saudita 2ª divisão", "2026-12-29T15:25:00Z",
+         "", "Arábia Saudita"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2690,6 +2758,13 @@ def jogos():
         # abreviado, no mesmo horário.
         ("2026-12-27", "saudi arabia", "qatar", ""),
         ("2026-12-27", "esz", "es sahel", ""),
+        # 2026-12-29: Melbourne Victory x Wellington Phoenix
+        # feminino (02h15) foi adiado por calor extremo; o
+        # masculino segue às 05h45. Tigres x Jaiba Brava foi
+        # remarcado para 30/12 e aparecia duas vezes hoje.
+        ("2026-12-29", "melbourne victory", "wellington phoenix",
+         "2026-12-29T05:15:00Z"),
+        ("2026-12-29", "tigres", "jaiba brava", ""),
         ("2026-12-18", "abc", "retro", ""),
         ("2026-12-18", "almere", "vitesse", ""),
         ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
@@ -3051,6 +3126,62 @@ def jogos():
         ("2026-12-28", "mokawloon", "abo qair"): "",
         ("2026-12-28", "el gouna", "ghazl"): "",
         ("2026-12-28", "alqana", "petrojet"): "",
+        # 2026-12-29 (agenda brasileira): Premier League jogo a
+        # jogo (Hull x Leeds só Disney+), Benfica x Sporting
+        # ESPN 3 e Disney+, Casa Pia x Famalicão sem confirmação,
+        # Championship só Wrexham (ESPN e Disney+) e Southampton
+        # (Disney+) confirmados, League One sem transmissão,
+        # National League na DAZN, Australiano no YouTube da
+        # A-Leagues, Gâmbia/Trinidad na DAZN e o amistoso
+        # brasileiro sem transmissão confirmada.
+        ("2026-12-29", "melbourne victory", "wellington phoenix"): "YouTube da A-Leagues",
+        ("2026-12-29", "londrina", "operario"): "",
+        ("2026-12-29", "wrexham", "blackburn"): "ESPN e Disney+",
+        ("2026-12-29", "casa pia", "famalicao"): "",
+        ("2026-12-29", "hull", "leeds"): "Disney+",
+        ("2026-12-29", "tottenham", "brighton"): "ESPN 4 e Disney+",
+        ("2026-12-29", "everton", "manchester city"): "ESPN e Disney+",
+        ("2026-12-29", "southampton", "west ham"): "Disney+",
+        ("2026-12-29", "benfica", "sporting"): "ESPN 3 e Disney+",
+        ("2026-12-29", "bristol city", "stoke"): "",
+        ("2026-12-29", "burnley", "lincoln"): "",
+        ("2026-12-29", "derby", "sheffield united"): "",
+        ("2026-12-29", "middlesbrough", "bolton"): "",
+        ("2026-12-29", "millwall", "portsmouth"): "",
+        ("2026-12-29", "norwich", "charlton"): "",
+        ("2026-12-29", "swansea", "queens park"): "",
+        ("2026-12-29", "watford", "wolverhampton"): "",
+        ("2026-12-29", "west bromwich", "preston"): "",
+        ("2026-12-29", "birmingham", "cardiff"): "",
+        ("2026-12-29", "forest green", "solihull"): "DAZN",
+        ("2026-12-29", "boston united", "harrogate"): "DAZN",
+        ("2026-12-29", "wealdstone", "eastleigh"): "DAZN",
+        ("2026-12-29", "wimbledon", "luton"): "",
+        ("2026-12-29", "barnsley", "burton"): "",
+        ("2026-12-29", "blackpool", "bradford"): "",
+        ("2026-12-29", "bromley", "oxford"): "",
+        ("2026-12-29", "cambridge", "doncaster"): "",
+        ("2026-12-29", "leyton orient", "leicester"): "",
+        ("2026-12-29", "plymouth", "milton keynes"): "",
+        ("2026-12-29", "sheffield wednesday", "mansfield"): "",
+        ("2026-12-29", "stockport", "huddersfield"): "",
+        ("2026-12-29", "wigan", "notts county"): "",
+        ("2026-12-29", "wycombe", "stevenage"): "",
+        ("2026-12-29", "reading", "peterborough"): "",
+        ("2026-12-29", "greater tomorrow", "fortune"): "DAZN",
+        ("2026-12-29", "team rhino", "medina"): "DAZN",
+        ("2026-12-29", "falcons", "real de banjul"): "",
+        ("2026-12-29", "caledonia", "san juan"): "DAZN",
+        ("2026-12-29", "club sando", "queen"): "DAZN",
+        ("2026-12-29", "point fortin", "eagles"): "DAZN",
+        ("2026-12-29", "penafiel", "amarante"): "",
+        ("2026-12-29", "zed", "smouha"): "",
+        ("2026-12-29", "modern sport", "al-masry"): "",
+        ("2026-12-29", "talaea", "ceramica"): "",
+        ("2026-12-29", "wadi degla", "asyut"): "",
+        ("2026-12-29", "al bukayriyah", "al najma"): "",
+        ("2026-12-29", "al okhdood", "al orobah"): "",
+        ("2026-12-29", "al wehda", "jeddah"): "",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
