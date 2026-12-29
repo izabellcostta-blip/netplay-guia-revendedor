@@ -58,7 +58,7 @@ def set_status(tel, status):
                 (status, datetime.datetime.now().isoformat(timespec="seconds"), tel))
     conn.commit(); conn.close()
 
-PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico", "/netplay-tv-pc.exe", "/netplay-tv.apk"}
+PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico", "/favicon-32.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/manifest-admin.webmanifest", "/netplay-tv-pc.exe", "/netplay-tv.apk"}
 
 @app.before_request
 def exigir_login():
@@ -236,6 +236,49 @@ def download_pc_exe():
 @app.route("/health")
 def health():
     return {"ok": True, "app": "NETPLAY TV BR - Guia do Revendedor"}
+
+from flask import Response
+from icones import icone_bytes
+
+def _icone(nome, mimetype):
+    return Response(icone_bytes(nome), mimetype=mimetype,
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+@app.route("/favicon.ico")
+def favicon():
+    return _icone("favicon.ico", "image/vnd.microsoft.icon")
+
+@app.route("/favicon-32.png")
+def favicon_32():
+    return _icone("favicon-32.png", "image/png")
+
+@app.route("/apple-touch-icon.png")
+@app.route("/apple-touch-icon-precomposed.png")
+def apple_touch_icon():
+    return _icone("apple-touch-icon.png", "image/png")
+
+@app.route("/icon-192.png")
+def icon_192():
+    return _icone("icon-192.png", "image/png")
+
+@app.route("/icon-512.png")
+def icon_512():
+    return _icone("icon-512.png", "image/png")
+
+def _manifest(nome, curto, start):
+    dados = {"name": nome, "short_name": curto, "start_url": start, "scope": "/",
+             "display": "standalone", "background_color": "#02040a", "theme_color": "#02040a",
+             "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                       {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+    return Response(json.dumps(dados, ensure_ascii=False), mimetype="application/manifest+json")
+
+@app.route("/manifest.webmanifest")
+def manifest():
+    return _manifest("Guia do Revendedor NETPLAY TV", "Guia Revendedor", "/")
+
+@app.route("/manifest-admin.webmanifest")
+def manifest_admin():
+    return _manifest("Aprovações Guia NETPLAY TV", "Aprovações", "/admin")
 
 # ===== Proxy de imagem dos banners (capa/escudos sem contaminar o canvas) =====
 # Capa (Cinemeta/TVMaze) e escudos (ESPN/Livescore/TheSportsDB) vêm de
