@@ -2753,6 +2753,43 @@ def jogos():
         ("2026-12-29", "Al Wehda", "Jeddah Club",
          "Campeonato Saudita 2ª divisão", "2026-12-29T15:25:00Z",
          "", "Arábia Saudita"),
+        # 2026-12-30: amistosos brasileiros que as fontes
+        # internacionais não listaram ou listaram em horário
+        # errado/duplicado (agenda local conferida em 30/12):
+        # paulistas de manhã, gaúcho Brasil x Guarany 17h,
+        # nordestinos à tarde e os horários certos de ASA,
+        # Caxias, Goiatuba, Ponte Preta, Uberlândia, ABC e
+        # Treze (as versões duplicadas 09h/17h saem abaixo).
+        ("2026-12-30", "Monte Azul", "Francana",
+         "Amistoso de pré-temporada", "2026-12-30T12:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "Bandeirante", "Marília",
+         "Amistoso de pré-temporada", "2026-12-30T13:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "Coruripe", "Maruinense",
+         "Amistoso de pré-temporada", "2026-12-30T18:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "ABC", "Campinense",
+         "Amistoso de pré-temporada", "2026-12-30T18:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "Treze", "Palmeira-RN",
+         "Amistoso de pré-temporada", "2026-12-30T18:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "Penedense", "Confiança",
+         "Amistoso de pré-temporada", "2026-12-30T18:30:00Z",
+         "YouTube (Poderoso Dragão)", "Brasil"),
+        ("2026-12-30", "Sergipe", "Falcon",
+         "Amistoso de pré-temporada", "2026-12-30T18:30:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "América-RN", "Serra Branca",
+         "Amistoso de pré-temporada", "2026-12-30T19:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "Brasil de Pelotas", "Guarany de Bagé",
+         "Amistoso de pré-temporada", "2026-12-30T20:00:00Z",
+         "", "Brasil"),
+        ("2026-12-30", "QFC", "Cruzeiro-PB",
+         "Amistoso de pré-temporada", "2026-12-30T20:00:00Z",
+         "", "Brasil"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -2808,6 +2845,39 @@ def jogos():
         ("2026-12-29", "melbourne victory", "wellington phoenix",
          "2026-12-29T05:15:00Z"),
         ("2026-12-29", "tigres", "jaiba brava", ""),
+        # 2026-12-30: os mesmos amistosos apareciam duas vezes
+        # (09h de uma fonte e 17h de outra, horários genéricos).
+        # Saem as duas versões de quem tem horário local certo
+        # (entra pela lista de confirmados acima); dos demais,
+        # sai só a duplicada: mexicanos ficam às 17h e
+        # Goiás/Anápolis, sem horário local confirmado, às 09h.
+        # ABC x Campinense e Treze x Palmeira estavam 19h/20h,
+        # quando são 15h. Hapoel Ramat Gan duplicado abreviado.
+        ("2026-12-30", "asa", "guarany",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "caxias", "passo fundo",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "goiatuba", "gama",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "ponte preta", "barbarense",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "uberlandia", "crac",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "club america", "santos laguna",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "america", "santos",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "tigres", "jaiba brava",
+         "2026-12-30T12:00:00Z"),
+        ("2026-12-30", "goias", "aparecidense",
+         "2026-12-30T20:00:00Z"),
+        ("2026-12-30", "anapolis", "ceilandia",
+         "2026-12-30T20:00:00Z"),
+        ("2026-12-30", "abc", "campinense",
+         "2026-12-30T22:00:00Z"),
+        ("2026-12-30", "treze", "palmeira",
+         "2026-12-30T23:00:00Z"),
+        ("2026-12-30", "h ramat gan", "hapoel ta", ""),
         ("2026-12-18", "abc", "retro", ""),
         ("2026-12-18", "almere", "vitesse", ""),
         ("2026-12-18", "queretaro", "puebla", "2026-12-18T12:00:00Z"),
@@ -3225,12 +3295,52 @@ def jogos():
         ("2026-12-29", "al bukayriyah", "al najma"): "",
         ("2026-12-29", "al okhdood", "al orobah"): "",
         ("2026-12-29", "al wehda", "jeddah"): "",
+        # 2026-12-30 (agenda brasileira): Premier League jogo a
+        # jogo (Coventry e Newcastle só Disney+, Crystal Palace
+        # no YouTube da ESPN Brasil, Ipswich na CazéTV),
+        # Português só Disney+, Escocês só Dundee United e
+        # Rangers no Canal GOL Brasil (demais sem confirmação)
+        # e Australiano masculino e feminino no YouTube da
+        # A-Leagues.
+        ("2026-12-30", "coventry", "brentford"): "Disney+",
+        ("2026-12-30", "crystal palace", "bournemouth"):
+            "YouTube da ESPN Brasil e Disney+",
+        ("2026-12-30", "fulham", "arsenal"): "ESPN e Disney+",
+        ("2026-12-30", "manchester united", "sunderland"):
+            "ESPN 2 e Disney+",
+        ("2026-12-30", "newcastle", "nottingham"): "Disney+",
+        ("2026-12-30", "aston villa", "liverpool"):
+            "ESPN 4 e Disney+",
+        ("2026-12-30", "ipswich", "chelsea"): "CazéTV e Disney+",
+        ("2026-12-30", "estoril", "alverca"): "Disney+",
+        ("2026-12-30", "dundee united", "celtic"):
+            "Canal GOL Brasil (YouTube)",
+        ("2026-12-30", "rangers", "dundee"):
+            "Canal GOL Brasil (YouTube)",
+        ("2026-12-30", "aberdeen", "motherwell"): "",
+        ("2026-12-30", "hibernian", "st mirren"): "",
+        ("2026-12-30", "kilmarnock", "falkirk"): "",
+        ("2026-12-30", "st johnstone", "heart"): "",
+        ("2026-12-30", "brisbane", "perth"):
+            "YouTube da A-Leagues",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
         # Querétaro x Puebla: amistoso único às 18h de Brasília.
         ("2026-12-18", "queretaro", "puebla"): "2026-12-18T21:00:00Z",
         ("2026-12-19", "river plate", "belgrano"): "2026-12-19T22:30:00Z",
+        # 2026-12-30: horários locais certos dos amistosos que
+        # as fontes listavam duplicados 09h/17h (fica um só).
+        ("2026-12-30", "ponte preta", "barbarense"):
+            "2026-12-30T13:00:00Z",
+        ("2026-12-30", "uberlandia", "crac"):
+            "2026-12-30T19:00:00Z",
+        ("2026-12-30", "caxias", "passo fundo"):
+            "2026-12-30T21:00:00Z",
+        ("2026-12-30", "goiatuba", "gama"):
+            "2026-12-30T21:00:00Z",
+        ("2026-12-30", "asa", "guarany"):
+            "2026-12-30T22:30:00Z",
     }
     for item in eventos:
         for (_d, _a, _b), _hora in _hora_exata_dia.items():
