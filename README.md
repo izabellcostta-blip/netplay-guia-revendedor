@@ -1,6 +1,6 @@
-# NETPLAY TV BR — Guia do Revendedor
+# NETPLAY TV — Guia do Revendedor
 
-Site para revendedores NETPLAY TV BR, pronto para hospedar no Railway.
+Site para revendedores NETPLAY TV, pronto para hospedar no Railway.
 
 ## Rodar local
 ```bash

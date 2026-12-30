@@ -1,5 +1,7 @@
 import os, json, urllib.request, urllib.parse
 from flask import Flask, render_template, request, jsonify, send_file, abort
+from assets import LOGO_TRANSPARENTE_B64, LOGO_OFICIAL_B64
+import base64
 
 app = Flask(__name__)
 
@@ -58,7 +60,7 @@ def set_status(tel, status):
                 (status, datetime.datetime.now().isoformat(timespec="seconds"), tel))
     conn.commit(); conn.close()
 
-PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico", "/favicon-32.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/manifest-admin.webmanifest", "/netplay-tv-pc.exe", "/netplay-tv.apk"}
+PUBLIC_PATHS = {"/login", "/cadastro", "/admin/login", "/health", "/favicon.ico", "/favicon-32.png", "/apple-touch-icon.png", "/apple-touch-icon-precomposed.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", "/manifest-admin.webmanifest", "/netplay-tv-pc.exe", "/netplay-tv.apk", "/logo-netplay-transparente.png", "/logo-netplay-oficial.jpg"}
 
 @app.before_request
 def exigir_login():
@@ -103,7 +105,7 @@ def cadastro():
         tel = norm_phone(request.form.get("telefone"))
         senha = request.form.get("senha") or ""
         if len(nome) < 2: erro = "Digite seu nome."
-        elif len(tel) < 10 or len(tel) > 11: erro = "Digite um telefone válido com DDD."
+        elif len(tel) < 10 or len(tel) > 15: erro = "Digite um telefone válido com código do país/DDD."
         elif len(senha) < 6: erro = "A senha precisa ter pelo menos 6 caracteres."
         elif get_user(tel): erro = "Esse telefone já tem cadastro. É só entrar."
         else:
@@ -175,7 +177,6 @@ BANNERS_DIVULGACAO = {
     "seu-momento-cinema.jpg": "netplay-seu-momento-cinema.jpg",
     "em-um-so-lugar-streamings.jpg": "netplay-em-um-so-lugar-streamings.jpg",
     "todos-os-streamings.jpg": "netplay-todos-os-streamings.jpg",
-    "mais-telas.jpg": "netplay-mais-telas.jpg",
 }
 
 @app.route("/banners/<nome>")
@@ -223,6 +224,17 @@ def fundo_jogos_story():
     # Story 9:16 Jogos do Dia aprovado por Iza em 2026-12-11
     return _servir_fundo_banner("fundo-jogos-story.jpg")
 
+
+@app.route("/logo-netplay-transparente.png")
+def logo_transparente():
+    from flask import Response
+    return Response(base64.b64decode(LOGO_TRANSPARENTE_B64), mimetype="image/png", headers={"Cache-Control":"private, max-age=86400"})
+
+@app.route("/logo-netplay-oficial.jpg")
+def logo_oficial():
+    from flask import Response
+    return Response(base64.b64decode(LOGO_OFICIAL_B64), mimetype="image/jpeg", headers={"Cache-Control":"private, max-age=86400"})
+
 @app.route("/netplay-tv.apk")
 def download_apk():
     path=os.path.join(os.path.dirname(__file__),"netplay-tv.apk")
@@ -235,7 +247,7 @@ def download_pc_exe():
 
 @app.route("/health")
 def health():
-    return {"ok": True, "app": "NETPLAY TV BR - Guia do Revendedor"}
+    return {"ok": True, "app": "NETPLAY TV - Guia do Revendedor"}
 
 from flask import Response
 from icones import icone_bytes
