@@ -3335,6 +3335,17 @@ def jogos():
         ("2026-12-30", "st johnstone", "heart"): "",
         ("2026-12-30", "brisbane", "perth"):
             "YouTube da A-Leagues",
+        # 2026-12-31 (agenda brasileira): Australiano masculino
+        # e feminino no YouTube da A-Leagues; Saudita jogo a
+        # jogo (Al Ettifaq só Canal GOAT, Al Ittihad sportv e
+        # Canal GOAT, Al Kholood sem canal confirmado no Brasil).
+        ("2026-12-31", "central coast", "melbourne"):
+            "YouTube da A-Leagues",
+        ("2026-12-31", "al ettifaq", "al fayha"):
+            "Canal GOAT (YouTube)",
+        ("2026-12-31", "al kholood", "al hazem"): "",
+        ("2026-12-31", "al ittihad", "al taawoun"):
+            "sportv e Canal GOAT (YouTube)",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
