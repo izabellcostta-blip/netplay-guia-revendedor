@@ -3341,10 +3341,10 @@ def jogos():
         # Canal GOAT, Al Kholood sem canal confirmado no Brasil).
         ("2026-12-31", "central coast", "melbourne"):
             "YouTube da A-Leagues",
-        ("2026-12-31", "al ettifaq", "al fayha"):
+        ("2026-12-31", "ettifaq", "fayha"):
             "Canal GOAT (YouTube)",
-        ("2026-12-31", "al kholood", "al hazem"): "",
-        ("2026-12-31", "al ittihad", "al taawoun"):
+        ("2026-12-31", "kholood", "haz"): "",
+        ("2026-12-31", "ittihad", "taawoun"):
             "sportv e Canal GOAT (YouTube)",
     }
     _hora_exata_dia = {
