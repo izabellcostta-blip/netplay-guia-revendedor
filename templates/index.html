@@ -1958,7 +1958,10 @@ function normGame(e){
     statusTxt:st||'',
     scoreTxt:e.placar||e.score||''
   };
-  g.watch=mergeWatch(g.watch,watchForLeague(g.league,g.country));
+  /* Canal exato da /api/jogos (inclusive vazio = sem canal confirmado)
+     prevalece: nao misturar o canal generico da liga, que reintroduzia
+     BandSports/XSports no Saudita e apagava o complemento do YouTube. */
+  g.watch=('onde_assistir' in e)?(e.onde_assistir||''):mergeWatch(g.watch,watchForLeague(g.league,g.country));
   g.kickoff=gameKickoff(g);
   g.timeSP=fmtTimeSP(g.kickoff);
   g.top=isTopGame(g);
