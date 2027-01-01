@@ -3356,6 +3356,7 @@ def jogos():
         ("2027-01-01", "western sydney", "macarthur"):
             "YouTube da A-Leagues",
         ("2027-01-01", "millwall", "wolverhampton"): "Disney+",
+        ("2027-01-01", "millwall", "wolves"): "Disney+",
         ("2027-01-01", "abha", "fateh"): "",
         ("2027-01-01", "neom", "ahli"):
             "Canal GOAT (YouTube) e Xsports",
