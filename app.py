@@ -243,7 +243,7 @@ def download_apk():
 
 @app.route("/netplay-tv-pc.exe")
 def download_pc_exe():
-    return redirect("https://github.com/izabellcostta-blip/netplay-guia-revendedor/releases/download/pc-v5/NetPlayTV-Setup.exe")
+    return redirect("https://github.com/izabellcostta-blip/netplay-guia-revendedor/releases/download/pc-v6/NetPlayTV-Setup.exe")
 
 @app.route("/health")
 def health():
