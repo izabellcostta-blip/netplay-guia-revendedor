@@ -3346,6 +3346,23 @@ def jogos():
         ("2026-12-31", "kholood", "haz"): "",
         ("2026-12-31", "ittihad", "taawoun"):
             "sportv e Canal GOAT (YouTube)",
+        # 2027-01-01 (agenda brasileira): Australiano no YouTube
+        # da A-Leagues; Millwall só Disney+; Saudita jogo a jogo
+        # (Abha sem canal confirmado, Neom Canal GOAT e Xsports,
+        # Al Nassr x Al Hilal Band, Canal GOAT, Xsports e
+        # BandSports); Galês 14h15 no Sgorio (YouTube).
+        ("2027-01-01", "auckland", "adelaide"):
+            "YouTube da A-Leagues",
+        ("2027-01-01", "western sydney", "macarthur"):
+            "YouTube da A-Leagues",
+        ("2027-01-01", "millwall", "wolverhampton"): "Disney+",
+        ("2027-01-01", "abha", "fateh"): "",
+        ("2027-01-01", "neom", "ahli"):
+            "Canal GOAT (YouTube) e Xsports",
+        ("2027-01-01", "nassr", "hilal"):
+            "Band, Canal GOAT (YouTube), Xsports e BandSports",
+        ("2027-01-01", "colwyn", "caernarfon"):
+            "Sgorio (YouTube)",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
