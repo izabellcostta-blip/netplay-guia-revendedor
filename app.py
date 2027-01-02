@@ -2802,6 +2802,21 @@ def jogos():
         ("2026-12-30", "QFC", "Cruzeiro-PB",
          "Amistoso de pré-temporada", "2026-12-30T20:00:00Z",
          "", "Brasil"),
+        # 2027-01-02: abertura da Copinha (agenda brasileira
+        # conferida em 02/01; fontes internacionais não listam).
+        # Horários de Brasília: 8h45, 15h, 19h e 21h15.
+        ("2027-01-02", "América-SP", "Athletic Club-MG",
+         "Copinha", "2027-01-02T11:45:00Z",
+         "YouTube Paulistão", "Brasil"),
+        ("2027-01-02", "Grêmio", "Araucária-PR",
+         "Copinha", "2027-01-02T18:00:00Z",
+         "YouTube Paulistão", "Brasil"),
+        ("2027-01-02", "Atlético-MG", "Ponte Preta",
+         "Copinha", "2027-01-02T22:00:00Z",
+         "CazéTV", "Brasil"),
+        ("2027-01-02", "Francana", "União-TO",
+         "Copinha", "2027-01-03T00:15:00Z",
+         "YouTube Paulistão", "Brasil"),
     ]
     for _jogo_f in _jogos_confirmados_br:
         _dia_f, _casa_f, _fora_f, _liga_f, _hora_f, _canal_f = _jogo_f[:6]
@@ -3364,6 +3379,76 @@ def jogos():
             "Band, Canal GOAT (YouTube), Xsports e BandSports",
         ("2027-01-01", "colwyn", "caernarfon"):
             "Sgorio (YouTube)",
+        # 2027-01-02 (agenda brasileira): Premier League jogo a
+        # jogo (Arsenal na CazéTV, Nottingham no YouTube da ESPN
+        # Brasil, Sunderland só Disney+), Espanhol na CazéTV,
+        # Italiano jogo a jogo (Fiorentina e Monza na SportyNet,
+        # Cagliari e Roma só Disney+), Francês jogo a jogo
+        # (Troyes na CNN Esportes), Português ESPN e Disney+,
+        # Escocês no Canal GOL Brasil, Saudita no Canal GOAT e
+        # estaduais brasileiros nos canais das federações.
+        ("2027-01-02", "brighton", "manchester united"):
+            "ESPN e Disney+",
+        ("2027-01-02", "arsenal", "ipswich"):
+            "CazéTV e Disney+",
+        ("2027-01-02", "brentford", "crystal palace"):
+            "ESPN 4 e Disney+",
+        ("2027-01-02", "liverpool", "coventry"):
+            "ESPN e Disney+",
+        ("2027-01-02", "nottingham", "fulham"):
+            "YouTube da ESPN Brasil e Disney+",
+        ("2027-01-02", "sunderland", "hull"): "Disney+",
+        ("2027-01-02", "bournemouth", "aston villa"):
+            "ESPN e Disney+",
+        ("2027-01-02", "rayo", "atletico de madrid"): "CazéTV",
+        ("2027-01-02", "rayo", "atletico madrid"): "CazéTV",
+        ("2027-01-02", "levante", "valencia"): "CazéTV",
+        ("2027-01-02", "real sociedad", "osasuna"): "CazéTV",
+        ("2027-01-02", "espanhol", "barcelona"): "CazéTV",
+        ("2027-01-02", "espanyol", "barcelona"): "CazéTV",
+        ("2027-01-02", "cagliari", "genoa"): "Disney+",
+        ("2027-01-02", "cagliari", "genova"): "Disney+",
+        ("2027-01-02", "fiorentina", "lazio"):
+            "SportyNet e Disney+",
+        ("2027-01-02", "torino", "venezia"):
+            "ESPN 2 e Disney+",
+        ("2027-01-02", "roma", "frosinone"): "Disney+",
+        ("2027-01-02", "monza", "milan"):
+            "SportyNet e Disney+",
+        ("2027-01-02", "monza", "milao"):
+            "SportyNet e Disney+",
+        ("2027-01-02", "brest", "marselha"):
+            "CazéTV e Xsports",
+        ("2027-01-02", "brest", "marseille"):
+            "CazéTV e Xsports",
+        ("2027-01-02", "lorient", "auxerre"): "CazéTV",
+        ("2027-01-02", "monaco", "nice"): "CazéTV e Xsports",
+        ("2027-01-02", "toulouse", "angers"): "CazéTV",
+        ("2027-01-02", "troyes", "rennes"): "CNN Esportes",
+        ("2027-01-02", "sporting", "santa clara"):
+            "ESPN e Disney+",
+        ("2027-01-02", "dundee", "dundee united"):
+            "Canal GOL Brasil (YouTube)",
+        ("2027-01-02", "diriyah", "shabab"):
+            "Canal GOAT (YouTube)",
+        ("2027-01-02", "qadsiah", "khaleej"):
+            "Canal GOAT (YouTube) e BandSports",
+        ("2027-01-02", "sao joseense", "cascavel"):
+            "YouTube da Federação Paranaense",
+        ("2027-01-02", "parana", "paranavai"):
+            "YouTube da Federação Paranaense",
+        ("2027-01-02", "sport", "decisao"): "TV FPF-PE",
+        ("2027-01-02", "anapolina", "agro"):
+            "TV Brasil Central",
+        ("2027-01-02", "icasa", "maranguape"):
+            "YouTube da TVC",
+        ("2027-01-02", "america-sp", "athletic"):
+            "YouTube Paulistão",
+        ("2027-01-02", "gremio", "araucaria"):
+            "YouTube Paulistão",
+        ("2027-01-02", "atletico-mg", "ponte preta"): "CazéTV",
+        ("2027-01-02", "francana", "uniao"):
+            "YouTube Paulistão",
     }
     _hora_exata_dia = {
         ("2026-12-15", "al ahli", "ettifaq"): "2026-12-15T17:30:00Z",
